@@ -1,0 +1,3123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayakkas — Kumara Parvatha Trek (18+)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FFF9F0;
+      --cream-alt: #FFF2DE;
+      --white: #FFFFFF;
+      --sage: #6FA684;
+      --sage-deep: #2E5440;
+      --sage-tint: #EAF4EE;
+      --honey: #F8D47C;
+      --honey-tint: #FFF5D6;
+      --berry: #F29BA8;
+      --berry-deep: #C4596C;
+      --berry-tint: #FDECEF;
+      --sky: #CFE7EE;
+      --cocoa: #4A3830;
+      --cocoa-muted: #755E53;
+      --border: 2px solid rgba(74, 56, 48, 0.12);
+      --border-dashed: 2px dashed rgba(74, 56, 48, 0.22);
+      --shadow-chunky: 0 6px 0 rgba(74, 56, 48, 0.08);
+      --shadow-soft: 0 12px 28px rgba(74, 56, 48, 0.08), 0 6px 0 rgba(74, 56, 48, 0.06);
+      --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+      --font-body: 'Nunito', ui-rounded, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--cream);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--honey);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ---------------- ANIMATIONS ---------------- */
+    @keyframes driftRight {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes driftLeft {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(-12px); }
+    }
+    @keyframes sunGlow {
+      0%, 100% { transform: scale(1); opacity: 0.65; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(6deg); }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0px); opacity: 0.85; }
+      100% { transform: translateY(-10px); opacity: 0; }
+    }
+    @keyframes checkPop {
+      0% { transform: scale(0.82); }
+      60% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    @keyframes confettiDrop {
+      0% { transform: translate3d(0, -14px, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--dx, 0px), 100vh, 0) rotate(var(--rot, 540deg)); opacity: 0; }
+    }
+
+    .anim-cloud-a { animation: driftRight 10s ease-in-out infinite; }
+    .anim-cloud-b { animation: driftLeft 12s ease-in-out infinite; }
+    .anim-sun-glow { animation: sunGlow 4.5s ease-in-out infinite; transform-origin: center; }
+    .anim-flutter { animation: flutter 3.8s ease-in-out infinite; }
+    .anim-steam { animation: steamRise 2.4s ease-out infinite; }
+
+    /* ---------------- STICKY PILL NAVBAR ---------------- */
+    .nav-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      padding: 0 14px;
+      margin-bottom: -74px;
+      pointer-events: none;
+    }
+    .top-nav {
+      pointer-events: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 6px 12px 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: var(--border);
+      box-shadow: var(--shadow-chunky);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--sage-deep);
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .pill-18 {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--berry-tint);
+      border: 1.5px solid var(--berry);
+      color: var(--berry-deep);
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: var(--cocoa-muted);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      transition: background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .nav-link:hover {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+    }
+    .nav-link-itin {
+      background: var(--honey-tint);
+      color: #6E4F0D;
+      border: 1.5px solid rgba(248, 212, 124, 0.9);
+    }
+    .nav-link-itin:hover {
+      background: var(--honey);
+      color: var(--cocoa);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .btn-trips {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--white);
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-trips:hover {
+      transform: translateY(-2px);
+      background: var(--honey-tint);
+    }
+    .trip-badge {
+      min-width: 21px;
+      height: 21px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--berry);
+      color: #FFF;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .trip-badge[data-count="0"] {
+      background: rgba(74, 56, 48, 0.14);
+      color: var(--cocoa-muted);
+    }
+    .hamburger-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--white);
+      color: var(--cocoa);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .mobile-menu {
+      position: fixed;
+      top: 82px;
+      left: 14px;
+      right: 14px;
+      z-index: 45;
+      background: var(--white);
+      border: var(--border);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transform: translateY(-16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.2s ease, opacity 0.18s ease;
+    }
+    .mobile-menu.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--cream);
+    }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hamburger-btn { display: inline-flex; }
+    }
+    @media (max-width: 440px) {
+      .brand { font-size: 1.15rem; }
+      .btn-trips .trips-label { display: none; }
+    }
+
+    /* ---------------- BUTTONS ---------------- */
+    .btn-sage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--sage-deep);
+      background: var(--sage);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--sage-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-sage:hover {
+      background: #77AF8C;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--sage-deep);
+    }
+    .btn-sage:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--sage-deep);
+    }
+
+    .btn-cream {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--white);
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-chunky);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-cream:hover {
+      background: var(--honey-tint);
+      transform: translateY(-2px);
+    }
+    .btn-cream:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(74, 56, 48, 0.08);
+    }
+
+    .btn-berry {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--berry-deep);
+      background: var(--berry);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--berry-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-berry:hover {
+      background: #F5ABB6;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--berry-deep);
+    }
+    .btn-berry:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--berry-deep);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: 2px solid #1C693B;
+      background: #259B56;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #1C693B;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-wa:hover {
+      background: #2AAD60;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #1C693B;
+    }
+    .btn-wa:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #1C693B;
+    }
+
+    /* ---------------- HERO ---------------- */
+    .hero {
+      position: relative;
+      padding: 108px 18px 0;
+      background: linear-gradient(180deg, var(--sky) 0%, #EEF6F5 46%, var(--cream-alt) 100%);
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-subbrand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--white);
+      border: var(--border-dashed);
+      color: var(--sage-deep);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-chunky);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.45rem, 6vw, 4.45rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--cocoa);
+      margin: 0 auto 14px;
+      max-width: 820px;
+    }
+    .hero h1 .accent { color: var(--sage-deep); }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 2px solid var(--white);
+      box-shadow: var(--shadow-chunky);
+    }
+    .badge-chip.berry { background: var(--berry-tint); color: var(--berry-deep); }
+    .badge-chip.sage { background: var(--sage-tint); color: var(--sage-deep); }
+    .badge-chip.honey { background: var(--honey-tint); color: #7C5B12; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 13px;
+      margin-bottom: 16px;
+    }
+    .hero-svg-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .hero-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .wave-divider {
+      display: block;
+      width: 100%;
+      height: 52px;
+      margin-top: -2px;
+    }
+
+    /* ---------------- SECTIONS ---------------- */
+    .section {
+      padding: clamp(50px, 7vw, 82px) 16px;
+    }
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .eyebrow-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--honey-tint);
+      border: 1.5px solid rgba(248, 212, 124, 0.8);
+      color: #7D5B12;
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--cocoa);
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.58;
+      color: var(--cocoa-muted);
+      margin: 0;
+    }
+
+    /* ---------------- ROUTE MAP CARD ---------------- */
+    .route-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 26px;
+      padding: clamp(18px, 3vw, 28px);
+      box-shadow: var(--shadow-soft);
+    }
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 680px) {
+      .quick-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .q-stat {
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .q-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      color: var(--sage-deep);
+    }
+    .q-stat span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+    }
+    .route-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .route-pin { cursor: pointer; }
+    .route-pills {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) {
+      .route-pills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stop-pill {
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 18px;
+      border: var(--border);
+      background: var(--cream);
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .stop-pill small {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+      margin-top: 2px;
+    }
+    .stop-pill:hover { transform: translateY(-2px); background: var(--sage-tint); }
+    .stop-pill.is-active {
+      background: var(--sage);
+      border-color: var(--sage-deep);
+      color: var(--white);
+      box-shadow: 0 4px 0 var(--sage-deep);
+    }
+    .stop-pill.is-active small { color: var(--sage-tint); }
+
+    .stop-detail {
+      background: var(--sage-tint);
+      border: 2px solid rgba(46, 84, 64, 0.2);
+      border-radius: 20px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .stop-detail strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--sage-deep);
+      margin-bottom: 4px;
+    }
+    .stop-detail p {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--cocoa);
+    }
+    .stop-tag {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--white);
+      border: var(--border);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      white-space: nowrap;
+    }
+
+    /* ---------------- ITINERARY CALLOUT BANNER (HOME PAGE) ---------------- */
+    .itin-banner {
+      background: linear-gradient(135deg, var(--sage-tint) 0%, var(--honey-tint) 100%);
+      border: 2px dashed rgba(46, 84, 64, 0.28);
+      border-radius: 26px;
+      padding: clamp(22px, 3.5vw, 32px);
+      box-shadow: var(--shadow-chunky);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .itin-banner-text {
+      max-width: 600px;
+    }
+    .itin-banner-text h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+      margin: 0 0 6px;
+      color: var(--sage-deep);
+    }
+    .itin-banner-text p {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--cocoa-muted);
+    }
+
+    /* ---------------- DEDICATED ITINERARY PAGE (#itinerary) ---------------- */
+    .itinerary-page {
+      min-height: 100vh;
+      background: var(--cream);
+      padding: 20px 16px 64px;
+    }
+    .itin-container {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .itin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: var(--white);
+      border: var(--border);
+      box-shadow: var(--shadow-chunky);
+    }
+    .itin-hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 30px;
+    }
+    .itin-hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.2rem);
+      line-height: 1.08;
+      margin: 0 0 10px;
+      color: var(--cocoa);
+    }
+    .itin-hero p {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--cocoa-muted);
+    }
+    .itin-note-pill {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--honey-tint);
+      border: 1.5px dashed rgba(248, 212, 124, 0.95);
+      color: #6E4F0D;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .itin-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 26px;
+      padding: clamp(20px, 3vw, 30px);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 26px;
+    }
+    .itin-card-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+      color: var(--sage-deep);
+    }
+    .itin-card-sub {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--cocoa-muted);
+    }
+    .inclusions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    .incl-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      border: 1.5px solid rgba(46, 84, 64, 0.2);
+      color: var(--sage-deep);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .timeline-grid {
+      display: grid;
+      gap: 14px;
+    }
+    .day-block {
+      background: var(--cream);
+      border: var(--border);
+      border-radius: 20px;
+      padding: 18px 20px;
+    }
+    .day-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .day-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .day-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      margin: 0;
+    }
+    .day-points {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--cocoa-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.62;
+    }
+
+    /* ---------------- STATIC (NON-CLICKABLE) TRAIL READINESS ---------------- */
+    .subhead-label {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      margin: 22px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .subhead-label:first-of-type { margin-top: 6px; }
+
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .pack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .pack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Purely static reference cards — no cursor pointer, no hover toggle */
+    .static-pack-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 16px 12px 15px;
+      border-radius: 20px;
+      border: var(--border);
+      background: var(--cream);
+      cursor: default;
+      user-select: text;
+    }
+    .icon-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--white);
+      box-shadow: 0 4px 10px rgba(74, 56, 48, 0.08);
+    }
+    .icon-circle.sky { background: var(--sky); }
+    .icon-circle.sage { background: var(--sage-tint); }
+    .icon-circle.honey { background: var(--honey-tint); }
+    .icon-circle.berry { background: var(--berry-tint); }
+    .icon-circle.cream { background: var(--cream-alt); }
+
+    .pack-name {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      line-height: 1.2;
+    }
+    .pack-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+      line-height: 1.28;
+    }
+
+    .fitness-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 780px) {
+      .fitness-grid { grid-template-columns: 1fr; }
+    }
+    .static-fit-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: var(--border);
+      background: var(--cream);
+      cursor: default;
+    }
+    .fit-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--white);
+      border: var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .static-fit-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.94rem;
+      color: var(--cocoa);
+    }
+    .static-fit-card span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cocoa-muted);
+    }
+
+    .leave-strip {
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--berry-tint);
+      border: 2px dashed rgba(196, 89, 108, 0.35);
+    }
+    .leave-strip-title {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--berry-deep);
+      margin: 0 0 12px;
+    }
+    .leave-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .leave-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .leave-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(196, 89, 108, 0.22);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      cursor: default;
+    }
+
+    /* ---------------- BOOKING FORM + RECEIPT ---------------- */
+    .book-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .book-grid { grid-template-columns: 1fr; }
+    }
+    .form-card {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 26px;
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow-soft);
+    }
+    .form-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .form-card-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      margin: 0;
+      color: var(--cocoa);
+    }
+    .field { margin-bottom: 15px; }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+    @media (max-width: 520px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    .field-row .field { margin-bottom: 0; }
+    .field label,
+    .field-label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--cocoa);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      border: var(--border);
+      background: var(--cream);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--sage);
+      box-shadow: 0 0 0 4px var(--sage-tint);
+      background: var(--white);
+    }
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+    .field-note {
+      margin: 6px 0 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--honey-tint);
+      border: 1.5px dashed rgba(248, 212, 124, 0.9);
+      color: #6E4F0D;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .stepper-card {
+      padding: 13px 15px;
+      border-radius: 18px;
+      background: var(--cream);
+      border: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stepper-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      color: var(--cocoa);
+    }
+    .stepper-card small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+    }
+    .dual-stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 600px) {
+      .dual-stepper-grid { grid-template-columns: 1fr; }
+    }
+    .stepper-card.std {
+      background: var(--sage-tint);
+      border-color: rgba(46, 84, 64, 0.22);
+    }
+    .stepper-card.mat {
+      background: var(--honey-tint);
+      border-color: rgba(154, 107, 22, 0.26);
+    }
+    .capacity-box {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: var(--border);
+    }
+    .capacity-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cocoa);
+    }
+    .cap-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .cap-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(74, 56, 48, 0.2);
+      background: var(--white);
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .cap-dot.std {
+      background: var(--sage);
+      border-color: var(--sage-deep);
+    }
+    .cap-dot.mat {
+      background: var(--honey);
+      border-color: #9A6B16;
+    }
+    .quick-fill-btn {
+      border: 1.5px solid var(--sage);
+      background: var(--white);
+      color: var(--sage-deep);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .quick-fill-btn:hover {
+      background: var(--sage-tint);
+    }
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .stepper-ctrl button {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--white);
+      color: var(--cocoa);
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(74, 56, 48, 0.08);
+    }
+    .stepper-ctrl button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .stepper-val {
+      min-width: 24px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+    }
+
+    /* Dynamic Trekker Roster */
+    .roster-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .roster-count-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      border: 1.5px solid rgba(46, 84, 64, 0.2);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+    }
+    .roster-box {
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--cream-alt);
+      border: var(--border);
+      margin-bottom: 6px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .roster-row {
+      background: var(--white);
+      border: var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .roster-row.is-invalid {
+      border-color: var(--berry-deep);
+      background: var(--berry-tint);
+    }
+    .roster-row:last-child { margin-bottom: 0; }
+    .roster-row-title {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      margin: 0 0 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .spot-tag {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .spot-tag.std {
+      background: var(--sage-tint);
+      color: var(--sage-deep);
+      border: 1px solid rgba(46, 84, 64, 0.25);
+    }
+    .spot-tag.mat {
+      background: var(--honey-tint);
+      color: #7D5B12;
+      border: 1px solid rgba(154, 107, 22, 0.35);
+    }
+    .roster-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(88px, 0.65fr);
+      gap: 8px;
+    }
+    @media (max-width: 480px) {
+      .roster-inputs { grid-template-columns: 1fr; }
+    }
+    .roster-row input,
+    .roster-row select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: var(--border);
+      background: var(--cream);
+      color: var(--cocoa);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .confirm-check-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--berry-tint);
+      border: 2px solid rgba(242, 155, 168, 0.65);
+      margin-bottom: 16px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cocoa);
+      line-height: 1.45;
+    }
+    .confirm-check-box input {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--sage-deep);
+      flex-shrink: 0;
+    }
+
+    .form-error {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: var(--berry-tint);
+      border: 2px solid var(--berry-deep);
+      color: #882F40;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+    .form-error.is-visible { display: block; }
+
+    /* ---------------- TORN-EDGE PAPER RECEIPT ---------------- */
+    .receipt-wrapper {
+      position: sticky;
+      top: 88px;
+      filter: drop-shadow(0 12px 18px rgba(74, 56, 48, 0.10));
+    }
+    @media (max-width: 920px) {
+      .receipt-wrapper { position: static; }
+    }
+    .receipt-paper {
+      background: var(--white);
+      border: var(--border);
+      border-bottom: none;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 22px 20px;
+    }
+    .receipt-zigzag {
+      height: 16px;
+      width: 100%;
+      background:
+        linear-gradient(-45deg, transparent 11px, var(--white) 0) 0 0 / 22px 16px repeat-x,
+        linear-gradient(45deg, transparent 11px, var(--white) 0) 0 0 / 22px 16px repeat-x;
+      transform: rotate(180deg);
+    }
+    .receipt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .receipt-kicker {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--sage-deep);
+    }
+    .receipt-divider {
+      border: none;
+      border-top: var(--border-dashed);
+      margin: 12px 0;
+    }
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.87rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+      padding: 5px 0;
+    }
+    .receipt-row strong { color: var(--cocoa); text-align: right; }
+    .receipt-row.total {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: var(--border-dashed);
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      color: var(--sage-deep);
+    }
+    .receipt-foot {
+      margin: 14px 0 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--cocoa-muted);
+      text-align: center;
+    }
+
+    /* ---------------- PERFORATED BOARDING PASS ---------------- */
+    .pass-card {
+      background: var(--white);
+      border: 2.5px dashed var(--sage);
+      border-radius: 26px;
+      padding: clamp(20px, 3vw, 28px);
+      box-shadow: var(--shadow-soft);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .pass-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pass-stamp {
+      display: inline-flex;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--berry-tint);
+      border: 2px solid var(--berry-deep);
+      color: var(--berry-deep);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      transform: rotate(-3deg);
+    }
+    .pass-ref {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--sage-deep);
+      background: var(--sage-tint);
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+    .pass-tear {
+      position: relative;
+      margin: 18px -28px;
+      border-top: var(--border-dashed);
+      height: 2px;
+    }
+    .pass-tear::before,
+    .pass-tear::after {
+      content: '';
+      position: absolute;
+      top: -13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 2.5px solid var(--sage);
+    }
+    .pass-tear::before { left: -13px; }
+    .pass-tear::after { right: -13px; }
+    @media (max-width: 560px) {
+      .pass-tear { margin: 16px -20px; }
+    }
+    .pass-dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 0 0 16px;
+    }
+    @media (max-width: 520px) {
+      .pass-dl { grid-template-columns: 1fr; }
+    }
+    .pass-dl dt {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cocoa-muted);
+    }
+    .pass-dl dd {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--cocoa);
+    }
+    .pass-roster {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: var(--border);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.65;
+      margin-bottom: 18px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .pass-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      background: var(--sage-tint);
+      border-top: var(--border-dashed);
+      padding: 34px 16px;
+      text-align: center;
+    }
+    .footer-brand {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      margin: 0 0 6px;
+    }
+    .footer-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--cocoa-muted);
+      margin: 0;
+    }
+
+    /* ---------------- SLIDE-OVER MY TRIPS DRAWER ---------------- */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(74, 56, 48, 0.34);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(100vw, 430px);
+      z-index: 61;
+      background: var(--cream);
+      border-left: var(--border);
+      box-shadow: -12px 0 32px rgba(74, 56, 48, 0.16);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(104%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer.is-open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px;
+      background: var(--white);
+      border-bottom: var(--border-dashed);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-head h2 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin: 0;
+      color: var(--cocoa);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: var(--border);
+      background: var(--cream);
+      color: var(--cocoa);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .trip-stub {
+      background: var(--white);
+      border: var(--border-dashed);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 0 rgba(74, 56, 48, 0.05);
+    }
+    .trip-stub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .trip-stub-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cocoa-muted);
+      line-height: 1.48;
+      margin-bottom: 10px;
+    }
+    .empty-trips {
+      text-align: center;
+      padding: 36px 14px;
+      color: var(--cocoa-muted);
+    }
+
+    /* ---------------- CONFETTI & TOAST ---------------- */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .confetti-bit {
+      position: absolute;
+      top: -12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiDrop var(--dur, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 95;
+      background: var(--cocoa);
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY PILL NAVBAR -->
+  <div class="nav-shell" id="main-nav-shell">
+    <header class="top-nav">
+      <a href="#top" class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="12" fill="#EAF4EE" stroke="rgba(74,56,48,0.14)" stroke-width="1.5" />
+          <circle cx="25" cy="11" r="4" fill="#F8D47C" />
+          <path d="M5,26 L14,12 L20,21 L24,15 L31,26 Z" fill="#6FA684" stroke="#4A3830" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        <span>Dayakkas</span>
+        <span class="pill-18">18+</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#route" class="nav-link">Route</a>
+        <a href="#itinerary" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-itin" data-open-itinerary>Itinerary &#8599;</a>
+        <a href="#book" class="nav-link">Book Trek</a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="btn-trips" id="open-trips-btn" aria-label="Open My Trips">
+          <span class="trips-label">My Trips</span>
+          <span class="trip-badge" id="trip-count" data-count="0">0</span>
+        </button>
+        <button type="button" class="hamburger-btn" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <a href="#route" data-close-mobile>Route</a>
+    <a href="#itinerary" target="_blank" rel="noopener noreferrer" data-open-itinerary data-close-mobile>Itinerary &#8599;</a>
+    <a href="#book" data-close-mobile>Book Trek</a>
+  </div>
+
+  <main id="top">
+    <!-- CUTE ANIMATED STORYBOOK HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-subbrand">Madikeri, Coorg &middot; Kumara Parvatha</span>
+        <h1>Kumara Parvatha, the <span class="accent">Dayakkas</span> way.</h1>
+
+        <div class="hero-badges">
+          <span class="badge-chip berry">18+ Adults Only</span>
+          <span class="badge-chip sage">Max 22 Trekkers &middot; 16 Std + 6 Mattress</span>
+          <span class="badge-chip honey">₹7,599 Std &middot; ₹6,999 Mattress</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#book" class="btn-sage">Book Kumara Parvatha &rarr;</a>
+          <a href="#itinerary" target="_blank" rel="noopener noreferrer" class="btn-cream" data-open-itinerary>View Itinerary &#8599;</a>
+        </div>
+
+        <div class="hero-svg-wrap">
+          <svg viewBox="0 0 980 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Pastel sunrise illustration of Kumara Parvatha hills, blushing rising sun, smiling clouds, butterfly, honey-yellow tent with bunting flags, signpost reading KP 1,712m, and steaming chai mug">
+            <defs>
+              <radialGradient id="kpSunGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFE69E" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#FFE69E" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Blushing Smiling Sun -->
+            <circle class="anim-sun-glow" cx="490" cy="172" r="122" fill="url(#kpSunGlow)" />
+            <circle cx="490" cy="172" r="54" fill="#F8D47C" stroke="#E9BC58" stroke-width="4" />
+            <circle cx="473" cy="166" r="3.4" fill="#4A3830" />
+            <circle cx="507" cy="166" r="3.4" fill="#4A3830" />
+            <ellipse cx="465" cy="176" rx="6.5" ry="3.5" fill="#F29BA8" opacity="0.65" />
+            <ellipse cx="515" cy="176" rx="6.5" ry="3.5" fill="#F29BA8" opacity="0.65" />
+            <path d="M482,176 Q490,184 498,176" fill="none" stroke="#4A3830" stroke-width="2.5" stroke-linecap="round" />
+
+            <!-- Drifting Smiling Cloud Left -->
+            <g class="anim-cloud-a">
+              <path d="M108,118 h102 a23,23 0 0 0 0,-46 a29,29 0 0 0 -52,-12 a21,21 0 0 0 -36,18 a21,21 0 0 0 -14,40 z" fill="#FFFFFF" stroke="rgba(74,56,48,0.12)" stroke-width="2.5" />
+              <circle cx="146" cy="99" r="2.6" fill="#4A3830" />
+              <circle cx="170" cy="99" r="2.6" fill="#4A3830" />
+              <path d="M154,105 Q158,110 162,105" fill="none" stroke="#4A3830" stroke-width="2" stroke-linecap="round" />
+              <circle cx="138" cy="105" r="3.5" fill="#FDECEF" />
+              <circle cx="178" cy="105" r="3.5" fill="#FDECEF" />
+            </g>
+
+            <!-- Drifting Smiling Cloud Right -->
+            <g class="anim-cloud-b">
+              <path d="M744,106 h94 a21,21 0 0 0 0,-42 a25,25 0 0 0 -45,-10 a19,19 0 0 0 -33,14 a19,19 0 0 0 -16,38 z" fill="#FFFFFF" stroke="rgba(74,56,48,0.12)" stroke-width="2.5" />
+              <circle cx="779" cy="89" r="2.5" fill="#4A3830" />
+              <circle cx="803" cy="89" r="2.5" fill="#4A3830" />
+              <path d="M787,95 Q791,100 795,95" fill="none" stroke="#4A3830" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Layered Pastel Western Ghats Hills -->
+            <path d="M0,256 Q160,205 310,232 L426,136 L496,192 L580,126 L705,226 Q850,198 980,250 L980,340 L0,340 Z" fill="#C4DFCA" />
+            <path d="M0,278 Q210,218 420,260 T810,234 T980,264 L980,340 L0,340 Z" fill="#99C7A7" />
+            <path d="M0,308 Q280,262 560,300 T980,282 L980,340 L0,340 Z" fill="#6FA684" />
+
+            <!-- Round Trees -->
+            <g stroke="#4A3830" stroke-width="2.2">
+              <rect x="174" y="268" width="10" height="26" rx="4" fill="#8C6650" />
+              <circle cx="179" cy="250" r="24" fill="#5E9472" />
+              <circle cx="162" cy="258" r="14" fill="#6FA684" />
+              <circle cx="196" cy="258" r="14" fill="#7FB594" />
+
+              <rect x="784" y="266" width="10" height="28" rx="4" fill="#8C6650" />
+              <circle cx="789" cy="248" r="25" fill="#5E9472" />
+              <circle cx="770" cy="256" r="15" fill="#6FA684" />
+              <circle cx="808" cy="258" r="14" fill="#7FB594" />
+            </g>
+
+            <!-- Pastel Bunting Flags -->
+            <path d="M204,250 Q290,272 366,240" fill="none" stroke="#4A3830" stroke-width="2.2" />
+            <polygon points="230,255 244,258 236,271" fill="#F29BA8" stroke="#4A3830" stroke-width="1.5" />
+            <polygon points="256,260 270,261 263,275" fill="#F8D47C" stroke="#4A3830" stroke-width="1.5" />
+            <polygon points="284,261 298,260 292,274" fill="#FFFFFF" stroke="#4A3830" stroke-width="1.5" />
+            <polygon points="312,258 326,255 320,270" fill="#CFE7EE" stroke="#4A3830" stroke-width="1.5" />
+
+            <!-- Honey-Yellow Triangle Tent -->
+            <g transform="translate(366, 216)">
+              <path d="M74,4 L148,96 L0,96 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="3" stroke-linejoin="round" />
+              <path d="M74,4 L106,96 L42,96 Z" fill="#FFE8A8" stroke="#4A3830" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M74,36 L94,96 L54,96 Z" fill="#4A3830" opacity="0.88" />
+            </g>
+
+            <!-- Signpost: KP 1,712m -->
+            <g transform="translate(562, 224)">
+              <rect x="26" y="18" width="9" height="72" rx="3" fill="#8C6650" stroke="#4A3830" stroke-width="2.2" />
+              <rect x="0" y="20" width="76" height="28" rx="8" fill="#FFF5D6" stroke="#4A3830" stroke-width="2.2" />
+              <text x="38" y="38" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11.5" font-weight="700" fill="#4A3830">KP 1,712m</text>
+            </g>
+
+            <!-- Steaming Chai Mug -->
+            <g transform="translate(664, 266)">
+              <g class="anim-steam" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round">
+                <path d="M10,-4 Q15,-12 10,-19" />
+                <path d="M22,-6 Q27,-14 22,-21" />
+              </g>
+              <path d="M33,11 c9,0 9,16 0,16" fill="none" stroke="#F29BA8" stroke-width="4" stroke-linecap="round" />
+              <rect x="0" y="4" width="35" height="32" rx="9" fill="#F29BA8" stroke="#4A3830" stroke-width="2.5" />
+              <ellipse cx="17.5" cy="6" rx="14.5" ry="3.8" fill="#8C6650" stroke="#4A3830" stroke-width="2" />
+            </g>
+
+            <!-- Fluttering Butterfly -->
+            <g class="anim-flutter" transform="translate(684, 174)">
+              <ellipse cx="-6" cy="0" rx="7" ry="5" transform="rotate(-24 -6 0)" fill="#FDECEF" stroke="#4A3830" stroke-width="1.8" />
+              <ellipse cx="6" cy="0" rx="7" ry="5" transform="rotate(24 6 0)" fill="#F29BA8" stroke="#4A3830" stroke-width="1.8" />
+              <line x1="0" y1="-5" x2="0" y2="6" stroke="#4A3830" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Wavy Cream SVG Divider -->
+      <svg class="wave-divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,26 C180,68 360,-10 540,28 C720,66 900,-8 1080,28 C1260,64 1380,14 1440,24 L1440,60 L0,60 Z" fill="#FFF9F0" />
+      </svg>
+    </section>
+
+    <!-- INTERACTIVE 4-STOP BEEDAHALLI ROUTE MAP -->
+    <section id="route" class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow-pill">Beedahalli – Kumara Parvatha – Beedahalli</span>
+          <h2 class="section-title">Your 4-stop ridge route</h2>
+          <p class="section-sub">
+            Season typically runs <strong>October to February</strong> via the Forest Department's Aranya Vihaara portal. Tap any pin below to explore each stage.
+          </p>
+        </div>
+
+        <div class="route-card">
+          <div class="quick-stats">
+            <div class="q-stat"><strong>~12–14 km</strong><span>Round trip</span></div>
+            <div class="q-stat"><strong>~6–8 hrs</strong><span>Walking time</span></div>
+            <div class="q-stat"><strong>Moderate–Hard</strong><span>Steep climb</span></div>
+            <div class="q-stat"><strong>Exit by 5:00 PM</strong><span>Gate 6–9 AM</span></div>
+          </div>
+
+          <svg class="route-svg" viewBox="0 0 760 165" role="img" aria-label="Interactive curved Beedahalli route map to Kumara Parvatha summit">
+            <defs>
+              <linearGradient id="routeArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#6FA684" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#6FA684" stop-opacity="0.03" />
+              </linearGradient>
+            </defs>
+            <path d="M40,142 Q200,130 280,100 T520,62 T682,26 L720,142 Z" fill="url(#routeArea)" />
+            <path d="M40,142 Q200,130 280,100 T520,62 T682,26" fill="none" stroke="#6FA684" stroke-width="5" stroke-linecap="round" />
+            <path d="M40,142 Q200,130 280,100 T520,62 T682,26" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="4 9" stroke-linecap="round" />
+
+            <g class="route-pin" data-stop="0" tabindex="0" role="button" aria-label="Stop 1: Beedahalli Checkpost">
+              <circle cx="70" cy="138" r="12" fill="#F8D47C" stroke="#4A3830" stroke-width="2.5" />
+              <text x="70" y="142" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#4A3830">1</text>
+            </g>
+            <g class="route-pin" data-stop="1" tabindex="0" role="button" aria-label="Stop 2: Shola Forest Trail">
+              <circle cx="272" cy="103" r="10" fill="#FFFFFF" stroke="#2E5440" stroke-width="2.5" />
+              <text x="272" y="107" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#2E5440">2</text>
+            </g>
+            <g class="route-pin" data-stop="2" tabindex="0" role="button" aria-label="Stop 3: Open Grassland Climb">
+              <circle cx="496" cy="66" r="10" fill="#FFFFFF" stroke="#2E5440" stroke-width="2.5" />
+              <text x="496" y="70" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#2E5440">3</text>
+            </g>
+            <g class="route-pin" data-stop="3" tabindex="0" role="button" aria-label="Stop 4: KP Summit">
+              <circle cx="682" cy="26" r="10" fill="#FFFFFF" stroke="#2E5440" stroke-width="2.5" />
+              <text x="682" y="30" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#2E5440">4</text>
+            </g>
+          </svg>
+
+          <div class="route-pills" id="route-pills"></div>
+          <div class="stop-detail" id="stop-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM (18+ ONLY, MAX 22 TREKKERS: 16 STD + 6 MATTRESS) + TORN-EDGE PAPER RECEIPT -->
+    <section id="book" class="section">
+      <div class="section-inner">
+        <div class="section-head">
+          <span class="eyebrow-pill">18+ Adults Only &middot; Max 22 Trekkers</span>
+          <h2 class="section-title">Book Kumara Parvatha</h2>
+          <p class="section-sub">
+            Up to <strong>22 adults (18+)</strong> per booking: <strong>16 Standard</strong> spots at <strong>₹7,599/person</strong> and <strong>6 Mattress</strong> spots at <strong>₹6,999/person</strong>. Details send straight to WhatsApp.
+          </p>
+        </div>
+
+        <div class="book-grid" id="booking-layout">
+          <!-- Left: Form -->
+          <div class="form-card">
+            <div class="form-card-head">
+              <h3>Trekker Details</h3>
+              <span class="pill-18">18+ Adults Only</span>
+            </div>
+
+            <div class="form-error" id="form-error" role="alert"></div>
+
+            <form id="kp-form" novalidate>
+              <div class="field">
+                <label for="trek-date">Preferred trek date *</label>
+                <input type="date" id="trek-date" required />
+              </div>
+
+              <div class="field">
+                <span class="field-label">Group Size &amp; Stay Type (Max 22 total)</span>
+                <div class="dual-stepper-grid">
+                  <div class="stepper-card std">
+                    <div>
+                      <strong>Standard · ₹7,599</strong>
+                      <small>Up to 16 people</small>
+                    </div>
+                    <div class="stepper-ctrl">
+                      <button type="button" id="std-minus" aria-label="Decrease standard trekkers">&minus;</button>
+                      <span class="stepper-val" id="std-val">2</span>
+                      <button type="button" id="std-plus" aria-label="Increase standard trekkers">+</button>
+                    </div>
+                  </div>
+                  <div class="stepper-card mat">
+                    <div>
+                      <strong>Mattress · ₹6,999</strong>
+                      <small>Max 6 spots (save ₹600)</small>
+                    </div>
+                    <div class="stepper-ctrl">
+                      <button type="button" id="mat-minus" aria-label="Decrease mattress trekkers">&minus;</button>
+                      <span class="stepper-val" id="mat-val">0</span>
+                      <button type="button" id="mat-plus" aria-label="Increase mattress trekkers">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="capacity-box">
+                  <div class="capacity-head">
+                    <span id="capacity-label">Total: 2 / 22 trekkers (2 Standard · 0 Mattress)</span>
+                    <button type="button" class="quick-fill-btn" id="fill-full-group-btn">Select All 22</button>
+                  </div>
+                  <div class="cap-dots" id="capacity-dots" aria-hidden="true"></div>
+                </div>
+
+                <p class="field-note" id="slot-helper-note" hidden></p>
+              </div>
+
+              <div class="field">
+                <div class="roster-head">
+                  <span class="field-label" style="margin:0;">Trekker Names &amp; Ages (18+ Only)</span>
+                  <span class="roster-count-pill" id="roster-filled-badge">Names filled: 0 / 2</span>
+                </div>
+                <div class="roster-box" id="roster-container"></div>
+                <small id="roster-scroll-hint" hidden style="display:block;font-size:0.74rem;font-weight:700;color:var(--cocoa-muted);">
+                  Scroll inside the box above to enter all selected trekkers.
+                </small>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="lead-phone">Lead phone / WhatsApp *</label>
+                  <input type="tel" id="lead-phone" placeholder="+91 98XXX XXXXX" autocomplete="tel" required />
+                </div>
+                <div class="field">
+                  <label for="emerg-contact">Emergency contact (optional)</label>
+                  <input type="text" id="emerg-contact" placeholder="Name &amp; phone number" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="lead-notes">Notes (optional)</label>
+                <textarea id="lead-notes" placeholder="e.g., arrival time from Madikeri"></textarea>
+              </div>
+
+              <label class="confirm-check-box">
+                <input type="checkbox" id="confirm-18plus" />
+                <span>All trekkers are 18+ years old and will carry original valid government photo ID (non-Aadhaar).</span>
+              </label>
+
+              <button type="submit" class="btn-wa" style="width:100%;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.21c-.24.68-1.42 1.31-1.95 1.39-.5.08-1.12.11-1.8-.11a16.4 16.4 0 0 1-1.64-.61c-2.89-1.25-4.78-4.18-4.92-4.37-.15-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.3.38-.43.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                Confirm &amp; Send to WhatsApp (+91 90190 71939)
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Sticky Torn-Edge Paper Receipt -->
+          <div class="receipt-wrapper" aria-live="polite">
+            <div class="receipt-paper">
+              <div class="receipt-top">
+                <span class="receipt-kicker">DAYAKKAS &middot; KP RECEIPT</span>
+                <span class="pill-18">18+ ONLY</span>
+              </div>
+              <hr class="receipt-divider" />
+
+              <div class="receipt-row">
+                <span>Date</span>
+                <strong id="rec-date">—</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Route</span>
+                <strong>Beedahalli Round Trip</strong>
+              </div>
+              <div class="receipt-row">
+                <span>Trekkers (18+)</span>
+                <strong id="rec-count">2 / 22 adults</strong>
+              </div>
+
+              <hr class="receipt-divider" />
+
+              <div class="receipt-row" id="rec-std-row">
+                <span id="rec-std-label">Standard (₹7,599 &times; 2)</span>
+                <strong id="rec-std-val">₹15,198</strong>
+              </div>
+              <div class="receipt-row" id="rec-mat-row" hidden>
+                <span id="rec-mat-label">Mattress (₹6,999 &times; 0)</span>
+                <strong id="rec-mat-val">₹0</strong>
+              </div>
+
+              <div class="receipt-row total">
+                <span>Total Cost</span>
+                <span id="rec-total">₹15,198</span>
+              </div>
+
+              <p class="receipt-foot">
+                Sends directly to Dayakkas WhatsApp: <strong>+91 90190 71939</strong>
+              </p>
+            </div>
+            <div class="receipt-zigzag" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Perforated Boarding Pass Confirmation -->
+        <div id="pass-view" hidden aria-live="polite">
+          <div class="pass-card">
+            <div class="pass-top">
+              <span class="pass-stamp">18+ VERIFIED &middot; DAYAKKAS</span>
+              <span class="pass-ref" id="pass-ref">DYK-KP-000000</span>
+            </div>
+
+            <div class="pass-tear" aria-hidden="true"></div>
+
+            <dl class="pass-dl" id="pass-dl"></dl>
+            <div class="pass-roster" id="pass-roster"></div>
+
+            <p style="text-align:center;font-size:0.84rem;font-weight:700;color:var(--sage-deep);margin:0 0 14px;">
+              WhatsApp opens in a new tab &mdash; tap the green button below anytime to send your details to <strong>+91 90190 71939</strong>.
+            </p>
+
+            <div class="pass-actions">
+              <a class="btn-wa" id="wa-send-btn" href="https://wa.me/919019071939" target="_blank" rel="noopener noreferrer">
+                Send on WhatsApp (+91 90190 71939)
+              </a>
+              <button type="button" class="btn-cream" id="copy-summary-btn">Copy Summary</button>
+              <button type="button" class="btn-cream" id="download-txt-btn">Download .txt Pass</button>
+              <button type="button" class="btn-berry" id="book-another-btn">Book Another Group</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- COZY MINIMAL FOOTER -->
+  <footer id="main-footer">
+    <p class="footer-brand">Dayakkas &middot; Kumara Parvatha, Coorg</p>
+    <p class="footer-note">
+      18+ adults only &middot; Max 22 trekkers (16 Std + 6 Mattress) &middot;
+      <a href="#itinerary" target="_blank" rel="noopener noreferrer" data-open-itinerary style="color:var(--sage-deep);font-weight:700;">Itinerary &#8599;</a> &middot;
+      <a href="https://wa.me/919019071939" target="_blank" rel="noopener noreferrer" style="color:var(--sage-deep);font-weight:700;">WhatsApp +91 90190 71939</a>
+    </p>
+  </footer>
+
+  <!-- DEDICATED ITINERARY + STATIC TRAIL READINESS VIEW (OPENS IN NEW TAB VIA #itinerary) -->
+  <section id="itinerary-view" class="itinerary-page" hidden aria-label="Dayakkas Kumara Parvatha Itinerary and Static Packing List">
+    <div class="itin-container">
+      <div class="itin-topbar">
+        <a href="#top" class="brand" data-back-to-booking>
+          <svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="12" fill="#EAF4EE" stroke="rgba(74,56,48,0.14)" stroke-width="1.5" />
+            <circle cx="25" cy="11" r="4" fill="#F8D47C" />
+            <path d="M5,26 L14,12 L20,21 L24,15 L31,26 Z" fill="#6FA684" stroke="#4A3830" stroke-width="1.6" stroke-linejoin="round" />
+          </svg>
+          <span>Dayakkas</span>
+          <span class="pill-18">18+</span>
+        </a>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <a href="#book" class="btn-cream" style="padding:8px 16px;font-size:0.84rem;" data-back-to-booking>&larr; Back to Booking</a>
+          <a href="https://wa.me/919019071939" target="_blank" rel="noopener noreferrer" class="btn-wa" style="padding:8px 16px;font-size:0.84rem;">WhatsApp +91 90190 71939</a>
+        </div>
+      </div>
+
+      <div class="itin-hero">
+        <span class="eyebrow-pill">Kumara Parvatha Trek &middot; 18+ Adults Only</span>
+        <h1>Itinerary &amp; What to Carry</h1>
+        <p>
+          Everything Dayakkas provides for your Beedahalli route trek, followed by our static <strong>Trail Readiness</strong> essential pack checklist.
+        </p>
+        <span class="itin-note-pill">Sample schedule &mdash; final timings are confirmed by Dayakkas on WhatsApp</span>
+      </div>
+
+      <!-- Part 1: What We Provide (Itinerary) -->
+      <div class="itin-card">
+        <h2 class="itin-card-title">What Dayakkas Provides</h2>
+        <p class="itin-card-sub">Editable group plan for up to 22 trekkers (16 Standard at ₹7,599 &amp; 6 Mattress at ₹6,999).</p>
+        <div class="inclusions-row" id="itinerary-inclusions"></div>
+        <div class="timeline-grid" id="itinerary-timeline"></div>
+      </div>
+
+      <!-- Part 2: Static, Non-Clickable Trail Readiness -->
+      <div class="itin-card">
+        <h2 class="itin-card-title">Trail Readiness &mdash; Essential Pack Checklist</h2>
+        <p class="itin-card-sub">Static reference guide of what to carry for the trek (read-only list).</p>
+
+        <h3 class="subhead-label">What to Carry (12 Essentials)</h3>
+        <div class="pack-grid" id="static-pack-grid"></div>
+
+        <h3 class="subhead-label">18+ Body &amp; Timing Notes</h3>
+        <div class="fitness-grid" id="static-fitness-grid"></div>
+
+        <div class="leave-strip" aria-label="Zero-plastic forest rules">
+          <h3 class="leave-strip-title">Leave at Base &middot; Zero-Plastic Forest Rules</h3>
+          <div class="leave-grid" id="leave-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE-OVER MY TRIPS DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="trips-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawer-title">My Trips</h2>
+      <button type="button" class="drawer-close" id="close-drawer-btn" aria-label="Close My Trips">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div id="confetti-layer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------
+         EDITABLE CONFIGURATION — Adjust per-adult rate & WhatsApp here
+         ---------------------------------------------------------------- */
+      const TREK_CONFIG = {
+        standardRate: 7599,          // INR per 18+ Standard spot (max 16)
+        mattressRate: 6999,          // INR per 18+ Mattress spot (max 6)
+        maxStandard: 16,
+        maxMattress: 6,
+        maxTotal: 22,
+        hostWhatsApp: '919019071939',
+        hostPhoneDisplay: '+91 90190 71939',
+        minAge: 18,
+        storageKey: 'dayakkas_kp_18plus_trips_v2'
+      };
+
+      const ITINERARY_INCLUSIONS = [
+        'Stay at Dayakkas (16 Std / 6 Mattress)',
+        'Home-Style Meals & Packed Tiffin',
+        'Guided Kumara Parvatha Trek',
+        'Beedahalli Base Transfer Coordination',
+        'Forest Permit Guidance',
+        'Group First-Aid Support'
+      ];
+
+      const ITINERARY_DAYS = [
+        {
+          badge: 'DAY 1',
+          title: 'Arrival & Settling In at Dayakkas, Madikeri',
+          points: [
+            'Warm welcome & check-in to allocated Standard (16 spots) or Mattress (6 spots) stay.',
+            'Evening tea/coffee & home-style snacks to relax and meet the group.',
+            'Hearty dinner, quick trek safety briefing, ID check reminder & early lights-out.'
+          ]
+        },
+        {
+          badge: 'DAY 2',
+          title: 'Kumara Parvatha Trek Day (Beedahalli Route)',
+          points: [
+            'Early pre-dawn wake-up, light breakfast & packed reusable-box tiffin.',
+            'Group transfer to Beedahalli forest checkpost for entry check & zero-plastic inspection.',
+            'Guided climb via Kallu Mantapa & Shesha Parvatha to Kumara Parvatha Summit (~1,712 m).',
+            'Descend back before the 5:00 PM gate exit, return transfer to Dayakkas, hot refreshments & dinner.'
+          ]
+        },
+        {
+          badge: 'DAY 3',
+          title: 'Slow Morning & Farewell Departure',
+          points: [
+            'Unwind over morning coffee/breakfast at Dayakkas.',
+            'Freshen up, pack gear, group farewell photos & checkout.'
+          ]
+        }
+      ];
+
+      const ROUTE_STOPS = [
+        {
+          title: 'Beedahalli Base & Forest Checkpost',
+          dist: 'Start · ~950 m',
+          vibe: 'Start Gate',
+          tip: '18+ original valid photo ID verification and zero-plastic bag check. Fill steel bottles before stepping in.'
+        },
+        {
+          title: 'Kallu Mantapa Stone Shelter',
+          dist: '~1,320 m · Shaded canopy',
+          vibe: 'Forest Climb',
+          tip: 'Steady climb under shola canopy over tangled roots. Pause briefly at the stone shelter to hydrate.'
+        },
+        {
+          title: 'Shesha Parvatha Ridge',
+          dist: '~1,540 m · Exposed ridge',
+          vibe: 'Steep Ridge',
+          tip: 'Breezy open ridge with panoramic Western Ghats views — sip water steadily and wear your sun cap.'
+        },
+        {
+          title: 'Kumara Parvatha Summit Peak',
+          dist: '1,712 m · ~14 km round trip · 7–8 hrs',
+          vibe: 'Peak Views',
+          tip: 'Pushpagiri summit views! Turn around by ~12:30 PM so you exit the checkpost cleanly before 5:00 PM.'
+        }
+      ];
+
+      /* ----------------------------------------------------------------
+         CUSTOM SMALL INLINE SVG ICONS (36x36 viewBox, zero clipping)
+         ---------------------------------------------------------------- */
+      const ICONS = {
+        bottle: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="13" y="3" width="10" height="5" rx="2" fill="#4A3830"/><rect x="11" y="7" width="14" height="2.5" rx="1" fill="#F8D47C"/><rect x="10" y="9" width="16" height="23" rx="6" fill="#FFFFFF" stroke="#4A3830" stroke-width="2"/><path d="M11,20 Q14.5,17 18,20 T25,20 V26 A5,5 0 0 1 20,31 H16 A5,5 0 0 1 11,26 Z" fill="#8CD0E3"/><path d="M14,13 v4" stroke="#CFE7EE" stroke-width="2" stroke-linecap="round"/><circle cx="21" cy="24" r="1.4" fill="#FFFFFF"/></svg>',
+        boot: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M8,10 h9 v10 h7 c3.5,0 5.5,2.5 5.5,5.5 v2.5 H8 Z" fill="#B57E5D" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><path d="M7,27 h23 v3 H7 Z" fill="#4A3830" rx="1"/><line x1="11" y1="14" x2="15" y2="14" stroke="#FFF9F0" stroke-width="1.8" stroke-linecap="round"/><line x1="11" y1="18" x2="15" y2="18" stroke="#FFF9F0" stroke-width="1.8" stroke-linecap="round"/><path d="M19,21 l2,2" stroke="#F8D47C" stroke-width="2" stroke-linecap="round"/></svg>',
+        daypack: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M13,9 V6 a5,5 0 0 1 10,0 V9" fill="none" stroke="#4A3830" stroke-width="2"/><rect x="8" y="9" width="20" height="22" rx="7" fill="#6FA684" stroke="#4A3830" stroke-width="2"/><rect x="12" y="19" width="12" height="9" rx="3" fill="#F8D47C" stroke="#4A3830" stroke-width="1.8"/><line x1="13" y1="22" x2="23" y2="22" stroke="#4A3830" stroke-width="1.5"/><circle cx="18" cy="14" r="1.5" fill="#FFF9F0"/></svg>',
+        ors: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M9,8 l3,2 l3,-2 l3,2 l3,-2 l3,2 l3,-2 v20 a2,2 0 0 1 -2,2 H11 a2,2 0 0 1 -2,-2 Z" fill="#FFF5D6" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="19" r="5" fill="#F8D47C" stroke="#4A3830" stroke-width="1.6"/><path d="M18,16 v6 M15,19 h6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        tiffin: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="13" width="22" height="16" rx="5" fill="#F29BA8" stroke="#4A3830" stroke-width="2"/><path d="M6,15 a6,6 0 0 1 6,-5 h12 a6,6 0 0 1 6,5 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="2"/><rect x="15" y="17" width="6" height="4" rx="1.5" fill="#FFFFFF" stroke="#4A3830" stroke-width="1.5"/><path d="M12,24 h12" stroke="#FFF9F0" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        poncho: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M12,11 a6,6 0 0 1 12,0 l6,8 l-4,3 l-2,-3 v11 H12 V19 l-2,3 l-4,-3 Z" fill="#8CD0E3" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><line x1="18" y1="13" x2="18" y2="30" stroke="#4A3830" stroke-width="1.6"/><circle cx="8" cy="10" r="1.8" fill="#5CB6D1"/><circle cx="29" cy="11" r="1.8" fill="#5CB6D1"/></svg>',
+        cap: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M8,22 a10,10 0 0 1 20,0 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="2"/><path d="M18,22 h12 c2,0 2,4 -1,4 H8 Z" fill="#F29BA8" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><circle cx="18" cy="11.5" r="2" fill="#4A3830"/></svg>',
+        socks: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M10,7 h7 v14 l4,3 a3.5,3.5 0 0 1 -2,6 H13 a4,4 0 0 1 -3,-4 Z" fill="#FFFFFF" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><line x1="10" y1="12" x2="17" y2="12" stroke="#F29BA8" stroke-width="2.5"/><line x1="10" y1="16" x2="17" y2="16" stroke="#6FA684" stroke-width="2.5"/><path d="M21,10 h6 v12 l3,2.5 a3,3 0 0 1 -2,5 h-5" fill="#FFF5D6" stroke="#4A3830" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+        firstaid: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M14,11 V8 h8 v3" fill="none" stroke="#4A3830" stroke-width="2"/><rect x="6" y="11" width="24" height="19" rx="5" fill="#FFFFFF" stroke="#4A3830" stroke-width="2"/><path d="M18,16 v9 M13.5,20.5 h9" stroke="#F29BA8" stroke-width="3.6" stroke-linecap="round"/></svg>',
+        torch: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><polygon points="22,12 34,6 34,26 22,20" fill="#FFF5D6"/><rect x="6" y="13" width="14" height="10" rx="3" fill="#6FA684" stroke="#4A3830" stroke-width="2"/><path d="M20,12 h3 v12 h-3 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="1.8"/><circle cx="11" cy="18" r="1.8" fill="#FFF9F0"/></svg>',
+        idcard: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="4" y="8" width="28" height="20" rx="4" fill="#FFFFFF" stroke="#4A3830" stroke-width="2"/><rect x="7" y="12" width="9" height="11" rx="2" fill="#CFE7EE" stroke="#4A3830" stroke-width="1.4"/><circle cx="11.5" cy="16" r="2.2" fill="#6FA684"/><path d="M8.5,22 c0.8,-2.5 5.2,-2.5 6,0" fill="#6FA684"/><line x1="19" y1="14" x2="28" y2="14" stroke="#4A3830" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="19" x2="26" y2="19" stroke="#F29BA8" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="23" x2="24" y2="23" stroke="#C8B6AA" stroke-width="1.8" stroke-linecap="round"/></svg>',
+        powerbank: '<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="10" y="6" width="16" height="24" rx="4" fill="#FDECEF" stroke="#4A3830" stroke-width="2"/><path d="M19,11 l-4,7 h4 l-2,7 l6,-8 h-4 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="1.3" stroke-linejoin="round"/><circle cx="14" cy="27" r="1.1" fill="#6FA684"/><circle cx="18" cy="27" r="1.1" fill="#6FA684"/><circle cx="22" cy="27" r="1.1" fill="#6FA684"/></svg>',
+        // Part B fitness icons
+        walk: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M6,22 h19 a3,3 0 0 0 0,-6 h-4 l-4,-5 h-4 l-2,6 H6 Z" fill="#6FA684" stroke="#4A3830" stroke-width="2" stroke-linejoin="round"/><path d="M23,8 c1.5,-2.5 5,-1.5 5,1.5 c0,2.5 -5,5.5 -5,5.5 s-5,-3 -5,-5.5 c0,-3 3.5,-4 5,-1.5 z" fill="#F29BA8"/></svg>',
+        stairs: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5,25 h6 v-5 h6 v-5 h6 v-5 h4" fill="none" stroke="#4A3830" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10,13 l8,-6 m0,0 h-4 m4,0 v4" fill="none" stroke="#6FA684" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        clock: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="10" fill="#FFF5D6" stroke="#4A3830" stroke-width="2"/><path d="M16,12 v5 l4,2.5" fill="none" stroke="#4A3830" stroke-width="2.2" stroke-linecap="round"/><path d="M7,8 l3,-2 M25,8 l-3,-2" stroke="#F29BA8" stroke-width="2.8" stroke-linecap="round"/></svg>',
+        // Part C leave at base icons (with coral diagonal slash)
+        noBag: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M9,11 h14 l1.5,14 h-17 Z" fill="#FFFFFF" stroke="#4A3830" stroke-width="1.8" stroke-linejoin="round"/><path d="M12,11 V9 a4,4 0 0 1 8,0 v2" fill="none" stroke="#4A3830" stroke-width="1.8"/><line x1="6" y1="6" x2="26" y2="26" stroke="#C4596C" stroke-width="3" stroke-linecap="round"/></svg>',
+        noWipes: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="13" width="20" height="12" rx="3" fill="#CFE7EE" stroke="#4A3830" stroke-width="1.8"/><path d="M12,13 q4,-7 8,0" fill="#FFFFFF" stroke="#4A3830" stroke-width="1.6"/><line x1="6" y1="6" x2="26" y2="26" stroke="#C4596C" stroke-width="3" stroke-linecap="round"/></svg>',
+        noSpeaker: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="8" y="8" width="16" height="16" rx="4" fill="#F8D47C" stroke="#4A3830" stroke-width="1.8"/><circle cx="16" cy="16" r="4" fill="#FFFFFF" stroke="#4A3830" stroke-width="1.6"/><line x1="6" y1="6" x2="26" y2="26" stroke="#C4596C" stroke-width="3" stroke-linecap="round"/></svg>',
+        noFlame: '<svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16,6 c5,6 7,9 7,13 a7,7 0 0 1 -14,0 c0,-4 3,-7 7,-13 Z" fill="#F8D47C" stroke="#4A3830" stroke-width="1.8"/><line x1="6" y1="6" x2="26" y2="26" stroke="#C4596C" stroke-width="3" stroke-linecap="round"/></svg>'
+      };
+
+      const PACK_ITEMS = [
+        { id: 'bottle', title: 'Water Bottle (2L+)', sub: 'Reusable steel/flask', bg: 'sky' },
+        { id: 'boot', title: 'Trekking Shoes', sub: 'Chunky grip sole', bg: 'cream' },
+        { id: 'daypack', title: 'Daypack (20–30L)', sub: 'Comfy straps', bg: 'sage' },
+        { id: 'ors', title: 'Electrolytes / ORS', sub: 'Hydration sachets', bg: 'honey' },
+        { id: 'tiffin', title: 'Trail Snacks', sub: 'Steel box · zero plastic', bg: 'berry' },
+        { id: 'poncho', title: 'Rain Poncho / Jacket', sub: 'Light shell layer', bg: 'sky' },
+        { id: 'cap', title: 'Sun Cap', sub: 'Curved brim shade', bg: 'honey' },
+        { id: 'socks', title: 'Extra / Leech Socks', sub: 'Cozy dry pair', bg: 'cream' },
+        { id: 'firstaid', title: 'First-Aid Kit', sub: 'Bandages & tape', bg: 'berry' },
+        { id: 'torch', title: 'Headlamp / Torch', sub: 'With charged cells', bg: 'sage' },
+        { id: 'idcard', title: 'Govt Photo ID (18+)', sub: 'DL, Passport or Voter ID', bg: 'sky' },
+        { id: 'powerbank', title: 'Power Bank', sub: 'For emergency charge', bg: 'berry' }
+      ];
+
+      const FITNESS_ITEMS = [
+        { id: 'walk', title: '10 km walk comfort', sub: 'Walked ~10 km recently' },
+        { id: 'stairs', title: 'Stair climb stamina', sub: 'Can climb steady stairs/hills' },
+        { id: 'clock', title: 'Early gate & 5 PM exit', sub: 'Arrive 6–9 AM, out by 5 PM' }
+      ];
+
+      const LEAVE_ITEMS = [
+        { icon: 'noBag', label: 'Plastic Bags' },
+        { icon: 'noWipes', label: 'Wet Wipes / Tissue' },
+        { icon: 'noSpeaker', label: 'Speakers' },
+        { icon: 'noFlame', label: 'Lighters / Smokes' }
+      ];
+
+      /* ----------------------------------------------------------------
+         SAFE STORAGE & HELPERS
+         ---------------------------------------------------------------- */
+      const mem = {};
+      function safeGet(k, fallback) {
+        try {
+          const v = window.localStorage ? window.localStorage.getItem(k) : mem[k];
+          return v ? JSON.parse(v) : fallback;
+        } catch (_) {
+          return mem[k] ? JSON.parse(mem[k]) : fallback;
+        }
+      }
+      function safeSet(k, val) {
+        const s = JSON.stringify(val);
+        mem[k] = s;
+        try { if (window.localStorage) window.localStorage.setItem(k, s); } catch (_) { /* ok */ }
+      }
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+      function fmtINR(n) {
+        return '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+      }
+      function fmtISO(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function fmtDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '—';
+        const p = iso.split('-').map(Number);
+        return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-IN', {
+          weekday: 'short', day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+      function genRef() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return 'DYK-KP-' + out;
+      }
+
+      let toastTimer = null;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => el.classList.remove('is-visible'), 2700);
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(okMsg), () => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast(okMsg); } catch (_) { toast('Please copy manually.'); }
+        document.body.removeChild(ta);
+      }
+
+      /* ----------------------------------------------------------------
+         APP STATE
+         ---------------------------------------------------------------- */
+      const state = {
+        activeStop: 0,
+        standardCount: 2,
+        mattressCount: 0,
+        trips: safeGet(TREK_CONFIG.storageKey, []),
+        standardRoster: [
+          { name: '', age: '' },
+          { name: '', age: '' }
+        ],
+        mattressRoster: [],
+        lastPass: null
+      };
+
+      const el = {
+        mainNavShell: document.getElementById('main-nav-shell'),
+        mobileMenu: document.getElementById('mobile-menu'),
+        mainTop: document.getElementById('top'),
+        mainFooter: document.getElementById('main-footer'),
+        itineraryView: document.getElementById('itinerary-view'),
+        itineraryInclusions: document.getElementById('itinerary-inclusions'),
+        itineraryTimeline: document.getElementById('itinerary-timeline'),
+        routePills: document.getElementById('route-pills'),
+        stopDetail: document.getElementById('stop-detail'),
+        staticPackGrid: document.getElementById('static-pack-grid'),
+        staticFitnessGrid: document.getElementById('static-fitness-grid'),
+        leaveGrid: document.getElementById('leave-grid'),
+        trekDate: document.getElementById('trek-date'),
+        stdVal: document.getElementById('std-val'),
+        stdMinus: document.getElementById('std-minus'),
+        stdPlus: document.getElementById('std-plus'),
+        matVal: document.getElementById('mat-val'),
+        matMinus: document.getElementById('mat-minus'),
+        matPlus: document.getElementById('mat-plus'),
+        capacityLabel: document.getElementById('capacity-label'),
+        capacityDots: document.getElementById('capacity-dots'),
+        slotHelperNote: document.getElementById('slot-helper-note'),
+        rosterFilledBadge: document.getElementById('roster-filled-badge'),
+        rosterScrollHint: document.getElementById('roster-scroll-hint'),
+        rosterContainer: document.getElementById('roster-container'),
+        formError: document.getElementById('form-error'),
+        recDate: document.getElementById('rec-date'),
+        recCount: document.getElementById('rec-count'),
+        recStdRow: document.getElementById('rec-std-row'),
+        recStdLabel: document.getElementById('rec-std-label'),
+        recStdVal: document.getElementById('rec-std-val'),
+        recMatRow: document.getElementById('rec-mat-row'),
+        recMatLabel: document.getElementById('rec-mat-label'),
+        recMatVal: document.getElementById('rec-mat-val'),
+        recTotal: document.getElementById('rec-total'),
+        bookingLayout: document.getElementById('booking-layout'),
+        passView: document.getElementById('pass-view'),
+        tripCount: document.getElementById('trip-count'),
+        drawer: document.getElementById('trips-drawer'),
+        backdrop: document.getElementById('drawer-backdrop'),
+        drawerBody: document.getElementById('drawer-body')
+      };
+
+      /* ----------------------------------------------------------------
+         RENDERERS
+         ---------------------------------------------------------------- */
+      function renderItineraryPage() {
+        el.itineraryInclusions.innerHTML = ITINERARY_INCLUSIONS
+          .map((inc) => '<span class="incl-pill">&#10003; ' + esc(inc) + '</span>')
+          .join('');
+
+        el.itineraryTimeline.innerHTML = ITINERARY_DAYS.map((d) => (
+          '<article class="day-block">' +
+          '<div class="day-head">' +
+          '<span class="day-badge">' + esc(d.badge) + '</span>' +
+          '<h3 class="day-title">' + esc(d.title) + '</h3>' +
+          '</div>' +
+          '<ul class="day-points">' +
+          d.points.map((pt) => '<li>' + esc(pt) + '</li>').join('') +
+          '</ul></article>'
+        )).join('');
+
+        // Static, non-clickable Trail Readiness cards (no checkboxes, no labels)
+        el.staticPackGrid.innerHTML = PACK_ITEMS.map((item) => (
+          '<div class="static-pack-card">' +
+          '<span class="icon-circle ' + esc(item.bg) + '">' + ICONS[item.id] + '</span>' +
+          '<span class="pack-name">' + esc(item.title) + '</span>' +
+          '<span class="pack-sub">' + esc(item.sub) + '</span>' +
+          '</div>'
+        )).join('');
+
+        el.staticFitnessGrid.innerHTML = FITNESS_ITEMS.map((f) => (
+          '<div class="static-fit-card">' +
+          '<span class="fit-icon">' + ICONS[f.id] + '</span>' +
+          '<span><strong>' + esc(f.title) + '</strong><span>' + esc(f.sub) + '</span></span>' +
+          '</div>'
+        )).join('');
+
+        el.leaveGrid.innerHTML = LEAVE_ITEMS.map((item) => (
+          '<div class="leave-item">' + ICONS[item.icon] + '<span>' + esc(item.label) + '</span></div>'
+        )).join('');
+      }
+
+      function buildStandaloneItineraryHtml() {
+        const cssText = document.querySelector('style').textContent;
+        const innerHtml = el.itineraryView.innerHTML.replace(
+          /href="#book"/g,
+          'href="#" onclick="window.close(); return false;"'
+        );
+        return '<!DOCTYPE html><html lang="en"><head>' +
+          '<meta charset="UTF-8" />' +
+          '<meta name="viewport" content="width=device-width, initial-scale=1.0" />' +
+          '<title>Dayakkas — Itinerary & What to Carry (Kumara Parvatha 18+)</title>' +
+          '<link rel="preconnect" href="https://fonts.googleapis.com" />' +
+          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />' +
+          '<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />' +
+          '<style>' + cssText + '</style></head>' +
+          '<body><section class="itinerary-page">' + innerHtml + '</section></body></html>';
+      }
+
+      function applyRoute() {
+        const params = new URLSearchParams(window.location.search);
+        const isItin = window.location.hash === '#itinerary' || params.get('view') === 'itinerary';
+        el.mainNavShell.hidden = isItin;
+        el.mobileMenu.hidden = isItin;
+        el.mainTop.hidden = isItin;
+        el.mainFooter.hidden = isItin;
+        el.itineraryView.hidden = !isItin;
+        if (isItin) {
+          document.title = 'Dayakkas — Itinerary & What to Carry (Kumara Parvatha 18+)';
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else {
+          document.title = 'Dayakkas — Kumara Parvatha Trek (18+)';
+        }
+      }
+
+      function renderRouteStop(idx) {
+        state.activeStop = idx;
+        document.querySelectorAll('.route-pin').forEach((g) => {
+          const i = Number(g.getAttribute('data-stop'));
+          const c = g.querySelector('circle');
+          const t = g.querySelector('text');
+          c.setAttribute('fill', i === idx ? '#F8D47C' : '#FFFFFF');
+          c.setAttribute('stroke', i === idx ? '#4A3830' : '#2E5440');
+          c.setAttribute('r', i === idx ? '12' : '10');
+          t.setAttribute('fill', i === idx ? '#4A3830' : '#2E5440');
+        });
+
+        el.routePills.innerHTML = ROUTE_STOPS.map((s, i) => (
+          '<button type="button" class="stop-pill' + (i === idx ? ' is-active' : '') + '" data-stop-btn="' + i + '">' +
+          (i + 1) + '. ' + esc(s.title) +
+          '<small>' + esc(s.dist) + '</small></button>'
+        )).join('');
+
+        const s = ROUTE_STOPS[idx];
+        el.stopDetail.innerHTML =
+          '<div><strong>' + (idx + 1) + '. ' + esc(s.title) + '</strong><p>' + esc(s.tip) + '</p></div>' +
+          '<span class="stop-tag">' + esc(s.vibe) + '</span>';
+      }
+
+      function totalTrekkers() {
+        return state.standardCount + state.mattressCount;
+      }
+
+      function ensureRosterSize() {
+        // Keep Standard & Mattress rosters separate so stepper edits never erase typed names
+        while (state.standardRoster.length < state.standardCount) {
+          state.standardRoster.push({ name: '', age: '' });
+        }
+        while (state.mattressRoster.length < state.mattressCount) {
+          state.mattressRoster.push({ name: '', age: '' });
+        }
+      }
+
+      function updateFilledBadge() {
+        const stdFilled = state.standardRoster.slice(0, state.standardCount).filter((r) => (r.name || '').trim().length >= 2).length;
+        const matFilled = state.mattressRoster.slice(0, state.mattressCount).filter((r) => (r.name || '').trim().length >= 2).length;
+        const tot = totalTrekkers();
+        el.rosterFilledBadge.textContent = 'Names filled: ' + (stdFilled + matFilled) + ' / ' + tot;
+      }
+
+      function renderRoster() {
+        ensureRosterSize();
+        const combined = [];
+        for (let i = 0; i < state.standardCount; i++) {
+          combined.push({ pool: 'standard', poolIdx: i, spotType: 'Standard', rate: TREK_CONFIG.standardRate, data: state.standardRoster[i] });
+        }
+        for (let j = 0; j < state.mattressCount; j++) {
+          combined.push({ pool: 'mattress', poolIdx: j, spotType: 'Mattress', rate: TREK_CONFIG.mattressRate, data: state.mattressRoster[j] });
+        }
+
+        el.rosterContainer.innerHTML = combined.map((entry, idx) => {
+          const r = entry.data;
+          const isMat = entry.pool === 'mattress';
+          return '<div class="roster-row" data-pool="' + entry.pool + '" data-p-idx="' + entry.poolIdx + '" data-display-num="' + (idx + 1) + '">' +
+            '<p class="roster-row-title">' +
+            '<span>Trekker #' + (idx + 1) + (idx === 0 ? ' (Lead)' : '') + '</span>' +
+            '<span class="spot-tag ' + (isMat ? 'mat' : 'std') + '">' + entry.spotType + ' · ' + fmtINR(entry.rate) + '</span>' +
+            '</p>' +
+            '<div class="roster-inputs">' +
+            '<input type="text" data-field="name" placeholder="Full Name *" value="' + esc(r.name) + '" required />' +
+            '<input type="number" data-field="age" min="18" max="80" placeholder="Age (18+) *" value="' + esc(r.age) + '" required />' +
+            '</div></div>';
+        }).join('');
+
+        el.rosterScrollHint.hidden = combined.length <= 4;
+        updateFilledBadge();
+      }
+
+      function updateReceipt() {
+        const tot = totalTrekkers();
+        const stdTotal = state.standardCount * TREK_CONFIG.standardRate;
+        const matTotal = state.mattressCount * TREK_CONFIG.mattressRate;
+        const grand = stdTotal + matTotal;
+
+        el.stdVal.textContent = String(state.standardCount);
+        el.stdMinus.disabled = state.standardCount <= 0 || tot <= 1;
+        el.stdPlus.disabled = state.standardCount >= TREK_CONFIG.maxStandard || tot >= TREK_CONFIG.maxTotal;
+
+        el.matVal.textContent = String(state.mattressCount);
+        el.matMinus.disabled = state.mattressCount <= 0 || tot <= 1;
+        el.matPlus.disabled = state.mattressCount >= TREK_CONFIG.maxMattress || tot >= TREK_CONFIG.maxTotal;
+
+        el.capacityLabel.textContent = 'Total: ' + tot + ' / ' + TREK_CONFIG.maxTotal +
+          ' trekkers (' + state.standardCount + ' Standard · ' + state.mattressCount + ' Mattress)';
+
+        // Render 22-slot visual dot indicator (16 Standard + 6 Mattress)
+        let dots = '';
+        for (let i = 0; i < TREK_CONFIG.maxStandard; i++) {
+          dots += '<span class="cap-dot' + (i < state.standardCount ? ' std' : '') + '" title="Standard slot ' + (i + 1) + '"></span>';
+        }
+        for (let j = 0; j < TREK_CONFIG.maxMattress; j++) {
+          dots += '<span class="cap-dot' + (j < state.mattressCount ? ' mat' : '') + '" title="Mattress slot ' + (j + 1) + '"></span>';
+        }
+        el.capacityDots.innerHTML = dots;
+
+        // Dynamic helper note
+        if (state.standardCount === TREK_CONFIG.maxStandard && state.mattressCount === TREK_CONFIG.maxMattress) {
+          el.slotHelperNote.textContent = 'Full group selected: 16 Standard (₹7,599) + 6 Mattress (₹6,999) = 22 trekkers.';
+          el.slotHelperNote.hidden = false;
+        } else if (state.standardCount === TREK_CONFIG.maxStandard) {
+          el.slotHelperNote.textContent = 'All 16 Standard spots selected! Add up to 6 Mattress spots at ₹6,999 each.';
+          el.slotHelperNote.hidden = false;
+        } else if (state.mattressCount === TREK_CONFIG.maxMattress) {
+          el.slotHelperNote.textContent = 'All 6 Mattress spots (₹6,999 each) are filled.';
+          el.slotHelperNote.hidden = false;
+        } else {
+          el.slotHelperNote.hidden = true;
+        }
+
+        el.recDate.textContent = fmtDate(el.trekDate.value);
+        el.recCount.textContent = tot + ' / ' + TREK_CONFIG.maxTotal + ' adults';
+
+        el.recStdRow.hidden = state.standardCount === 0;
+        el.recStdLabel.textContent = 'Standard (' + fmtINR(TREK_CONFIG.standardRate) + ' × ' + state.standardCount + ')';
+        el.recStdVal.textContent = fmtINR(stdTotal);
+
+        el.recMatRow.hidden = state.mattressCount === 0;
+        el.recMatLabel.textContent = 'Mattress (' + fmtINR(TREK_CONFIG.mattressRate) + ' × ' + state.mattressCount + ')';
+        el.recMatVal.textContent = fmtINR(matTotal);
+
+        el.recTotal.textContent = fmtINR(grand);
+      }
+
+      function buildSummary(trip) {
+        const lines = [
+          'DAYAKKAS — KUMARA PARVATHA 18+ TREK PASS',
+          '----------------------------------------',
+          'Pass ID: ' + trip.ref,
+          'Trek: Kumara Parvatha · Beedahalli Route',
+          'Date: ' + fmtDate(trip.date),
+          'Group: ' + trip.trekkers + ' / ' + TREK_CONFIG.maxTotal + ' adults (18+)',
+          'Standard (₹7,599): ' + trip.standardCount,
+          'Mattress (₹6,999): ' + trip.mattressCount,
+          'Total Cost: ' + fmtINR(trip.total),
+          '',
+          'TREKKER ROSTER (18+):'
+        ];
+        trip.roster.forEach((p, i) => {
+          lines.push((i + 1) + '. ' + p.name + ' (Age ' + p.age + ') — ' + p.spotType);
+        });
+        lines.push('', 'Lead Phone / WA: ' + trip.phone);
+        if (trip.emergContact) lines.push('Emergency Contact: ' + trip.emergContact);
+        if (trip.notes) lines.push('Notes: ' + trip.notes);
+        return lines.join('\n');
+      }
+
+      function buildWhatsAppUrl(trip) {
+        const waNum = String(TREK_CONFIG.hostWhatsApp || '').replace(/\D/g, '');
+        return 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(buildSummary(trip));
+      }
+
+      function renderDrawer() {
+        el.tripCount.textContent = String(state.trips.length);
+        el.tripCount.setAttribute('data-count', String(state.trips.length));
+
+        if (!state.trips.length) {
+          el.drawerBody.innerHTML =
+            '<div class="empty-trips">' +
+            '<strong style="font-family:var(--font-display);font-size:1.1rem;color:var(--cocoa);">No 18+ passes saved yet!</strong>' +
+            '<p style="font-size:0.86rem;margin:6px 0 0;">Create a Kumara Parvatha booking pass and it will appear right here.</p>' +
+            '</div>';
+          return;
+        }
+        el.drawerBody.innerHTML = state.trips.map((tr) => (
+          '<div class="trip-stub">' +
+          '<div class="trip-stub-top">' +
+          '<span class="pass-ref" style="font-size:0.78rem;">' + esc(tr.ref) + '</span>' +
+          '<strong style="font-family:var(--font-display);color:var(--sage-deep);">' + esc(fmtINR(tr.total)) + '</strong>' +
+          '</div>' +
+          '<div class="trip-stub-meta">' +
+          esc(fmtDate(tr.date)) + ' &middot; ' + esc(tr.trekkers) + ' / ' + TREK_CONFIG.maxTotal + ' adults<br/>' +
+          esc(tr.standardCount) + ' Standard · ' + esc(tr.mattressCount) + ' Mattress<br/>' +
+          'Total Cost: ' + esc(fmtINR(tr.total)) +
+          '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+          '<a class="btn-wa" style="padding:6px 12px;font-size:0.76rem;box-shadow:none;" href="' + esc(buildWhatsAppUrl(tr)) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+          '<button type="button" class="btn-cream" style="padding:6px 12px;font-size:0.76rem;" data-copy-trip="' + esc(tr.ref) + '">Copy</button>' +
+          '<button type="button" class="btn-cream" style="padding:6px 12px;font-size:0.76rem;" data-del-trip="' + esc(tr.ref) + '">Delete</button>' +
+          '</div></div>'
+        )).join('');
+      }
+
+      function launchConfetti() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const layer = document.getElementById('confetti-layer');
+        const colors = ['#F29BA8', '#F8D47C', '#6FA684', '#CFE7EE', '#FDECEF'];
+        for (let i = 0; i < 36; i++) {
+          const bit = document.createElement('span');
+          bit.className = 'confetti-bit';
+          bit.style.left = (Math.random() * 100) + 'vw';
+          bit.style.background = colors[i % colors.length];
+          bit.style.setProperty('--dx', (Math.random() * 160 - 80).toFixed(0) + 'px');
+          bit.style.setProperty('--rot', (Math.random() * 520 + 260).toFixed(0) + 'deg');
+          bit.style.setProperty('--dur', (1.6 + Math.random() * 1.1).toFixed(2) + 's');
+          bit.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+          layer.appendChild(bit);
+          window.setTimeout(() => bit.remove(), 3200);
+        }
+      }
+
+      function openDrawer() {
+        renderDrawer();
+        el.drawer.classList.add('is-open');
+        el.drawer.setAttribute('aria-hidden', 'false');
+        el.backdrop.classList.add('is-open');
+        el.backdrop.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        el.drawer.classList.remove('is-open');
+        el.drawer.setAttribute('aria-hidden', 'true');
+        el.backdrop.classList.remove('is-open');
+        el.backdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      /* ----------------------------------------------------------------
+         INIT & EVENT BINDING
+         ---------------------------------------------------------------- */
+      function init() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const daysToSat = (6 - today.getDay() + 7) % 7 || 1;
+        const defaultDate = new Date(today.getTime() + daysToSat * 86400000);
+        el.trekDate.min = fmtISO(today);
+        el.trekDate.value = fmtISO(defaultDate);
+
+        renderRouteStop(0);
+        renderItineraryPage();
+        renderRoster();
+        updateReceipt();
+        renderDrawer();
+        applyRoute();
+        window.addEventListener('hashchange', applyRoute);
+
+        // Open Itinerary in a new tab (native hash route on file:// / top-level https://; Blob fallback in sandboxed preview)
+        document.querySelectorAll('[data-open-itinerary]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            const isTopReal = (window.self === window.top) && /^(https?|file):$/.test(window.location.protocol);
+            if (isTopReal) return; // let target="_blank" open #itinerary natively
+            e.preventDefault();
+            const blob = new Blob([buildStandaloneItineraryHtml()], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const opened = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+              window.location.hash = '#itinerary';
+              applyRoute();
+              toast('Opened Itinerary view here (pop-up blocked).');
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-back-to-booking]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            if (window.opener && !window.opener.closed) {
+              e.preventDefault();
+              window.close();
+              return;
+            }
+            if (window.location.hash === '#itinerary') {
+              e.preventDefault();
+              window.location.hash = '#book';
+              applyRoute();
+            }
+          });
+        });
+
+        // Mobile menu
+        const mBtn = document.getElementById('mobile-menu-btn');
+        const mMenu = document.getElementById('mobile-menu');
+        mBtn.addEventListener('click', () => {
+          const open = mMenu.classList.toggle('is-open');
+          mBtn.setAttribute('aria-expanded', String(open));
+        });
+        document.querySelectorAll('[data-close-mobile]').forEach((a) => {
+          a.addEventListener('click', () => {
+            mMenu.classList.remove('is-open');
+            mBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Route map events
+        document.querySelectorAll('.route-pin').forEach((pin) => {
+          const go = () => renderRouteStop(Number(pin.getAttribute('data-stop')));
+          pin.addEventListener('click', go);
+          pin.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+          });
+        });
+        el.routePills.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-stop-btn]');
+          if (btn) renderRouteStop(Number(btn.getAttribute('data-stop-btn')));
+        });
+
+        // Dual stepper controls (16 Standard + 6 Mattress = 22 max)
+        el.trekDate.addEventListener('change', updateReceipt);
+        el.stdMinus.addEventListener('click', () => {
+          if (state.standardCount > 0 && totalTrekkers() > 1) {
+            state.standardCount--;
+            renderRoster();
+            updateReceipt();
+          }
+        });
+        el.stdPlus.addEventListener('click', () => {
+          if (state.standardCount < TREK_CONFIG.maxStandard && totalTrekkers() < TREK_CONFIG.maxTotal) {
+            state.standardCount++;
+            renderRoster();
+            updateReceipt();
+          }
+        });
+        el.matMinus.addEventListener('click', () => {
+          if (state.mattressCount > 0 && totalTrekkers() > 1) {
+            state.mattressCount--;
+            renderRoster();
+            updateReceipt();
+          }
+        });
+        el.matPlus.addEventListener('click', () => {
+          if (state.mattressCount < TREK_CONFIG.maxMattress && totalTrekkers() < TREK_CONFIG.maxTotal) {
+            state.mattressCount++;
+            renderRoster();
+            updateReceipt();
+          }
+        });
+        document.getElementById('fill-full-group-btn').addEventListener('click', () => {
+          state.standardCount = TREK_CONFIG.maxStandard;
+          state.mattressCount = TREK_CONFIG.maxMattress;
+          renderRoster();
+          updateReceipt();
+          toast('Selected full 22 group (16 Standard + 6 Mattress)!');
+        });
+
+        function syncRosterField(e) {
+          const row = e.target.closest('.roster-row');
+          const field = e.target.getAttribute('data-field');
+          if (!row || !field) return;
+          const pool = row.getAttribute('data-pool');
+          const idx = Number(row.getAttribute('data-p-idx'));
+          const targetArr = pool === 'mattress' ? state.mattressRoster : state.standardRoster;
+          if (targetArr[idx]) {
+            targetArr[idx][field] = e.target.value;
+            row.classList.remove('is-invalid');
+            if (field === 'name') updateFilledBadge();
+          }
+        }
+        el.rosterContainer.addEventListener('input', syncRosterField);
+        el.rosterContainer.addEventListener('change', syncRosterField);
+
+        // Submit & strict 18+ validation + WhatsApp send
+        document.getElementById('kp-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          el.formError.classList.remove('is-visible');
+          el.rosterContainer.querySelectorAll('.roster-row.is-invalid').forEach((r) => r.classList.remove('is-invalid'));
+
+          if (!el.trekDate.value || el.trekDate.value < el.trekDate.min) {
+            el.formError.textContent = 'Please select a valid trek date from today onward.';
+            el.formError.classList.add('is-visible');
+            el.formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          ensureRosterSize();
+          const finalRoster = [];
+          for (let i = 0; i < state.standardCount; i++) {
+            finalRoster.push({ pool: 'standard', poolIdx: i, spotType: 'Standard', data: state.standardRoster[i] });
+          }
+          for (let j = 0; j < state.mattressCount; j++) {
+            finalRoster.push({ pool: 'mattress', poolIdx: j, spotType: 'Mattress', data: state.mattressRoster[j] });
+          }
+
+          for (let k = 0; k < finalRoster.length; k++) {
+            const entry = finalRoster[k];
+            const p = entry.data;
+            const rowEl = el.rosterContainer.querySelector('[data-pool="' + entry.pool + '"][data-p-idx="' + entry.poolIdx + '"]');
+            if (!p.name || p.name.trim().length < 2) {
+              if (rowEl) { rowEl.classList.add('is-invalid'); rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+              el.formError.textContent = 'Please enter the full name for Trekker #' + (k + 1) + ' (' + entry.spotType + ').';
+              el.formError.classList.add('is-visible');
+              return;
+            }
+            const ageVal = Number(p.age);
+            if (!p.age || Number.isNaN(ageVal) || ageVal < 18 || ageVal > 80) {
+              if (rowEl) { rowEl.classList.add('is-invalid'); rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+              el.formError.textContent = 'Trekker #' + (k + 1) + ' (' + entry.spotType + ') must be 18 to 80 years old — strictly 18+ adults only.';
+              el.formError.classList.add('is-visible');
+              return;
+            }
+          }
+
+          const phone = document.getElementById('lead-phone').value.trim();
+          const email = document.getElementById('lead-email').value.trim();
+          const emergName = document.getElementById('emerg-name').value.trim();
+          const emergPhone = document.getElementById('emerg-phone').value.trim();
+          const notes = document.getElementById('lead-notes').value.trim();
+
+          if (phone.replace(/\D/g, '').length < 10) {
+            el.formError.textContent = 'Please enter a valid 10-digit lead phone / WhatsApp number.';
+            el.formError.classList.add('is-visible');
+            el.formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            el.formError.textContent = 'Please enter a valid email address or leave it blank.';
+            el.formError.classList.add('is-visible');
+            return;
+          }
+          if (emergName.length < 2 || emergPhone.replace(/\D/g, '').length < 8) {
+            el.formError.textContent = 'Please provide both an emergency contact name and phone number.';
+            el.formError.classList.add('is-visible');
+            return;
+          }
+          if (!document.getElementById('confirm-18plus').checked) {
+            el.formError.textContent = 'Please confirm that all trekkers are 18+ and will carry original valid non-Aadhaar photo ID.';
+            el.formError.classList.add('is-visible');
+            return;
+          }
+
+          const totalCount = totalTrekkers();
+          const totalCost =
+            state.standardCount * TREK_CONFIG.standardRate +
+            state.mattressCount * TREK_CONFIG.mattressRate;
+
+          const trip = {
+            ref: genRef(),
+            date: el.trekDate.value,
+            trekkers: totalCount,
+            standardCount: state.standardCount,
+            mattressCount: state.mattressCount,
+            roster: finalRoster.map((entry) => ({
+              name: entry.data.name.trim(),
+              age: Number(entry.data.age),
+              spotType: entry.spotType,
+              idType: entry.data.idType
+            })),
+            phone,
+            email,
+            emergName,
+            emergPhone,
+            notes,
+            total: totalCost
+          };
+
+          state.trips.unshift(trip);
+          safeSet(TREK_CONFIG.storageKey, state.trips.slice(0, 25));
+          state.lastPass = trip;
+          renderDrawer();
+
+          document.getElementById('pass-ref').textContent = trip.ref;
+          document.getElementById('pass-dl').innerHTML = [
+            ['Reference ID', trip.ref],
+            ['Trek', 'Kumara Parvatha · Beedahalli Route'],
+            ['Trek Date', fmtDate(trip.date)],
+            ['Group Breakdown', trip.standardCount + ' Std · ' + trip.mattressCount + ' Mat (' + trip.trekkers + '/22)'],
+            ['Emergency Contact', trip.emergName + ' · ' + trip.emergPhone],
+            ['Total Cost', fmtINR(trip.total)]
+          ].map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('');
+
+          document.getElementById('pass-roster').innerHTML =
+            '<strong style="display:block;color:var(--sage-deep);margin-bottom:4px;">18+ Trekker Roster (' + trip.trekkers + ' / ' + TREK_CONFIG.maxTotal + ')</strong>' +
+            trip.roster.map((p, i) => (
+              (i + 1) + '. ' + esc(p.name) + ' (Age ' + p.age + ') — <strong>' + esc(p.spotType) + '</strong> · ' + esc(p.idType)
+            )).join('<br/>');
+
+          const waUrl = buildWhatsAppUrl(trip);
+          const waBtn = document.getElementById('wa-send-btn');
+          waBtn.href = waUrl;
+
+          el.bookingLayout.hidden = true;
+          el.passView.hidden = false;
+          el.passView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          launchConfetti();
+
+          // Attempt to launch WhatsApp immediately in a new tab
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          toast('Pass saved as ' + trip.ref + ' — ready for WhatsApp!');
+        });
+        document.querySelectorAll('[data-close-mobile]').forEach((a) => {
+          a.addEventListener('click', () => {
+            mMenu.classList.remove('is-open');
+            mBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Route map events
+        document.querySelectorAll('.route-pin').forEach((pin) => {
+          const go = () => renderRouteStop(Number(pin.getAttribute('data-stop')));
+          pin.addEventListener('click', go);
+          pin.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+          });
+        });
+        el.routePills.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-stop-btn]');
+          if (btn) renderRouteStop(Number(btn.getAttribute('data-stop-btn')));
+        });
+
+        // Trail readiness checkboxes
+        el.packGrid.addEventListener('change', (e) => {
+          if (!e.target.matches('[data-pack]')) return;
+          state.readiness[e.target.getAttribute('data-pack')] = e.target.checked;
+          safeSet(TREK_CONFIG.readinessKey, state.readiness);
+          renderReadiness();
+        });
+        el.fitnessGrid.addEventListener('change', (e) => {
+          if (!e.target.matches('[data-fit]')) return;
+          state.fitness[e.target.getAttribute('data-fit')] = e.target.checked;
+          safeSet(TREK_CONFIG.fitnessKey, state.fitness);
+          renderFitness();
+        });
+        document.getElementById('reset-readiness-btn').addEventListener('click', () => {
+          state.readiness = {};
+          state.fitness = {};
+          safeSet(TREK_CONFIG.readinessKey, {});
+          safeSet(TREK_CONFIG.fitnessKey, {});
+          renderReadiness();
+          renderFitness();
+          toast('Checklist reset!');
+        });
+
+        // Booking form controls
+        el.trekDate.addEventListener('change', updateReceipt);
+        el.trekkerMinus.addEventListener('click', () => {
+          if (state.trekkers > 1) { state.trekkers--; renderRoster(); updateReceipt(); }
+        });
+        el.trekkerPlus.addEventListener('click', () => {
+          if (state.trekkers < TREK_CONFIG.maxAdults) { state.trekkers++; renderRoster(); updateReceipt(); }
+        });
+
+        el.rosterContainer.addEventListener('input', (e) => {
+          const row = e.target.closest('[data-r-idx]');
+          const field = e.target.getAttribute('data-field');
+          if (row && field) state.roster[Number(row.getAttribute('data-r-idx'))][field] = e.target.value;
+        });
+        el.rosterContainer.addEventListener('change', (e) => {
+          const row = e.target.closest('[data-r-idx]');
+          const field = e.target.getAttribute('data-field');
+          if (row && field) state.roster[Number(row.getAttribute('data-r-idx'))][field] = e.target.value;
+        });
+
+        // Submit & strict 18+ validation
+        document.getElementById('kp-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          el.formError.classList.remove('is-visible');
+
+          if (!el.trekDate.value || el.trekDate.value < el.trekDate.min) {
+            el.formError.textContent = 'Please select a valid trek date from today onward.';
+            el.formError.classList.add('is-visible');
+            return;
+          }
+
+          for (let i = 0; i < state.roster.length; i++) {
+            const p = state.roster[i];
+            if (!p.name || p.name.trim().length < 2) {
+              el.formError.textContent = 'Please enter the full name for Trekker ' + (i + 1) + '.';
+              el.formError.classList.add('is-visible');
+              return;
+            }
+            const ageVal = Number(p.age);
+            if (!p.age || Number.isNaN(ageVal) || ageVal < 18 || ageVal > 80) {
+              el.formError.textContent = 'Trekker ' + (i + 1) + ' must be 18 to 80 years old — Kumara Parvatha bookings here are strictly 18+ adults only.';
+              el.formError.classList.add('is-visible');
+              return;
+            }
+          }
+
+          const phone = document.getElementById('lead-phone').value.trim();
+          const emergContact = document.getElementById('emerg-contact').value.trim();
+          const notes = document.getElementById('lead-notes').value.trim();
+
+          if (phone.replace(/\D/g, '').length < 10) {
+            el.formError.textContent = 'Please enter a valid 10-digit lead phone / WhatsApp number.';
+            el.formError.classList.add('is-visible');
+            el.formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          if (!document.getElementById('confirm-18plus').checked) {
+            el.formError.textContent = 'Please confirm that all trekkers are 18+ and will carry original valid non-Aadhaar photo ID.';
+            el.formError.classList.add('is-visible');
+            return;
+          }
+
+          const totalCount = totalTrekkers();
+          const totalCost =
+            state.standardCount * TREK_CONFIG.standardRate +
+            state.mattressCount * TREK_CONFIG.mattressRate;
+
+          const trip = {
+            ref: genRef(),
+            date: el.trekDate.value,
+            trekkers: totalCount,
+            standardCount: state.standardCount,
+            mattressCount: state.mattressCount,
+            roster: finalRoster.map((entry) => ({
+              name: entry.data.name.trim(),
+              age: Number(entry.data.age),
+              spotType: entry.spotType
+            })),
+            phone,
+            emergContact,
+            notes,
+            total: totalCost
+          };
+
+          state.trips.unshift(trip);
+          safeSet(TREK_CONFIG.storageKey, state.trips.slice(0, 25));
+          state.lastPass = trip;
+          renderDrawer();
+
+          document.getElementById('pass-ref').textContent = trip.ref;
+          document.getElementById('pass-dl').innerHTML = [
+            ['Reference ID', trip.ref],
+            ['Trek', 'Kumara Parvatha · Beedahalli Route'],
+            ['Trek Date', fmtDate(trip.date)],
+            ['Group Breakdown', trip.standardCount + ' Std · ' + trip.mattressCount + ' Mat (' + trip.trekkers + '/22)'],
+            ['Lead Phone / WA', trip.phone],
+            ['Total Cost', fmtINR(trip.total)]
+          ].map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('');
+
+          document.getElementById('pass-roster').innerHTML =
+            '<strong style="display:block;color:var(--sage-deep);margin-bottom:4px;">18+ Trekker Roster (' + trip.trekkers + ' / ' + TREK_CONFIG.maxTotal + ')</strong>' +
+            trip.roster.map((p, i) => (
+              (i + 1) + '. ' + esc(p.name) + ' (Age ' + p.age + ') — <strong>' + esc(p.spotType) + '</strong>'
+            )).join('<br/>');
+
+          const waUrl = buildWhatsAppUrl(trip);
+          const waBtn = document.getElementById('wa-send-btn');
+          waBtn.href = waUrl;
+
+          el.bookingLayout.hidden = true;
+          el.passView.hidden = false;
+          el.passView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          launchConfetti();
+
+          // Attempt to launch WhatsApp immediately in a new tab
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+          toast('Pass saved as ' + trip.ref + ' — ready for WhatsApp!');
+        });
+
+        // Boarding pass action buttons
+        document.getElementById('copy-summary-btn').addEventListener('click', () => {
+          if (state.lastPass) copyText(buildSummary(state.lastPass), 'Summary copied!');
+        });
+        document.getElementById('download-txt-btn').addEventListener('click', () => {
+          if (!state.lastPass) return;
+          const blob = new Blob([buildSummary(state.lastPass)], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = state.lastPass.ref + '-dayakkas-kp-18plus.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          toast('Downloaded .txt pass!');
+        });
+        document.getElementById('book-another-btn').addEventListener('click', () => {
+          el.passView.hidden = true;
+          el.bookingLayout.hidden = false;
+          document.getElementById('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Drawer events
+        document.getElementById('open-trips-btn').addEventListener('click', openDrawer);
+        document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+        el.backdrop.addEventListener('click', closeDrawer);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && el.drawer.classList.contains('is-open')) closeDrawer();
+        });
+        el.drawerBody.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-trip]');
+          if (copyBtn) {
+            const match = state.trips.find((t) => t.ref === copyBtn.getAttribute('data-copy-trip'));
+            if (match) copyText(buildSummary(match), 'Summary copied!');
+            return;
+          }
+          const delBtn = e.target.closest('[data-del-trip]');
+          if (delBtn) {
+            state.trips = state.trips.filter((t) => t.ref !== delBtn.getAttribute('data-del-trip'));
+            safeSet(TREK_CONFIG.storageKey, state.trips);
+            renderDrawer();
+            toast('Trip removed');
+          }
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

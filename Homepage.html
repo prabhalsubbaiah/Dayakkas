@@ -1,0 +1,4125 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dayakkas — Homestay in Madikeri, Coorg</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --nav-h: 64px;
+      --linen: #F7F2E7;
+      --linen-deep: #EFE8D9;
+      --cream: #FBF7EE;
+      --mat-white: #FFFDF8;
+      --forest: #284434;
+      --forest-deep: #1E3427;
+      --airbnb: #FF385C;
+      --airbnb-hover: #E62E4F;
+      --white: #FFFFFF;
+      --walnut: #5B4437;
+      --walnut-soft: #735A4C;
+      --terracotta: #B86B4B;
+      --terracotta-bg: #F3E2D8;
+      --edison: #D9A14A;
+      --edison-bg: #F7ECDA;
+      --danger: #B03A3A;
+      --danger-bg: #FDF0F0;
+      --hairline: rgba(74, 58, 48, 0.14);
+      --hairline-strong: rgba(74, 58, 48, 0.24);
+      --ink-light: #F4EDE0;
+      --sage: #6FA684;
+      --sage-deep: #2E5440;
+      --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+      --shadow-frame: 0 12px 32px rgba(42, 34, 28, 0.08), 0 2px 8px rgba(42, 34, 28, 0.05);
+      --shadow-frame-hover: 0 20px 44px rgba(42, 34, 28, 0.13), 0 4px 12px rgba(42, 34, 28, 0.06);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--linen);
+      color: var(--walnut);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-serif { font-family: var(--font-serif); }
+    .font-sans { font-family: var(--font-sans); }
+
+    :focus-visible {
+      outline: 2px solid var(--edison);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+
+    /* ---------------- TOP NAV BAR ---------------- */
+    #top-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(14px, 3vw, 36px);
+      background: rgba(247, 242, 231, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(74, 58, 48, 0.10);
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    body.mood-twilight:not(.route-booking) #top-nav {
+      background: rgba(28, 44, 48, 0.62);
+      border-bottom-color: rgba(244, 237, 224, 0.14);
+    }
+    body.mood-twilight:not(.route-booking) #top-nav .nav-brand,
+    body.mood-twilight:not(.route-booking) #top-nav .nav-link,
+    body.mood-twilight:not(.route-booking) #top-nav #mobile-menu-btn {
+      color: #F4EDE0;
+    }
+    body.mood-twilight:not(.route-booking) #top-nav .nav-link:hover {
+      color: #FFE4A8;
+    }
+    body.mood-twilight:not(.route-booking) #mood-switcher {
+      background: rgba(244, 237, 224, 0.12);
+      border-color: rgba(244, 237, 224, 0.22);
+    }
+    body.mood-twilight:not(.route-booking) .mood-btn { color: #F4EDE0; }
+    body.mood-twilight:not(.route-booking) .mood-btn.is-active {
+      background: #F4EDE0;
+      color: #263C30;
+    }
+    body.route-booking #mood-switcher {
+      display: none;
+    }
+
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--forest);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 26px);
+    }
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--walnut);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover { color: var(--forest); }
+    .nav-link.is-route-active {
+      color: var(--forest);
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--forest);
+    }
+
+    .badge-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--terracotta-bg);
+      color: #8F4A2E;
+      border: 1px solid rgba(184, 107, 75, 0.30);
+      line-height: 1.3;
+    }
+    body.mood-twilight:not(.route-booking) #top-nav .badge-soon {
+      background: rgba(217, 161, 74, 0.22);
+      color: #FFE4A8;
+      border-color: rgba(217, 161, 74, 0.45);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    #mood-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(40, 68, 52, 0.07);
+      border: 1px solid rgba(40, 68, 52, 0.14);
+      gap: 2px;
+    }
+    .mood-btn {
+      border: none;
+      background: transparent;
+      color: var(--walnut);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .mood-btn.is-active {
+      background: var(--forest);
+      color: var(--linen-deep);
+    }
+
+    .nav-saved-btn {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--mat-white);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    body.route-booking .nav-saved-btn {
+      display: inline-flex;
+    }
+    .nav-saved-btn:hover {
+      background: #EBF2EC;
+      border-color: var(--forest);
+    }
+    .saved-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: var(--linen);
+      font-size: 0.66rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .saved-badge[data-count="0"] { display: none; }
+
+    #mobile-menu-btn {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(74, 58, 48, 0.18);
+      border-radius: 8px;
+      padding: 6px;
+      color: var(--forest);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #mobile-menu {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      z-index: 39;
+      background: rgba(251, 247, 238, 0.97);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.28s ease, opacity 0.24s ease;
+    }
+    #mobile-menu.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #mobile-menu .mobile-link {
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 4px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--walnut);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    #mobile-menu .mobile-link:last-of-type { border-bottom: none; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      #mobile-menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 520px) {
+      .mood-btn { padding: 4px 7px; font-size: 0.68rem; }
+      .nav-brand { font-size: 1.35rem; }
+      .nav-saved-btn .saved-label-long { display: none; }
+    }
+
+    /* ---------------- HERO SECTION ---------------- */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 600px;
+      overflow: hidden;
+      background-color: #EBDFCC;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #bg-canvas, #fg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #bg-canvas { z-index: 1; }
+    #fg-canvas { z-index: 2; pointer-events: none; }
+
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: radial-gradient(rgba(74, 58, 48, 0.45) 0.6px, transparent 0.6px);
+      background-size: 5px 5px;
+    }
+
+    #hero-title {
+      position: absolute;
+      top: calc(var(--nav-h, 64px) + clamp(14px, 2.6vh, 28px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      text-align: center;
+      pointer-events: none;
+      width: min(92vw, 680px);
+      padding: 0 12px;
+      transition: color 0.35s ease;
+    }
+    #hero-title .hero-eyebrow {
+      font-family: var(--font-sans);
+      font-size: clamp(0.66rem, 1.1vw, 0.78rem);
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #4A6653;
+      margin: 0 0 4px;
+    }
+    #hero-title h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+      font-weight: 600;
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: #264232;
+      text-shadow: 0 2px 18px rgba(255, 250, 240, 0.65);
+    }
+    #hero-title .hero-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.28rem);
+      color: #4E3E33;
+      margin: 6px 0 0;
+      text-shadow: 0 1px 12px rgba(255, 250, 240, 0.65);
+    }
+    body.mood-twilight #hero-title .hero-eyebrow { color: #CBE0D6; }
+    body.mood-twilight #hero-title h1 {
+      color: #FBF5E8;
+      text-shadow: 0 2px 24px rgba(18, 34, 38, 0.65);
+    }
+    body.mood-twilight #hero-title .hero-sub {
+      color: #E2D9C6;
+      text-shadow: 0 1px 16px rgba(18, 34, 38, 0.65);
+    }
+
+    #hotspots-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .hotspot-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 58, 48, 0.22);
+      background: rgba(255, 253, 248, 0.90);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(38, 52, 42, 0.16);
+      white-space: nowrap;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hotspot-pin:hover {
+      transform: translate(-50%, -54%);
+      background: #FFFDF8;
+      box-shadow: 0 10px 26px rgba(38, 52, 42, 0.22);
+    }
+    .hotspot-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: var(--linen);
+      font-size: 0.65rem;
+      font-weight: 700;
+    }
+    .hotspot-soon {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: var(--terracotta-bg);
+      color: #8F4A2E;
+      border: 1px solid rgba(184, 107, 75, 0.30);
+    }
+    @media (max-width: 640px) {
+      .hotspot-pin {
+        font-size: 0.68rem;
+        padding: 5px 9px 5px 6px;
+        gap: 5px;
+      }
+      .hotspot-num { width: 17px; height: 17px; font-size: 0.6rem; }
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid rgba(74, 58, 48, 0.16);
+      color: var(--forest);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .scroll-cue:hover {
+      background: rgba(255, 253, 248, 0.96);
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* ---------------- BUTTONS ---------------- */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: var(--airbnb);
+      color: #FFFDF8;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #E12D4F;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      flex: 1;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: var(--airbnb-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: var(--forest);
+      color: var(--linen);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--forest);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      flex: 1;
+      white-space: nowrap;
+    }
+    .btn-direct:hover {
+      background: var(--forest-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--walnut);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--hairline-strong);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover {
+      background: rgba(40, 68, 52, 0.06);
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 6px;
+      border: 1px solid #266A40;
+      background: #2E7D4C;
+      color: #FFFDF8;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.18s ease;
+    }
+    .btn-whatsapp:hover { background: #24643D; }
+
+    /* ---------------- SECOND SECTION: STAYS 3-FRAME GALLERY & OFFERINGS ---------------- */
+    #stays-section {
+      position: relative;
+      background: var(--linen);
+      padding: clamp(56px, 8vw, 100px) clamp(18px, 4vw, 48px) clamp(64px, 8vw, 104px);
+      border-top: 1px solid var(--hairline);
+    }
+    .section-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .section-header {
+      max-width: 680px;
+      margin: 0 auto clamp(34px, 5vw, 56px);
+      text-align: center;
+    }
+    .section-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 10px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.08;
+      color: var(--forest);
+      margin: 0 0 14px;
+    }
+    .section-intro {
+      font-size: clamp(0.95rem, 1.3vw, 1.06rem);
+      line-height: 1.65;
+      color: var(--walnut-soft);
+      margin: 0;
+    }
+
+    .frames-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 2.5vw, 32px);
+      align-items: stretch;
+    }
+    @media (max-width: 960px) {
+      .frames-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .frames-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stay-frame {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      padding: 14px;
+      box-shadow: var(--shadow-frame);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      position: relative;
+    }
+    .stay-frame:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-frame-hover);
+    }
+    .stay-frame-inner {
+      border: 1px solid var(--hairline);
+      border-radius: 2px;
+      padding: 12px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background: #FFFDF8;
+    }
+    .frame-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--walnut-soft);
+      padding-bottom: 9px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid rgba(74, 58, 48, 0.10);
+    }
+    .frame-art-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 58, 48, 0.16);
+      box-shadow: inset 0 2px 8px rgba(42, 34, 28, 0.08);
+      background: #E9EFE6;
+    }
+    .frame-art-wrap img,
+    .frame-art-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .frame-caption {
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .frame-title {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--forest);
+      margin: 0 0 6px;
+    }
+    .frame-desc {
+      font-size: 0.87rem;
+      line-height: 1.52;
+      color: var(--walnut-soft);
+      margin: 0 0 18px;
+      flex: 1;
+    }
+    .frame-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    /* Part B — Remaining Offerings Row */
+    .offerings-divider {
+      margin: clamp(48px, 7vw, 76px) 0 clamp(26px, 4vw, 38px);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .offerings-divider::before,
+    .offerings-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--hairline);
+    }
+    .offerings-divider span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--walnut-soft);
+      white-space: nowrap;
+    }
+
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 26px);
+    }
+    @media (max-width: 820px) {
+      .offerings-grid { grid-template-columns: 1fr; }
+    }
+    .offering-card {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(42, 34, 28, 0.04);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .offering-card:hover {
+      border-color: var(--hairline-strong);
+      transform: translateY(-2px);
+    }
+    .offering-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .offering-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+    .pill-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--terracotta-bg);
+      color: #8F4A2E;
+      border: 1px solid rgba(184, 107, 75, 0.30);
+    }
+    .offering-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+    .offering-desc {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--walnut-soft);
+      margin: 0 0 18px;
+      flex: 1;
+    }
+    .offering-cta {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest);
+      cursor: pointer;
+      border-bottom: 1px solid rgba(40, 68, 52, 0.32);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .offering-cta:hover {
+      color: var(--terracotta);
+      border-color: var(--terracotta);
+    }
+
+    /* ---------------- DIRECT BOOKING PAGE (#booking-page) ---------------- */
+    #booking-page {
+      min-height: calc(100svh - 110px);
+      padding: calc(var(--nav-h) + clamp(24px, 4vw, 44px)) clamp(16px, 4vw, 42px) clamp(56px, 7vw, 88px);
+      background-color: var(--linen);
+      background-image:
+        radial-gradient(ellipse 900px 420px at 8% 0%, rgba(232, 123, 158, 0.11), transparent 65%),
+        radial-gradient(ellipse 800px 440px at 94% 4%, rgba(40, 68, 52, 0.08), transparent 62%);
+    }
+    .book-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .book-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--walnut-soft);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: color 0.18s ease;
+    }
+    .book-breadcrumb:hover { color: var(--forest); }
+
+    .book-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .book-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--forest);
+      margin: 0 0 8px;
+    }
+    .book-subtitle {
+      margin: 0;
+      max-width: 560px;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: var(--walnut-soft);
+    }
+
+    .unit-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--linen-deep);
+      border: 1px solid var(--hairline-strong);
+    }
+    .unit-tab {
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--walnut-soft);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .unit-tab:hover {
+      color: var(--forest);
+      background: rgba(255, 253, 248, 0.6);
+    }
+    .unit-tab.is-active {
+      background: var(--forest);
+      color: var(--linen);
+      box-shadow: 0 4px 12px rgba(40, 68, 52, 0.22);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: clamp(22px, 3vw, 36px);
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .book-grid { grid-template-columns: 1fr; }
+    }
+
+    .book-frame {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: clamp(14px, 2vw, 20px);
+      box-shadow: var(--shadow-frame);
+    }
+    .book-frame-inner {
+      border: 1px solid var(--hairline);
+      border-radius: 3px;
+      padding: clamp(12px, 1.8vw, 18px);
+      background: #FFFDF8;
+    }
+    .book-photo-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 58, 48, 0.16);
+      background: #E9EFE6;
+    }
+    .book-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .book-photo-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.92);
+      border: 1px solid rgba(40, 68, 52, 0.16);
+      color: var(--forest);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .book-unit-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 20px 0 10px;
+    }
+    .book-unit-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.06;
+      color: var(--forest);
+      margin: 0 0 4px;
+    }
+    .book-unit-sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--walnut-soft);
+    }
+    .book-rate-pill {
+      text-align: right;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: #EBF2EC;
+      border: 1px solid rgba(40, 68, 52, 0.16);
+    }
+    .book-rate-val {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    .book-rate-note {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--walnut-soft);
+    }
+    .book-unit-desc {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--walnut);
+      margin: 0 0 18px;
+    }
+
+    .book-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 520px) {
+      .book-specs { grid-template-columns: 1fr; }
+    }
+    .spec-box {
+      padding: 11px 13px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px solid var(--hairline);
+    }
+    .spec-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--walnut-soft);
+      margin-bottom: 2px;
+    }
+    .spec-value {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .mini-heading {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--walnut-soft);
+      margin: 18px 0 10px;
+    }
+    .amenity-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .amenity-chip {
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--cream);
+      border: 1px solid var(--hairline-strong);
+      color: var(--walnut);
+    }
+
+    .airbnb-fallback-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #FFF2F4;
+      border: 1px solid rgba(255, 56, 92, 0.24);
+      font-size: 0.84rem;
+      color: var(--walnut);
+    }
+
+    /* Compact 3-Stay Switcher below main showcase */
+    .switch-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .switch-strip { grid-template-columns: 1fr; }
+    }
+    .switch-card {
+      text-decoration: none;
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      padding: 8px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .switch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--forest);
+    }
+    .switch-card.is-active {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(40, 68, 52, 0.18);
+      background: #F1F6F2;
+    }
+    .switch-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 7px;
+      border: 1px solid var(--hairline);
+    }
+    .switch-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .switch-name {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+    .switch-meta {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--walnut-soft);
+    }
+
+    .how-card {
+      margin-top: 22px;
+      background: var(--mat-white);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 18px 20px;
+    }
+    .how-list {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 11px;
+    }
+    .how-list li {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 11px;
+      align-items: start;
+      font-size: 0.86rem;
+      color: var(--walnut-soft);
+      line-height: 1.5;
+    }
+    .how-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #EBF2EC;
+      color: var(--forest);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(40, 68, 52, 0.16);
+    }
+
+    /* Sticky Booking Request Form Card */
+    .book-form-card {
+      position: sticky;
+      top: calc(var(--nav-h) + 20px);
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: clamp(20px, 2.5vw, 26px);
+      box-shadow: var(--shadow-frame);
+    }
+    @media (max-width: 960px) {
+      .book-form-card { position: static; }
+    }
+    .book-form-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 4px;
+      line-height: 1.08;
+    }
+    .book-form-sub {
+      margin: 0 0 18px;
+      font-size: 0.84rem;
+      color: var(--walnut-soft);
+    }
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+    @media (max-width: 480px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+    .field { margin-bottom: 13px; }
+    .field-row .field { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--walnut-soft);
+      margin-bottom: 5px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: #FFFDF8;
+      color: var(--walnut);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(40, 68, 52, 0.11);
+    }
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .stepper-group {
+      padding: 12px 13px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px solid var(--hairline);
+      display: grid;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .stepper-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .stepper-hint {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--walnut-soft);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .stepper button {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--mat-white);
+      color: var(--forest);
+      font-size: 1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .stepper button:hover:not(:disabled) {
+      background: #EBF2EC;
+      border-color: var(--forest);
+    }
+    .stepper button:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+    .stepper-val {
+      min-width: 18px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--walnut);
+    }
+
+    .price-box {
+      padding: 13px 14px;
+      border-radius: 6px;
+      background: #EBF2EC;
+      border: 1px solid rgba(40, 68, 52, 0.16);
+      margin-bottom: 15px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--walnut-soft);
+      padding: 3px 0;
+    }
+    .price-row.total {
+      margin-top: 7px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(40, 68, 52, 0.18);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .price-note {
+      margin: 7px 0 0;
+      font-size: 0.7rem;
+      line-height: 1.45;
+      color: var(--walnut-soft);
+    }
+
+    .form-error {
+      display: none;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: var(--danger-bg);
+      border: 1px solid rgba(176, 58, 58, 0.28);
+      color: var(--danger);
+      font-size: 0.82rem;
+      margin-bottom: 13px;
+    }
+    .form-error.is-visible { display: block; }
+
+    .form-footnote {
+      margin: 9px 0 0;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--walnut-soft);
+    }
+
+    /* Booking Confirmation */
+    .confirm-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #EBF2EC;
+      border: 1px solid rgba(40, 68, 52, 0.22);
+      color: var(--forest);
+      font-size: 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .ref-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px dashed var(--hairline-strong);
+      margin: 14px 0;
+    }
+    .ref-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+    }
+    .summary-dl {
+      margin: 0 0 16px;
+      padding: 11px 13px;
+      border-radius: 6px;
+      background: var(--linen);
+      border: 1px solid var(--hairline);
+      display: grid;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+    .summary-dl div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .summary-dl dt { color: var(--walnut-soft); }
+    .summary-dl dd {
+      margin: 0;
+      font-weight: 600;
+      color: var(--forest);
+      text-align: right;
+    }
+    .confirm-actions {
+      display: grid;
+      gap: 9px;
+    }
+    .confirm-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .btn-sage {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--sage-deep);
+      background: var(--sage);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--sage-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-sage:hover {
+      background: #77AF8C;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--sage-deep);
+    }
+    .btn-sage:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--sage-deep);
+    }
+    .btn-sage-side {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 16px;
+      border-radius: 600px;
+      border: 1px solid var(--sage-deep);
+      background: var(--sage);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--sage-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-sage-side:hover {
+      background: #77AF8C;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--sage-deep);
+    }
+    .btn-sage-side:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--sage-deep);
+    }
+    .btn-sage-side-air {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 8px 16px;
+      border-radius: 600px;
+      border: 1px solid var(--sage-deep);
+      background: var(--airbnb);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--sage-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-sage-side-air:hover {
+      background: var(--airbnb-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--sage-deep);
+    }
+    .btn-sage-side-air:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--sage-deep);
+    }
+  
+    .btn-sage-air {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--sage-deep);
+      background: var(--airbnb);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--sage-deep);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .btn-sage-air:hover {
+      background: var(--airbnb-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 var(--sage-deep);
+    }
+    .btn-sage-air:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 var(--sage-deep);
+    }
+
+    /* ---------------- FOOTER ---------------- */
+    footer {
+      background: var(--forest-deep);
+      color: var(--ink-light);
+      padding: 36px clamp(18px, 4vw, 48px);
+      border-top: 1px solid rgba(244, 237, 224, 0.12);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #FBF7EE;
+      margin: 0;
+    }
+    .footer-loc {
+      font-size: 0.78rem;
+      color: rgba(244, 237, 224, 0.72);
+      margin: 2px 0 0;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+    .footer-link {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: rgba(244, 237, 224, 0.88);
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+    .footer-link:hover { color: #FFE4A8; }
+    .footer-soon {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(217, 161, 74, 0.22);
+      color: #FFE4A8;
+      border: 1px solid rgba(217, 161, 74, 0.42);
+    }
+
+    /* ---------------- SLIDE-OVER DRAWERS ---------------- */
+    #drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(38, 52, 42, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease;
+    }
+    #drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(100vw, 490px);
+      z-index: 61;
+      background: var(--cream);
+      border-left: 1px solid var(--hairline-strong);
+      box-shadow: -14px 0 40px rgba(38, 52, 42, 0.16);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(104%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.is-open { transform: translateX(0); }
+    .drawer-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--mat-white);
+    }
+    .drawer-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 4px;
+    }
+    .drawer-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0;
+      line-height: 1.05;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--walnut);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .drawer-close:hover {
+      background: var(--forest);
+      color: var(--linen);
+      border-color: var(--forest);
+    }
+    .drawer-body {
+      padding: 22px 24px 36px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Mini Framed Cards inside Stays Drawer */
+    .drawer-stay-card {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 4px;
+      padding: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(42, 34, 28, 0.05);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .drawer-stay-card.is-highlighted {
+      border-color: var(--edison);
+      box-shadow: 0 0 0 3px rgba(217, 161, 74, 0.30), 0 8px 22px rgba(42, 34, 28, 0.10);
+    }
+    .drawer-stay-inner {
+      border: 1px solid var(--hairline);
+      padding: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (max-width: 440px) {
+      .drawer-stay-inner { flex-direction: column; align-items: stretch; }
+      .drawer-mini-art { width: 100% !important; }
+    }
+    .drawer-mini-art {
+      width: 124px;
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(74, 58, 48, 0.16);
+      flex-shrink: 0;
+      background: #E9EFE6;
+    }
+    .drawer-mini-art img,
+    .drawer-mini-art svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .drawer-stay-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .drawer-stay-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--walnut-soft);
+      margin: 0 0 2px;
+    }
+    .drawer-stay-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0 0 3px;
+      line-height: 1.05;
+    }
+    .drawer-stay-sub {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--walnut-soft);
+      margin: 0 0 10px;
+    }
+    .drawer-stay-actions {
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Saved requests list in Drawer */
+    .saved-item {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .saved-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .saved-ref {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .saved-meta {
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: var(--walnut-soft);
+      margin-bottom: 10px;
+    }
+    .saved-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Trail cards in Trekking Drawer */
+    .trail-item {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .trail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .trail-name {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin: 0;
+    }
+    .trail-diff {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E8F0E8;
+      color: var(--forest);
+    }
+    .trail-diff.mod { background: var(--edison-bg); color: #7C5519; }
+    .trail-diff.hard { background: var(--terracotta-bg); color: #8F4A2E; }
+    .trail-desc {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--walnut-soft);
+      margin: 0;
+    }
+
+    /* Waitlist Forms */
+    .waitlist-box {
+      background: var(--mat-white);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    .waitlist-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--forest);
+      margin-bottom: 8px;
+    }
+    .waitlist-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--hairline-strong);
+      background: #FFFDF8;
+      color: var(--walnut);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+    .waitlist-confirm {
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #E8F2EA;
+      border: 1px solid rgba(40, 68, 52, 0.25);
+      color: var(--forest);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      z-index: 80;
+      background: var(--forest-deep);
+      color: #FBF7EE;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 10px 28px rgba(38, 52, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s ease, transform 0.26s ease;
+    }
+    #toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="mood-golden">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header id="top-nav">
+    <a href="#hero" class="nav-brand">Dayakkas</a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#stays-section" class="nav-link" data-nav="stays">Stays</a>
+      <a href="file:///C:/Users/91897/Desktop/dayakkas%20website/trekking%20booking.html#top" class="nav-link" target="_blank">Trekking</a>
+      <button type="button" class="nav-link" data-open-drawer="luggage">
+        Luggage Drop-Off <span class="badge-soon">Soon</span>
+      </button>
+      <button type="button" class="nav-link" data-open-drawer="cafe">
+        Dayakkas Cafe <span class="badge-soon">Soon</span>
+      </button>
+    </nav>
+
+    <div class="nav-right">
+      <div id="mood-switcher" role="group" aria-label="Lighting mood">
+        <button type="button" class="mood-btn is-active" data-mood="golden">Day</button>
+        <button type="button" class="mood-btn" data-mood="twilight">Night</button>
+      </div>
+      <button type="button" class="nav-saved-btn" data-open-drawer="saved" aria-label="Open saved booking requests">
+        <span class="saved-label-long">Saved</span> Requests
+        <span class="saved-badge" id="nav-saved-count" data-count="0">0</span>
+      </button>
+      <button type="button" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" aria-label="Mobile navigation">
+    <a href="#stays-section" class="mobile-link" data-close-mobile>Stays</a>
+    <a href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html" class="mobile-link" data-close-mobile>Direct Booking</a>
+    <button type="button" class="mobile-link" data-open-drawer="trekking">Trekking</button>
+    <button type="button" class="mobile-link" data-open-drawer="luggage">
+      <span>Luggage Drop-Off</span><span class="badge-soon">Soon</span>
+    </button>
+    <button type="button" class="mobile-link" data-open-drawer="cafe">
+      <span>Dayakkas Cafe</span><span class="badge-soon">Soon</span>
+    </button>
+  </div>
+
+  <!-- ================= HOME PAGE VIEW ================= -->
+  <main id="home-page">
+    <!-- HERO SECTION: Dual-Canvas Storybook Scene -->
+    <section id="hero" aria-label="Dayakkas misty hills scene">
+      <canvas id="bg-canvas" aria-hidden="true"></canvas>
+      <canvas id="fg-canvas" aria-hidden="true"></canvas>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <!-- Centered Title Lockup Directly Beneath the Top Nav Bar -->
+      <div id="hero-title">
+        <p class="hero-eyebrow">Madikeri &middot; Coorg</p>
+        <h1>Dayakkas</h1>
+        <p class="hero-sub">A family-run homestay in the misty hills</p>
+      </div>
+
+      <!-- Four Static World-Anchored Hero Hotspots (ZERO pulsing rings) -->
+      <div id="hotspots-layer" aria-label="Explore Dayakkas">
+        <button type="button" class="hotspot-pin" data-hotspot="stays" data-open-drawer="stays">
+          <span class="hotspot-num">01</span>
+          <span>Stays</span>
+        </button>
+        <button type="button" class="hotspot-pin" data-hotspot="trekking" data-open-drawer="trekking">
+          <span class="hotspot-num">02</span>
+          <span>Trekking</span>
+        </button>
+        <button type="button" class="hotspot-pin" data-hotspot="luggage" data-open-drawer="luggage">
+          <span class="hotspot-num">03</span>
+          <span>Luggage Drop-Off</span>
+          <span class="hotspot-soon">Soon</span>
+        </button>
+        <button type="button" class="hotspot-pin" data-hotspot="cafe" data-open-drawer="cafe">
+          <span class="hotspot-num">04</span>
+          <span>Dayakkas Cafe</span>
+          <span class="hotspot-soon">Soon</span>
+        </button>
+      </div>
+
+      <a href="#stays-section" class="scroll-cue">Explore Stays &darr;</a>
+    </section>
+
+    <!-- SECOND SECTION: 3-FRAME STAYS SHOWCASE & OFFERINGS -->
+    <section id="stays-section" aria-labelledby="stays-heading">
+      <div class="section-inner">
+
+        <!-- Part A: Stays 3-Frame Gallery Showcase -->
+        <div class="section-header">
+          <p class="section-eyebrow">Stays at Dayakkas</p>
+          <h2 id="stays-heading" class="section-title">Three quiet stays in Madikeri</h2>
+          <p class="section-intro">
+            Dayakkas is a small homestay run by Daya Akka meaning sister in local language in the misty hillstation of MADIKERI.
+          </p>
+        </div>
+
+        <div class="frames-grid">
+          <!-- FRAME 01 · ECHO -->
+          <article class="stay-frame" id="frame-echo">
+            <div class="stay-frame-inner">
+              <div class="frame-meta">
+                <span>ECHO STAY</span>
+                <span>6-8 People</span>
+              </div>
+              <div class="frame-art-wrap">
+                <img
+                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960"
+                  alt="Dayakkas Echo — Fort view homestay in Madikeri, Coorg"
+                />
+              </div>
+              <div class="frame-caption">
+                <h3 class="frame-title">Echo</h3>
+                <p class="frame-desc">Dayakkas Echo &mdash; Bunk bed setup for friend group of 6-8</p>
+                <div class="frame-actions">
+                  <a class="btn-sage" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html">Direct Booking &rarr;</a>
+                  <a class="btn-sage-air" href="https://www.airbnb.co.in/rooms/1394938747510861245?adults=1&s=67&unique_share_id=fc7251ab-5313-4c47-bb3f-a4d15b174f47" target="_blank" rel="noopener noreferrer">Airbnb &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FRAME 02 · AURA -->
+          <article class="stay-frame" id="frame-aura">
+            <div class="stay-frame-inner">
+              <div class="frame-meta">
+                <span>AURA STAY</span>
+                <span>4-6 People</span>
+              </div>
+              <div class="frame-art-wrap">
+                <img
+                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1414476143808814578/original/1111a9fa-6565-4a90-bfb6-34626b7ea24e.jpeg?im_w=960"
+                  alt="Dayakkas Aura — Fort view homestay in Madikeri, Coorg"
+                />
+              </div>
+              <div class="frame-caption">
+                <h3 class="frame-title">Aura</h3>
+                <p class="frame-desc">Dayakkas Aura &mdash; family of 4-6 setup</p>
+                <div class="frame-actions">
+                  <a class="btn-sage" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html">Direct Booking &rarr;</a>
+                  <a class="btn-sage-air" href="https://www.airbnb.co.in/rooms/1414476143808814578?adults=1&s=67&unique_share_id=378ee70b-0432-44e4-8444-c761b9e5fbe9" target="_blank" rel="noopener noreferrer">Airbnb &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FRAME 03 · COVE -->
+          <article class="stay-frame" id="frame-cove">
+            <div class="stay-frame-inner">
+              <div class="frame-meta">
+                <span>COVE STAY</span>
+                <span>6-8 People</span>
+              </div>
+              <div class="frame-art-wrap">
+                <img
+                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1798845904198344016/original/16bf20c6-28af-41dc-9777-ac60d08819ac.jpeg?im_w=960"
+                  alt="Dayakka's Cove — Spacious family stay in Madikeri, Coorg"
+                />
+              </div>
+              <div class="frame-caption">
+                <h3 class="frame-title">Cove</h3>
+                <p class="frame-desc">Dayakkas cove &mdash; Spacious Family Stay for 6-8 </p>
+                <div class="frame-actions">
+                  <a class="btn-sage" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html">Direct Booking &rarr;</a>
+                  <a class="btn-sage-air" href="https://www.airbnb.co.in/rooms/1798845904198344016?source_impression_id=p3_1798439388_P3Y_ReSl1pWTwAZ4" target="_blank" rel="noopener noreferrer">Airbnb &#8599;</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: Remaining Offerings Row (Exact Order) -->
+        <div class="offerings-divider">
+          <span>Around Dayakkas</span>
+        </div>
+
+        <div class="offerings-grid">
+          <article class="offering-card">
+            <div class="offering-top">
+              <span class="offering-num">02 &middot; Trekking</span>
+            </div>
+            <h3 class="offering-title">Trekking</h3>
+            <p class="offering-desc">
+              Quiet guidance on Coorg ridge trails near Madikeri &mdash; Tadiandamol, Kumara Parvatha, Mandalpatti, and Nishani Motte.
+            </p><a href="file:///C:/Users/91897/Desktop/dayakkas%20website/trekking%20booking.html#top" target="_blank"><button type="button" class="btn-sage" data-open-drawer="trekking">Book a trek &rarr;</button></a>
+          </article>
+
+          <article class="offering-card">
+            <div class="offering-top">
+              <span class="offering-num">03 &middot; Luggage Drop-Off</span>
+              <span class="pill-soon">Coming Soon</span>
+            </div>
+            <h3 class="offering-title">Luggage Drop-Off</h3>
+            <p class="offering-desc">
+              Ground-floor luggage storage space behind our three rolling shutters for early arrivals and late departures in Madikeri.
+            </p>
+            <button type="button" class="offering-cta" data-open-drawer="luggage">Join Waitlist &rarr;</button>
+          </article>
+
+          <article class="offering-card">
+            <div class="offering-top">
+              <span class="offering-num">04 &middot; Dayakkas Cafe</span>
+              <span class="pill-soon">Coming Soon</span>
+            </div>
+            <h3 class="offering-title">Dayakkas Cafe</h3>
+            <p class="offering-desc">
+              Our covered rooftop cafe glowing beneath warm Edison string lights and fluttering Tibetan prayer flags.
+            </p>
+            <button type="button" class="offering-cta" data-open-drawer="cafe">Join Waitlist &rarr;</button>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DIRECT BOOKING PAGE VIEW (#/book/...) ================= -->
+  <main id="booking-page" hidden aria-label="Direct booking page">
+    <div class="book-container">
+      <a href="#stays-section" class="book-breadcrumb">&larr; Back to Stays at Dayakkas</a>
+
+      <div class="book-header">
+        <div>
+          <p class="section-eyebrow" style="margin-bottom:6px;">Direct Stay Request &middot; Madikeri, Coorg</p>
+          <h1 class="book-title">Book directly with Dayakkas</h1>
+          <p class="book-subtitle">
+            Skip third-party service fees by sending a request straight to our family. We confirm live availability and final tariff before any payment is requested.
+          </p>
+        </div>
+        <div class="unit-tabs" role="tablist" aria-label="Select a Dayakkas stay">
+          <a href="#/book/echo" class="unit-tab" role="tab" data-unit-tab="echo">Echo</a>
+          <a href="#/book/aura" class="unit-tab" role="tab" data-unit-tab="aura">Aura</a>
+          <a href="#/book/cove" class="unit-tab" role="tab" data-unit-tab="cove">Cove</a>
+        </div>
+      </div>
+
+      <div class="book-grid">
+        <!-- Left Column: Selected Unit Showcase + Switcher + Process -->
+        <div>
+          <article class="book-frame" aria-live="polite">
+            <div class="book-frame-inner">
+              <div class="book-photo-wrap">
+                <img id="book-unit-img" src="" alt="" />
+                <span class="book-photo-badge" id="book-unit-badge">ECHO STAY</span>
+              </div>
+
+              <div class="book-unit-head">
+                <div>
+                  <h2 class="book-unit-name" id="book-unit-name">Dayakkas Echo</h2>
+                  <p class="book-unit-sub" id="book-unit-sub"></p>
+                </div>
+                <div class="book-rate-pill">
+                  <span class="book-rate-val" id="book-unit-rate">~₹3,200</span>
+                  <span class="book-rate-note">est. / night &middot; ₹0 direct fee</span>
+                </div>
+              </div>
+
+              <p class="book-unit-desc" id="book-unit-desc"></p>
+
+              <div class="book-specs" id="book-unit-specs"></div>
+
+              <h3 class="mini-heading">Stay highlights</h3>
+              <div class="amenity-chips" id="book-unit-amenities"></div>
+
+              <div class="airbnb-fallback-bar">
+                <span>Prefer live calendar pricing &amp; instant checkout on Airbnb?</span>
+                <a id="book-airbnb-link" class="btn-primary" style="flex:0 0 auto;" href="#" target="_blank" rel="noopener noreferrer">View on Airbnb &#8599;</a>
+              </div>
+            </div>
+          </article>
+
+          <h3 class="mini-heading" style="margin-top:24px;">All three Dayakkas stays</h3>
+          <div class="switch-strip" id="book-switch-strip"></div>
+
+          <section class="how-card" aria-label="How direct booking works">
+            <h3 class="mini-heading" style="margin-top:0;">How direct requests work</h3>
+            <ol class="how-list">
+              <li>
+                <span class="how-num">1</span>
+                <div><strong>Request your dates</strong> &mdash; no payment card is needed. This page generates an indicative total and reference code.</div>
+              </li>
+              <li>
+                <span class="how-num">2</span>
+                <div><strong>Host confirms availability</strong> &mdash; share your reference code so we can verify open dates across Echo, Aura, and Cove and send the final quote.</div>
+              </li>
+              <li>
+                <span class="how-num">3</span>
+                <div><strong>Confirm &amp; stay</strong> &mdash; settle directly via UPI or bank transfer once confirmed, or book anytime on Airbnb.</div>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Right Column: Sticky Direct Request Form -->
+        <aside class="book-form-card" aria-label="Direct booking request form">
+          <div id="book-form-view">
+            <h2 class="book-form-title" id="book-form-title">Request Echo</h2>
+            <p class="book-form-sub">Estimated tariff shown below. Host confirms final rate.</p>
+
+            <div class="form-error" id="book-error" role="alert"></div>
+
+            <form id="book-form" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-checkin">Check-in</label>
+                  <input type="date" id="book-checkin" required />
+                </div>
+                <div class="field">
+                  <label for="book-checkout">Check-out</label>
+                  <input type="date" id="book-checkout" required />
+                </div>
+              </div>
+
+              <div class="stepper-group">
+                <div class="stepper-row">
+                  <div>
+                    <span class="stepper-title">Adults</span>
+                    <span class="stepper-hint" id="book-limit-hint">Up to 8 guests</span>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" data-step="adults" data-dir="-1" aria-label="Decrease adults">&minus;</button>
+                    <span class="stepper-val" id="book-adults-val">2</span>
+                    <button type="button" data-step="adults" data-dir="1" aria-label="Increase adults">+</button>
+                  </div>
+                </div>
+                <div class="stepper-row">
+                  <div>
+                    <span class="stepper-title">Children</span>
+                    <span class="stepper-hint">Ages 2&ndash;12</span>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" data-step="children" data-dir="-1" aria-label="Decrease children">&minus;</button>
+                    <span class="stepper-val" id="book-children-val">0</span>
+                    <button type="button" data-step="children" data-dir="1" aria-label="Increase children">+</button>
+                  </div>
+                </div>
+                <div class="stepper-row">
+                  <div>
+                    <span class="stepper-title">Extra mattresses</span>
+                    <span class="stepper-hint" id="book-mattress-hint">~₹500 / night each (est.)</span>
+                  </div>
+                  <div class="stepper">
+                    <button type="button" data-step="mattresses" data-dir="-1" aria-label="Decrease extra mattresses">&minus;</button>
+                    <span class="stepper-val" id="book-mattresses-val">0</span>
+                    <button type="button" data-step="mattresses" data-dir="1" aria-label="Increase extra mattresses">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="price-box" aria-live="polite">
+                <div class="price-row">
+                  <span id="book-base-line">~₹3,200 &times; 2 nights</span>
+                  <span id="book-base-total">₹6,400</span>
+                </div>
+                <div class="price-row" id="book-mattress-row" style="display:none;">
+                  <span id="book-mattress-line">Extra mattress</span>
+                  <span id="book-mattress-total">₹0</span>
+                </div>
+                <div class="price-row">
+                  <span>Direct booking fee</span>
+                  <span>₹0</span>
+                </div>
+                <div class="price-row total">
+                  <span>Estimated total</span>
+                  <span id="book-grand-total">~₹6,400</span>
+                </div>
+                <p class="price-note">
+                  Rates vary seasonally &amp; on weekends (dynamic pricing is managed on Airbnb). Final quote is confirmed by Daya Akka / host before payment.
+                </p>
+              </div>
+
+              <div class="field">
+                <label for="book-guest-name">Full name *</label>
+                <input type="text" id="book-guest-name" placeholder="e.g. Rohan Kulkarni" autocomplete="name" required />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="book-guest-phone">Phone / WhatsApp *</label>
+                  <input type="tel" id="book-guest-phone" placeholder="+91 98XXX XXXXX" autocomplete="tel" required />
+                </div>
+                <div class="field">
+                  <label for="book-guest-email">Email (optional)</label>
+                  <input type="email" id="book-guest-email" placeholder="you@example.com" autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="book-guest-notes">Arrival time or notes (optional)</label>
+                <textarea id="book-guest-notes" placeholder="Morning bus arrival, trekking info, parking..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-direct" style="width:100%;padding:12px 16px;font-size:0.9rem;">Create Booking Request</button>
+              <p class="form-footnote">Saves locally in this browser &amp; prepares a shareable summary.</p>
+            </form>
+          </div>
+
+          <!-- Confirmation State -->
+          <div id="book-confirm-view" hidden aria-live="polite">
+            <div class="confirm-check" aria-hidden="true">&#10003;</div>
+            <h2 class="book-form-title">Request ready to share</h2>
+            <p class="book-form-sub" style="margin-bottom:0;">
+              Saved under your requests. Share this reference with Dayakkas to confirm dates &amp; final tariff.
+            </p>
+
+            <div class="ref-box">
+              <div>
+                <span class="spec-label" style="margin-bottom:0;">Reference ID</span>
+                <span class="ref-code" id="confirm-ref">DYK-000000</span>
+              </div>
+              <button type="button" class="btn-secondary" id="copy-ref-btn">Copy ID</button>
+            </div>
+
+            <dl class="summary-dl" id="confirm-summary"></dl>
+
+            <div class="confirm-actions">
+              <a id="book-wa-link" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">
+                Send via WhatsApp
+              </a>
+              <div class="confirm-row">
+                <button type="button" class="btn-secondary" id="copy-summary-btn">Copy Summary</button>
+                <button type="button" class="btn-secondary" id="download-txt-btn">Download .txt</button>
+              </div>
+              <button type="button" class="btn-secondary" id="new-request-btn" style="width:100%;">Start another request</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- MINIMAL FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Dayakkas</p>
+        <p class="footer-loc">Madikeri, Coorg &middot; Family-run homestay in the misty hills</p>
+      </div>
+      <div class="footer-links">
+        <a href="#stays-section" class="footer-link">Stays</a>
+        <a href="#/book/echo" class="footer-link">Direct Booking</a>
+        <button type="button" class="footer-link" data-open-drawer="trekking">Trekking</button>
+        <button type="button" class="footer-link" data-open-drawer="luggage">
+          Luggage Drop-Off <span class="footer-soon">Coming Soon</span>
+        </button>
+        <button type="button" class="footer-link" data-open-drawer="cafe">
+          Dayakkas Cafe <span class="footer-soon">Coming Soon</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER BACKDROP -->
+  <div id="drawer-backdrop" aria-hidden="true"></div>
+
+  <!-- DRAWER 01: STAYS (Matching Framed Mini-Cards with Real Photos + Direct Booking) -->
+  <aside id="drawer-stays" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-stays-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">01 &middot; Stays at Dayakkas</p>
+        <h2 id="drawer-stays-title" class="drawer-title">Echo, Aura &amp; Cove</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.88rem;line-height:1.58;color:var(--walnut-soft);margin:0 0 18px;">
+        Choose any of our three stays in Madikeri, Coorg to send a direct booking request or book on Airbnb.
+      </p>
+
+      <div class="drawer-stay-card" id="drawer-card-echo">
+        <div class="drawer-stay-inner">
+          <div class="drawer-mini-art" data-clone-art="frame-echo"></div>
+          <div class="drawer-stay-info">
+            <p class="drawer-stay-label">ECHO STAY &middot; 6-8 People</p>
+            <h3 class="drawer-stay-name">Echo</h3>
+            <p class="drawer-stay-sub">Dayakkas Homestay Madikeri Coorg &mdash; Fort view</p>
+            <div class="drawer-stay-actions">
+              <a class="btn-sage-side" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html" data-close-drawer>Direct Booking &rarr;</a>
+              <a class="btn-sage-side-air href="https://www.airbnb.co.in/rooms/1394938747510861245?adults=1&s=67&unique_share_id=fc7251ab-5313-4c47-bb3f-a4d15b174f47" target="_blank" rel="noopener noreferrer">View on Airbnb &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-stay-card" id="drawer-card-aura">
+        <div class="drawer-stay-inner">
+          <div class="drawer-mini-art" data-clone-art="frame-aura"></div>
+          <div class="drawer-stay-info">
+            <p class="drawer-stay-label">AURA STAY &middot; 4-6 People</p>
+            <h3 class="drawer-stay-name">Aura</h3>
+            <p class="drawer-stay-sub">Dayakkas Homestay Madikeri Coorg &mdash; Fort view</p>
+            <div class="drawer-stay-actions">
+              <a class="btn-sage-side" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html" data-close-drawer>Direct Booking &rarr;</a>
+              <a class="btn-sage-side-air" href="https://www.airbnb.co.in/rooms/1414476143808814578?adults=1&s=67&unique_share_id=378ee70b-0432-44e4-8444-c761b9e5fbe9" target="_blank" rel="noopener noreferrer">View on Airbnb &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-stay-card" id="drawer-card-cove">
+        <div class="drawer-stay-inner">
+          <div class="drawer-mini-art" data-clone-art="frame-cove"></div>
+          <div class="drawer-stay-info">
+            <p class="drawer-stay-label">COVE STAY &middot; 6-8 People</p>
+            <h3 class="drawer-stay-name">Cove</h3>
+            <p class="drawer-stay-sub">Dayakka's Cove &mdash; Spacious Family Stay in Madikeri</p>
+            <div class="drawer-stay-actions">
+              <a class="btn-sage-side" href="file:///C:/Users/91897/Desktop/dayakkas%20website/dayakkas_homestay_direct_booking.html" data-close-drawer>Direct Booking &rarr;</a>
+              <a class="btn-sage-side-air" href="https://www.airbnb.co.in/rooms/1798845904198344016?source_impression_id=p3_1798439388_P3Y_ReSl1pWTwAZ4" target="_blank" rel="noopener noreferrer">View on Airbnb &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="text-align:center;margin:20px 0 0;">
+        <a href="#stays-section" data-close-drawer style="font-size:0.82rem;font-weight:600;color:var(--forest);text-decoration:underline;">Back to the 3-frame showcase</a>
+      </p>
+    </div>
+  </aside>
+
+  <!-- DRAWER 02: TREKKING -->
+  <aside id="drawer-trekking" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-trekking-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">02 &middot; Trekking</p>
+        <h2 id="drawer-trekking-title" class="drawer-title">Trekking</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.9rem;line-height:1.6;color:var(--walnut-soft);margin:0 0 18px;">
+        Coorg's shola forests and misty ridges surround Madikeri. Here are four classic routes guests ask us about when planning early-morning starts.
+      </p>
+
+      <div class="trail-item">
+        <div class="trail-head">
+          <h3 class="trail-name">Tadiandamol</h3>
+          <span class="trail-diff mod">Moderate</span>
+        </div>
+        <p class="trail-desc">Coorg's highest peak, weaving through mossy forest paths and open grassy ridges with sweeping valley views.</p>
+      </div>
+
+      <div class="trail-item">
+        <div class="trail-head">
+          <h3 class="trail-name">Kumara Parvatha</h3>
+          <span class="trail-diff hard">Challenging</span>
+        </div>
+        <p class="trail-desc">A steep, rewarding ridge ascent through dense shola woods and exposed granite slopes overlooking the Western Ghats.</p>
+      </div>
+
+      <div class="trail-item">
+        <div class="trail-head">
+          <h3 class="trail-name">Mandalpatti</h3>
+          <span class="trail-diff">Easy &ndash; Mod</span>
+        </div>
+        <p class="trail-desc">Famous for rolling dawn mist seas right near Madikeri. Ideal for crisp sunrise walks and quiet photography.</p>
+      </div>
+
+      <div class="trail-item">
+        <div class="trail-head">
+          <h3 class="trail-name">Nishani Motte</h3>
+          <span class="trail-diff mod">Moderate</span>
+        </div>
+        <p class="trail-desc">A quieter trail skirting Brahmagiri's ridge line, lined with wildflowers and peaceful forest shade.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DRAWER 03: LUGGAGE DROP-OFF (COMING SOON) -->
+  <aside id="drawer-luggage" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-luggage-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">03 &middot; Luggage Drop-Off</p>
+        <h2 id="drawer-luggage-title" class="drawer-title">
+          Luggage Drop-Off <span class="pill-soon">Coming Soon</span>
+        </h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.92rem;line-height:1.62;color:var(--walnut-soft);margin:0 0 14px;">
+        We are setting up a dedicated ground-floor luggage storage space right behind our three silver rolling shutters so early arrivals and late departures can explore Madikeri hands-free.
+      </p>
+      <p style="font-size:0.86rem;line-height:1.56;color:var(--walnut-soft);margin:0;">
+        This service is opening soon. Leave your email or WhatsApp number below to be notified the moment it launches.
+      </p>
+
+      <div class="waitlist-box" data-waitlist="luggage">
+        <form class="waitlist-form">
+          <label class="waitlist-label" for="waitlist-luggage-input">Email or WhatsApp number</label>
+          <input id="waitlist-luggage-input" class="waitlist-input" type="text" placeholder="you@example.com or +91 98..." required />
+          <button type="submit" class="btn-direct" style="width:100%;">Notify me when it opens</button>
+        </form>
+        <div class="waitlist-confirm" hidden>
+          You are on the list for <strong>Luggage Drop-Off</strong>. We will reach out as soon as our ground-floor storage opens.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DRAWER 04: DAYAKKAS CAFE (COMING SOON) -->
+  <aside id="drawer-cafe" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-cafe-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">04 &middot; Dayakkas Cafe</p>
+        <h2 id="drawer-cafe-title" class="drawer-title">
+          Dayakkas Cafe <span class="pill-soon">Coming Soon</span>
+        </h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <p style="font-size:0.92rem;line-height:1.62;color:var(--walnut-soft);margin:0 0 14px;">
+        Perched atop our building beneath fluttering Tibetan prayer flags and crisscrossing warm Edison string lights, <strong>Dayakkas Cafe</strong> is our covered rooftop space looking out over the misty Western Ghats.
+      </p>
+      <p style="font-size:0.86rem;line-height:1.56;color:var(--walnut-soft);margin:0;">
+        We are finishing the final touches. Join the waitlist to hear when the rooftop opens.
+      </p>
+
+      <div class="waitlist-box" data-waitlist="cafe">
+        <form class="waitlist-form">
+          <label class="waitlist-label" for="waitlist-cafe-input">Email or WhatsApp number</label>
+          <input id="waitlist-cafe-input" class="waitlist-input" type="text" placeholder="you@example.com or +91 98..." required />
+          <button type="submit" class="btn-direct" style="width:100%;">Join the Cafe Waitlist</button>
+        </form>
+        <div class="waitlist-confirm" hidden>
+          You are on the list for <strong>Dayakkas Cafe</strong>. We will send a note before our rooftop lights turn on for opening day.
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- DRAWER: SAVED BOOKING REQUESTS -->
+  <aside id="drawer-saved" class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-saved-title" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-eyebrow">Direct Booking</p>
+        <h2 id="drawer-saved-title" class="drawer-title">Saved Requests</h2>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">&times;</button>
+    </div>
+    <div class="drawer-body" id="saved-requests-list"></div>
+  </aside>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------
+         DIRECT BOOKING CONFIG — Edit rates, limits & WhatsApp number here
+         ---------------------------------------------------------------- */
+      const BOOKING_CONFIG = {
+        currency: '₹',
+        hostWhatsApp: '',         // e.g. '919876543210' (country code + digits, no + or spaces)
+        hostEmail: '',            // Optional email included in downloaded .txt receipt
+        extraMattressRate: 500,   // Editable estimate per mattress per night
+        checkInTime: '1:00 PM',   // Editable sample policy
+        checkOutTime: '11:00 AM', // Editable sample policy
+        storageKey: 'dayakkas_booking_requests_v1'
+      };
+
+      const UNITS = {
+        echo: {
+          id: 'echo',
+          name: 'Dayakkas Echo',
+          shortName: 'Echo',
+          badge: 'ECHO STAY · FORT VIEW',
+          capacityLabel: '6-8 People',
+          subtitle: 'Dayakkas Homestay Madikeri Coorg — Fort view',
+          type: '2BHK Suite (Entire unit)',
+          estimatedRate: 3200,
+          maxGuests: 8,
+          maxMattresses: 2,
+          location: 'Madikeri, Coorg',
+          imageUrl: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960',
+          airbnbUrl: 'https://www.airbnb.co.in/rooms/1394938747510861245?adults=1&s=67&unique_share_id=fc7251ab-5313-4c47-bb3f-a4d15b174f47',
+          description: 'A spacious private 2BHK suite with Madikeri Fort views inside the family-run Dayakkas building — well suited for friends, families, or small groups exploring Coorg.',
+          amenities: ['2BHK entire unit', '6–8 guests', 'Fort view', 'Wi-Fi', 'Central Madikeri']
+        },
+        aura: {
+          id: 'aura',
+          name: 'Dayakkas Aura',
+          shortName: 'Aura',
+          badge: 'AURA STAY · FORT VIEW',
+          capacityLabel: '4-6 People',
+          subtitle: 'Dayakkas Homestay Madikeri Coorg — Fort view',
+          type: '2BHK Suite (Entire unit)',
+          estimatedRate: 3200,
+          maxGuests: 6,
+          maxMattresses: 2,
+          location: 'Madikeri, Coorg',
+          imageUrl: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1414476143808814578/original/1111a9fa-6565-4a90-bfb6-34626b7ea24e.jpeg?im_w=960',
+          airbnbUrl: 'https://www.airbnb.co.in/rooms/1414476143808814578?adults=1&s=67&unique_share_id=378ee70b-0432-44e4-8444-c761b9e5fbe9',
+          description: 'A bright 2BHK fort-view stay inside Dayakkas — ideal for relaxed mornings in Madikeri with quick access to local cafes, viewpoints, and bus routes.',
+          amenities: ['2BHK entire unit', '4–6 guests', 'Fort view', 'Wi-Fi', 'Central Madikeri']
+        },
+        cove: {
+          id: 'cove',
+          name: "Dayakka's Cove",
+          shortName: 'Cove',
+          badge: 'COVE STAY · FAMILY STAY',
+          capacityLabel: '6-8 People',
+          subtitle: "Dayakka's Cove — Spacious Family Stay in Madikeri",
+          type: '2BHK Family Stay (Entire apartment)',
+          estimatedRate: 3200,
+          maxGuests: 8,
+          maxMattresses: 2,
+          location: 'Near Govt. Bus Stop, Madikeri',
+          imageUrl: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1798845904198344016/original/16bf20c6-28af-41dc-9777-ac60d08819ac.jpeg?im_w=960',
+          airbnbUrl: 'https://www.airbnb.co.in/rooms/1798845904198344016?source_impression_id=p3_1798439388_P3Y_ReSl1pWTwAZ4',
+          description: 'A comfortable, family-oriented 2BHK entire stay with private parking, Wi-Fi, and easy connectivity right near the government bus stop in Madikeri.',
+          amenities: ['2BHK family stay', '6–8 guests', 'Private parking', 'Wi-Fi', 'Near govt. bus stop']
+        }
+      };
+
+      /* ----------------------------------------------------------------
+         PREVIEW-SAFE UTILITIES
+         ---------------------------------------------------------------- */
+      const memStore = {};
+      function safeGetStorage(key) {
+        try { return window.localStorage ? window.localStorage.getItem(key) : (memStore[key] || null); }
+        catch (_) { return memStore[key] || null; }
+      }
+      function safeSetStorage(key, val) {
+        memStore[key] = val;
+        try { if (window.localStorage) window.localStorage.setItem(key, val); }
+        catch (_) { /* fallback already saved */ }
+      }
+
+      function loadBookingRequests() {
+        const raw = safeGetStorage(BOOKING_CONFIG.storageKey);
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) { return []; }
+      }
+      function saveBookingRequests(list) {
+        safeSetStorage(BOOKING_CONFIG.storageKey, JSON.stringify(list));
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatINR(num) {
+        return BOOKING_CONFIG.currency + Math.round(Number(num) || 0).toLocaleString('en-IN');
+      }
+
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function formatISODate(d) {
+        return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      }
+      function parseLocalDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+        const p = iso.split('-').map(Number);
+        const dt = new Date(p[0], p[1] - 1, p[2]);
+        return (dt.getFullYear() === p[0] && dt.getMonth() === p[1] - 1 && dt.getDate() === p[2]) ? dt : null;
+      }
+      function formatDisplayDate(iso) {
+        const dt = parseLocalDate(iso);
+        if (!dt) return iso;
+        return dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      function nightsBetween(ci, co) {
+        const a = parseLocalDate(ci), b = parseLocalDate(co);
+        if (!a || !b) return 0;
+        return Math.round((b.getTime() - a.getTime()) / 86400000);
+      }
+      function generateRef() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let out = '';
+        for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return 'DYK-' + out;
+      }
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(okMsg || 'Copied'),
+            () => fallbackCopy(text, okMsg)
+          );
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(okMsg || 'Copied');
+        } catch (_) {
+          showToast('Please select and copy manually.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function mulberry32(a) {
+        return function () {
+          let t = (a += 0x6D2B79F5);
+          t = Math.imul(t ^ (t >>> 15), t | 1);
+          t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function drawRoundRect(c, x, y, w, h, r) {
+        const rr = Math.max(0, Math.min(r, Math.abs(w) * 0.5, Math.abs(h) * 0.5));
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.lineTo(x + w - rr, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + rr);
+        c.lineTo(x + w, y + h - rr);
+        c.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+        c.lineTo(x + rr, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - rr);
+        c.lineTo(x, y + rr);
+        c.quadraticCurveTo(x, y, x + rr, y);
+        c.closePath();
+      }
+
+      function safeRadialGrad(c, x0, y0, r0, x1, y1, r1) {
+        return c.createRadialGradient(x0, y0, Math.max(0.1, r0), x1, y1, Math.max(0.1, r1));
+      }
+
+      /* ----------------------------------------------------------------
+         MOOD PALETTES — ZERO BLACK/CHARCOAL TREES ANYWHERE
+         ---------------------------------------------------------------- */
+      const MOODS = {
+        dawn: {
+          skyStops: ['#F4EDE0', '#DFECE7', '#CBE0D8'],
+          sunColor: '#FFF7DF',
+          sunGlow: 'rgba(255, 224, 152, 0.58)',
+          isTwilight: false,
+          mistColor: 'rgba(244, 248, 244, 0.48)',
+          ridges: ['#88B899', '#6FA682', '#57906A', '#447A56', '#366B47', '#2E5C3E'],
+          treeColors: ['#2E5C3E', '#3A7049', '#4C8758', '#68A464', '#86BD72', '#A8D482'],
+          knollLight: '#7EB265',
+          knollMid: '#4E8248',
+          knollDark: '#2E5C3E',
+          building: {
+            wall: '#5A7D68',
+            wallShade: '#456452',
+            parapet: '#737B78',
+            parapetShade: '#5C6461',
+            awning: '#555A57',
+            shutterBase: '#B4BAB8',
+            shutterLine: '#7C8481',
+            roofUnder: '#7A7268',
+            roofBounce: 'rgba(255, 210, 128, 0.34)',
+            doorGlow: '#FFAC52',
+            slotGlow: '#FFC96E',
+            bulbCore: '#FFF6CF',
+            bulbGlow: 'rgba(255, 200, 96, 0.65)'
+          },
+          tree: {
+            barkDark: '#543E35',
+            barkMid: '#765A4C',
+            barkLight: '#9A7C6A',
+            barkHi: '#BF9F8C',
+            cavity: ['#9C4C66', '#AD5A75', '#C36A86'],
+            leafDark: '#4D7833',
+            leafMid: '#6E9C46',
+            leafHi: '#9AC25D',
+            blossomShadow: '#C86787',
+            blossomMid: '#E87B9E',
+            blossomSoft: '#F7A9C1',
+            blossomHi: '#FFD5E3',
+            blossomPeak: '#FFF0F5',
+            stamen: '#F2C14E'
+          },
+          birdColor: '#3A5A46'
+        },
+        golden: {
+          skyStops: ['#FCE2C2', '#EBDFCC', '#D8DDD2'],
+          sunColor: '#FFF3C4',
+          sunGlow: 'rgba(250, 198, 108, 0.66)',
+          isTwilight: false,
+          mistColor: 'rgba(252, 240, 218, 0.44)',
+          ridges: ['#9FB484', '#86A16B', '#6A8B56', '#527646', '#40653B', '#355837'],
+          treeColors: ['#355837', '#446B3E', '#5E8547', '#7BA04F', '#9FBB5C', '#BDD16C'],
+          knollLight: '#95B558',
+          knollMid: '#5D823F',
+          knollDark: '#355837',
+          building: {
+            wall: '#5F7C60',
+            wallShade: '#49634B',
+            parapet: '#787A72',
+            parapetShade: '#60625B',
+            awning: '#5A554E',
+            shutterBase: '#BDB8AF',
+            shutterLine: '#847E75',
+            roofUnder: '#80705E',
+            roofBounce: 'rgba(255, 200, 102, 0.46)',
+            doorGlow: '#FF9E3D',
+            slotGlow: '#FFC55E',
+            bulbCore: '#FFF5C4',
+            bulbGlow: 'rgba(255, 190, 78, 0.78)'
+          },
+          tree: {
+            barkDark: '#5B3F31',
+            barkMid: '#7F5C49',
+            barkLight: '#A57E65',
+            barkHi: '#C8A48A',
+            cavity: ['#A24F62', '#B45E70', '#C97080'],
+            leafDark: '#53732A',
+            leafMid: '#78963A',
+            leafHi: '#A8BD50',
+            blossomShadow: '#CF6E82',
+            blossomMid: '#EA8496',
+            blossomSoft: '#F9B3B8',
+            blossomHi: '#FFDAD2',
+            blossomPeak: '#FFF4EC',
+            stamen: '#F6CC58'
+          },
+          birdColor: '#4A573B'
+        },
+        twilight: {
+          skyStops: ['#284852', '#3B636B', '#5E8A87'],
+          sunColor: '#F3F7FA',
+          sunGlow: 'rgba(202, 232, 234, 0.42)',
+          isTwilight: true,
+          mistColor: 'rgba(176, 212, 208, 0.24)',
+          ridges: ['#5A8E82', '#4B7E73', '#3D6E64', '#315F56', '#27514A', '#204540'],
+          treeColors: ['#204540', '#28544D', '#35695E', '#467E71', '#589283', '#6DA493'],
+          knollLight: '#497A6A',
+          knollMid: '#315C51',
+          knollDark: '#204540',
+          building: {
+            wall: '#3E5E53',
+            wallShade: '#2F4A41',
+            parapet: '#54615E',
+            parapetShade: '#424E4B',
+            awning: '#3E4644',
+            shutterBase: '#879391',
+            shutterLine: '#5C6966',
+            roofUnder: '#6B5C4E',
+            roofBounce: 'rgba(255, 198, 96, 0.62)',
+            doorGlow: '#FFAC46',
+            slotGlow: '#FFD074',
+            bulbCore: '#FFF8D6',
+            bulbGlow: 'rgba(255, 196, 82, 0.92)'
+          },
+          tree: {
+            barkDark: '#4C3D39',
+            barkMid: '#68554E',
+            barkLight: '#877268',
+            barkHi: '#A89388',
+            cavity: ['#7E445A', '#915269', '#A8627B'],
+            leafDark: '#355A43',
+            leafMid: '#4A7656',
+            leafHi: '#6A9B71',
+            blossomShadow: '#A65874',
+            blossomMid: '#C97391',
+            blossomSoft: '#E39AB3',
+            blossomHi: '#F6C4D5',
+            blossomPeak: '#FCEAF0',
+            stamen: '#F2C763'
+          },
+          birdColor: '#294842'
+        }
+      };
+
+      /* ----------------------------------------------------------------
+         DUAL CANVAS STATE & MOTION LOCKDOWN
+         ---------------------------------------------------------------- */
+      const homePageEl = document.getElementById('home-page');
+      const bookingPageEl = document.getElementById('booking-page');
+      const heroEl = document.getElementById('hero');
+      const bgCanvas = document.getElementById('bg-canvas');
+      const fgCanvas = document.getElementById('fg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      const fgCtx = fgCanvas.getContext('2d');
+      const hotspotsLayer = document.getElementById('hotspots-layer');
+
+      let currentMood = 'golden';
+      let currentRoute = 'home';
+      let width = 0, height = 0, dpr = 1, isMobile = false;
+      let motionEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let rafId = null;
+      const startTime = performance.now();
+      let elapsed = 0;
+
+      let birds = [];
+      const liveHotspots = {
+        stays: { x: 0.60, y: 0.58 },
+        trekking: { x: 0.44, y: 0.46 },
+        luggage: { x: 0.66, y: 0.72 },
+        cafe: { x: 0.62, y: 0.43 }
+      };
+
+      function initBirds() {
+        const rand = mulberry32(84211);
+        birds = [];
+        for (let i = 0; i < 6; i++) {
+          birds.push({
+            x: rand(),
+            y: 0.19 + rand() * 0.24,
+            speed: 0.011 + rand() * 0.010,
+            span: 6 + rand() * 6,
+            phase: rand() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawSkyAndSun(c, mood) {
+        const grad = c.createLinearGradient(0, 0, 0, height * 0.72);
+        grad.addColorStop(0, mood.skyStops[0]);
+        grad.addColorStop(0.55, mood.skyStops[1]);
+        grad.addColorStop(1, mood.skyStops[2]);
+        c.fillStyle = grad;
+        c.fillRect(0, 0, width, height);
+
+        if (mood.isTwilight) {
+          const rand = mulberry32(99123);
+          for (let i = 0; i < 55; i++) {
+            const sx = rand() * width;
+            const sy = rand() * height * 0.42;
+            const sr = 0.7 + rand() * 1.4;
+            c.fillStyle = `rgba(255, 250, 232, ${(0.3 + rand() * 0.55).toFixed(2)})`;
+            c.beginPath();
+            c.arc(sx, sy, sr, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+
+        const sunX = width * 0.47;
+        const sunY = Math.max(height * 0.34, 210);
+        const sunR = Math.min(width, height) * (mood.isTwilight ? 0.042 : 0.056);
+
+        const halo = safeRadialGrad(c, sunX, sunY, sunR * 0.2, sunX, sunY, sunR * 4.2);
+        halo.addColorStop(0, mood.sunGlow);
+        halo.addColorStop(1, 'rgba(255, 240, 200, 0)');
+        c.fillStyle = halo;
+        c.beginPath();
+        c.arc(sunX, sunY, sunR * 4.2, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = mood.sunColor;
+        c.beginPath();
+        c.arc(sunX, sunY, sunR, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawForestTree(c, x, y, scale, palette, rand) {
+        const type = Math.floor(rand() * 5);
+        const col = palette[Math.floor(rand() * palette.length)];
+        const hiCol = palette[Math.min(palette.length - 1, Math.floor(rand() * 2) + palette.length - 2)];
+        c.save();
+        c.translate(x, y);
+        c.scale(scale, scale);
+
+        if (type === 0) {
+          c.fillStyle = col;
+          c.beginPath();
+          c.arc(-4, -9, 7, 0, Math.PI * 2);
+          c.arc(4, -8, 6.5, 0, Math.PI * 2);
+          c.arc(0, -14, 7.5, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = hiCol;
+          c.globalAlpha = 0.45;
+          c.beginPath();
+          c.arc(2, -16, 4.5, 0, Math.PI * 2);
+          c.fill();
+        } else if (type === 1) {
+          c.fillStyle = col;
+          c.beginPath();
+          c.moveTo(0, -24); c.lineTo(8, -6); c.lineTo(-8, -6); c.closePath(); c.fill();
+          c.beginPath();
+          c.moveTo(0, -16); c.lineTo(10, 0); c.lineTo(-10, 0); c.closePath(); c.fill();
+        } else if (type === 2) {
+          c.fillStyle = col;
+          c.beginPath();
+          c.ellipse(0, -12, 12, 6.5, (rand() - 0.5) * 0.2, 0, Math.PI * 2);
+          c.fill();
+          c.fillStyle = hiCol;
+          c.globalAlpha = 0.4;
+          c.beginPath();
+          c.ellipse(2, -14, 7, 3.5, 0, 0, Math.PI * 2);
+          c.fill();
+        } else if (type === 3) {
+          c.fillStyle = col;
+          c.beginPath();
+          c.arc(-5, -6, 6, 0, Math.PI * 2);
+          c.arc(5, -10, 7, 0, Math.PI * 2);
+          c.fill();
+        } else {
+          c.fillStyle = col;
+          c.beginPath();
+          c.ellipse(1, -13, 6, 9, 0.14, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawMountainsAndForest(c, mood) {
+        const rand = mulberry32(41782);
+        const ridgeSpecs = [
+          { baseY: 0.44, amp: 0.08, freq: 1.8, trees: 0 },
+          { baseY: 0.50, amp: 0.09, freq: 2.3, trees: 26 },
+          { baseY: 0.57, amp: 0.08, freq: 2.9, trees: 42 },
+          { baseY: 0.64, amp: 0.07, freq: 3.4, trees: 58 },
+          { baseY: 0.72, amp: 0.055, freq: 3.8, trees: 68 },
+          { baseY: 0.80, amp: 0.04, freq: 4.1, trees: 54 }
+        ];
+
+        ridgeSpecs.forEach((spec, idx) => {
+          const phase = rand() * Math.PI * 2;
+          const ridgePoints = [];
+          const steps = 64;
+          c.fillStyle = mood.ridges[idx];
+          c.beginPath();
+          c.moveTo(0, height);
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps;
+            const x = t * width;
+            const y = height * (
+              spec.baseY +
+              Math.sin(t * Math.PI * spec.freq + phase) * spec.amp * 0.65 +
+              Math.sin(t * Math.PI * (spec.freq * 2.15) + phase * 1.4) * spec.amp * 0.25 +
+              Math.cos(t * Math.PI * (spec.freq * 3.8) + idx) * spec.amp * 0.10
+            );
+            ridgePoints.push({ x, y });
+            c.lineTo(x, y);
+          }
+          c.lineTo(width, height);
+          c.closePath();
+          c.fill();
+
+          if (spec.trees > 0) {
+            const subPalette = mood.treeColors.slice(
+              Math.max(0, Math.min(2, 3 - idx)),
+              Math.min(mood.treeColors.length, 6 - Math.max(0, idx - 3))
+            );
+            const activePal = subPalette.length ? subPalette : mood.treeColors;
+            for (let g = 0; g < spec.trees; g++) {
+              const u = rand();
+              if (Math.sin(u * 14 + idx * 1.9) > 0.62) continue;
+              const pIdx = Math.min(ridgePoints.length - 1, Math.floor(u * ridgePoints.length));
+              const pt = ridgePoints[pIdx];
+              const ty = pt.y + rand() * 14;
+              const ts = (0.55 + idx * 0.14) * (0.72 + rand() * 0.62);
+              drawForestTree(c, pt.x + (rand() - 0.5) * 18, ty, ts, activePal, rand);
+            }
+          }
+
+          if (idx >= 1 && idx <= 4) {
+            const mistY = height * (spec.baseY + 0.045);
+            const mg = c.createLinearGradient(0, mistY - 24, 0, mistY + 34);
+            mg.addColorStop(0, 'rgba(255,255,255,0)');
+            mg.addColorStop(0.5, mood.mistColor);
+            mg.addColorStop(1, 'rgba(255,255,255,0)');
+            c.fillStyle = mg;
+            c.fillRect(0, mistY - 24, width, 58);
+          }
+        });
+      }
+
+      function drawDayakkasBuilding(c, mood) {
+        const b = mood.building;
+        const cx = (isMobile ? 0.59 : 0.64) * width;
+        const baseY = (isMobile ? 0.785 : 0.795) * height;
+        const s = isMobile
+          ? Math.min(width * 0.80, 330) / 340
+          : Math.max(320, Math.min(0.35 * width, 500)) / 340;
+
+        liveHotspots.stays = { x: (cx - 42 * s) / width, y: (baseY - 122 * s) / height };
+        liveHotspots.luggage = { x: (cx + 34 * s) / width, y: (baseY - 34 * s) / height };
+        liveHotspots.cafe = { x: (cx + 36 * s) / width, y: (baseY - 210 * s) / height };
+        liveHotspots.trekking = { x: isMobile ? 0.44 : 0.45, y: isMobile ? 0.45 : 0.47 };
+
+        c.save();
+
+        c.fillStyle = mood.knollMid;
+        c.beginPath();
+        c.ellipse(cx, baseY + 8 * s, 175 * s, 26 * s, 0, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = 'rgba(28, 46, 36, 0.22)';
+        c.beginPath();
+        c.ellipse(cx + 6 * s, baseY + 6 * s, 142 * s, 14 * s, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = b.wallShade;
+        c.beginPath();
+        c.moveTo(cx - 126 * s, baseY - 168 * s);
+        c.lineTo(cx - 64 * s, baseY - 178 * s);
+        c.lineTo(cx - 64 * s, baseY);
+        c.lineTo(cx - 126 * s, baseY - 10 * s);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = b.wall;
+        drawRoundRect(c, cx - 64 * s, baseY - 178 * s, 192 * s, 178 * s, 2 * s);
+        c.fill();
+
+        const shutterY = baseY - 62 * s;
+        for (let i = 0; i < 3; i++) {
+          const sx = cx - 44 * s + i * 54 * s;
+          c.fillStyle = b.shutterBase;
+          drawRoundRect(c, sx, shutterY, 48 * s, 60 * s, 2 * s);
+          c.fill();
+          c.strokeStyle = b.shutterLine;
+          c.lineWidth = Math.max(0.7, 0.9 * s);
+          for (let ry = shutterY + 5 * s; ry < shutterY + 58 * s; ry += 4.5 * s) {
+            c.beginPath();
+            c.moveTo(sx + 1, ry);
+            c.lineTo(sx + 47 * s, ry);
+            c.stroke();
+          }
+        }
+
+        // Ground-floor corner entry + chain bollards
+        c.fillStyle = '#33463D';
+        drawRoundRect(c, cx - 106 * s, baseY - 58 * s, 30 * s, 48 * s, 2 * s);
+        c.fill();
+        c.strokeStyle = '#6C7370';
+        c.lineWidth = 2.2 * s;
+        for (let i = 0; i < 3; i++) {
+          const bx = cx - 120 * s + i * 26 * s;
+          c.beginPath();
+          c.moveTo(bx, baseY - 6 * s);
+          c.lineTo(bx, baseY - 22 * s);
+          c.stroke();
+          if (i < 2) {
+            c.beginPath();
+            c.moveTo(bx, baseY - 20 * s);
+            c.quadraticCurveTo(bx + 13 * s, baseY - 11 * s, bx + 26 * s, baseY - 20 * s);
+            c.stroke();
+          }
+        }
+
+        c.fillStyle = b.awning;
+        c.beginPath();
+        c.moveTo(cx - 132 * s, baseY - 70 * s);
+        c.lineTo(cx + 136 * s, baseY - 70 * s);
+        c.lineTo(cx + 132 * s, baseY - 60 * s);
+        c.lineTo(cx - 128 * s, baseY - 60 * s);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = b.parapet;
+        drawRoundRect(c, cx - 130 * s, baseY - 82 * s, 260 * s, 12 * s, 1.5 * s);
+        c.fill();
+        c.strokeStyle = '#4A524F';
+        c.lineWidth = 1.6 * s;
+        drawRoundRect(c, cx - 122 * s, baseY - 108 * s, 118 * s, 26 * s, 1 * s);
+        c.stroke();
+
+        c.fillStyle = b.doorGlow;
+        drawRoundRect(c, cx - 104 * s, baseY - 146 * s, 26 * s, 50 * s, 2 * s);
+        c.fill();
+        const doorHalo = safeRadialGrad(c, cx - 91 * s, baseY - 120 * s, 4 * s, cx - 91 * s, baseY - 120 * s, 46 * s);
+        doorHalo.addColorStop(0, mood.isTwilight ? 'rgba(255, 178, 78, 0.56)' : 'rgba(255, 194, 110, 0.30)');
+        doorHalo.addColorStop(1, 'rgba(255, 178, 78, 0)');
+        c.fillStyle = doorHalo;
+        c.beginPath();
+        c.arc(cx - 91 * s, baseY - 120 * s, 46 * s, 0, Math.PI * 2);
+        c.fill();
+
+        const wins = [
+          { x: cx - 34 * s, y: baseY - 144 * s, w: 32 * s, h: 30 * s },
+          { x: cx + 26 * s, y: baseY - 144 * s, w: 34 * s, h: 28 * s },
+          { x: cx + 80 * s, y: baseY - 144 * s, w: 30 * s, h: 28 * s }
+        ];
+        wins.forEach((w) => {
+          c.fillStyle = '#33463F';
+          drawRoundRect(c, w.x, w.y, w.w, w.h, 1.5 * s);
+          c.fill();
+          c.strokeStyle = 'rgba(220,232,226,0.35)';
+          c.lineWidth = 0.8 * s;
+          c.beginPath();
+          c.moveTo(w.x + w.w * 0.5, w.y);
+          c.lineTo(w.x + w.w * 0.5, w.y + w.h);
+          c.moveTo(w.x, w.y + w.h * 0.5);
+          c.lineTo(w.x + w.w, w.y + w.h * 0.5);
+          c.stroke();
+          c.fillStyle = b.parapetShade;
+          c.fillRect(w.x - 4 * s, w.y - 4 * s, w.w + 8 * s, 4 * s);
+        });
+
+        [-106, -78, -50, 12, 62].forEach((ox) => {
+          const lx = cx + ox * s;
+          const ly = baseY - 168 * s;
+          c.fillStyle = '#FFF5D0';
+          c.beginPath();
+          c.arc(lx, ly, 2.2 * s, 0, Math.PI * 2);
+          c.fill();
+          const lg = safeRadialGrad(c, lx, ly, 1 * s, lx, ly, 16 * s);
+          lg.addColorStop(0, mood.isTwilight ? 'rgba(255, 224, 150, 0.55)' : 'rgba(255, 224, 150, 0.25)');
+          lg.addColorStop(1, 'rgba(255, 224, 150, 0)');
+          c.fillStyle = lg;
+          c.beginPath();
+          c.arc(lx, ly, 16 * s, 0, Math.PI * 2);
+          c.fill();
+        });
+
+        c.fillStyle = b.parapet;
+        drawRoundRect(c, cx - 128 * s, baseY - 200 * s, 258 * s, 26 * s, 2 * s);
+        c.fill();
+        [-72, -2, 68].forEach((gx) => {
+          for (let j = 0; j < 4; j++) {
+            c.fillStyle = b.slotGlow;
+            drawRoundRect(c, cx + (gx + j * 8) * s, baseY - 193 * s, 3.6 * s, 12 * s, 1 * s);
+            c.fill();
+          }
+        });
+
+        c.fillStyle = b.roofUnder;
+        c.beginPath();
+        c.moveTo(cx - 134 * s, baseY - 224 * s);
+        c.lineTo(cx - 6 * s, baseY - 252 * s);
+        c.lineTo(cx + 128 * s, baseY - 216 * s);
+        c.lineTo(cx + 124 * s, baseY - 200 * s);
+        c.lineTo(cx - 128 * s, baseY - 200 * s);
+        c.closePath();
+        c.fill();
+
+        const roofBounce = c.createLinearGradient(0, baseY - 248 * s, 0, baseY - 200 * s);
+        roofBounce.addColorStop(0, b.roofBounce);
+        roofBounce.addColorStop(1, 'rgba(255, 200, 100, 0)');
+        c.fillStyle = roofBounce;
+        c.fill();
+
+        c.strokeStyle = '#4B524F';
+        c.lineWidth = 3 * s;
+        [-118, -6, 114].forEach((px) => {
+          c.beginPath();
+          c.moveTo(cx + px * s, baseY - 200 * s);
+          c.lineTo(cx + px * s, baseY - (px === -6 ? 250 : 220) * s);
+          c.stroke();
+        });
+
+        const drawFestoon = (x1, y1, x2, y2, sag, count) => {
+          c.strokeStyle = 'rgba(72, 58, 44, 0.72)';
+          c.lineWidth = 1.1 * s;
+          c.beginPath();
+          c.moveTo(x1, y1);
+          c.quadraticCurveTo((x1 + x2) * 0.5, (y1 + y2) * 0.5 + sag, x2, y2);
+          c.stroke();
+          for (let i = 1; i <= count; i++) {
+            const t = i / (count + 1);
+            const omt = 1 - t;
+            const bx = omt * omt * x1 + 2 * omt * t * ((x1 + x2) * 0.5) + t * t * x2;
+            const by = omt * omt * y1 + 2 * omt * t * ((y1 + y2) * 0.5 + sag) + t * t * y2;
+            const g = safeRadialGrad(c, bx, by, 0.6 * s, bx, by, (mood.isTwilight ? 16 : 11) * s);
+            g.addColorStop(0, b.bulbGlow);
+            g.addColorStop(1, 'rgba(255, 196, 82, 0)');
+            c.fillStyle = g;
+            c.beginPath();
+            c.arc(bx, by, (mood.isTwilight ? 16 : 11) * s, 0, Math.PI * 2);
+            c.fill();
+            c.fillStyle = b.bulbCore;
+            c.beginPath();
+            c.arc(bx, by, 2.3 * s, 0, Math.PI * 2);
+            c.fill();
+          }
+        };
+
+        drawFestoon(cx - 118 * s, baseY - 222 * s, cx + 112 * s, baseY - 210 * s, 10 * s, 7);
+        drawFestoon(cx - 106 * s, baseY - 208 * s, cx + 104 * s, baseY - 216 * s, 8 * s, 6);
+        drawFestoon(cx - 6 * s, baseY - 246 * s, cx - 114 * s, baseY - 206 * s, 6 * s, 5);
+        drawFestoon(cx - 6 * s, baseY - 246 * s, cx + 110 * s, baseY - 204 * s, 6 * s, 5);
+        drawFestoon(cx - 68 * s, baseY - 230 * s, cx + 64 * s, baseY - 224 * s, 7 * s, 5);
+        drawFestoon(cx - 128 * s, baseY - 222 * s, cx - 8 * s, baseY - 244 * s, 5 * s, 5);
+        drawFestoon(cx - 4 * s, baseY - 244 * s, cx + 120 * s, baseY - 214 * s, 5 * s, 5);
+
+        c.restore();
+      }
+
+      function drawKnollAndKwanzanTree(c, mood) {
+        const tp = mood.tree;
+        const treeX = (isMobile ? 0.23 : 0.265) * width;
+        const treeBaseY = (isMobile ? 0.85 : 0.83) * height;
+        const sc = isMobile
+          ? Math.min(width * 0.62, 230) / 220
+          : Math.max(200, Math.min(width * 0.235, 320)) / 220;
+
+        const kg = c.createLinearGradient(0, height * 0.76, 0, height);
+        kg.addColorStop(0, mood.knollLight);
+        kg.addColorStop(0.5, mood.knollMid);
+        kg.addColorStop(1, mood.knollDark);
+        c.fillStyle = kg;
+        c.beginPath();
+        c.moveTo(-40, height + 20);
+        c.bezierCurveTo(
+          width * 0.08, height * 0.78,
+          treeX + width * 0.14, treeBaseY - height * 0.03,
+          treeX + width * 0.30, height * 0.90
+        );
+        c.bezierCurveTo(
+          width * 0.66, height * 0.95,
+          width * 0.88, height * 0.88,
+          width + 40, height * 0.91
+        );
+        c.lineTo(width + 40, height + 20);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = 'rgba(30, 56, 40, 0.28)';
+        c.beginPath();
+        c.ellipse(treeX + 6 * sc, treeBaseY + 4 * sc, 78 * sc, 15 * sc, 0, 0, Math.PI * 2);
+        c.fill();
+
+        const rand = mulberry32(60419);
+
+        for (let i = 0; i < 6; i++) {
+          const sx = treeX + (rand() - 0.5) * 84 * sc;
+          const sy = treeBaseY + (rand() - 0.2) * 14 * sc;
+          c.fillStyle = rand() > 0.5 ? '#7E766E' : '#635B54';
+          c.beginPath();
+          c.ellipse(sx, sy, (6 + rand() * 8) * sc, (3.2 + rand() * 3) * sc, 0, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        const petalCols = [tp.blossomMid, tp.blossomSoft, tp.blossomHi, tp.blossomPeak];
+        for (let i = 0; i < 68; i++) {
+          const px = treeX + (rand() - 0.5) * 170 * sc;
+          const py = treeBaseY + (rand() * 0.85 - 0.15) * 32 * sc;
+          c.save();
+          c.translate(px, py);
+          c.rotate(rand() * Math.PI);
+          c.fillStyle = petalCols[Math.floor(rand() * petalCols.length)];
+          c.beginPath();
+          c.ellipse(0, 0, (2.2 + rand() * 2.2) * sc, (1.1 + rand() * 1.1) * sc, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        for (let i = 0; i < 58; i++) {
+          const u = rand() * Math.PI * 2;
+          const rad = Math.sqrt(rand());
+          const cx = treeX + Math.cos(u) * 108 * sc * rad;
+          const cy = treeBaseY - (144 - Math.sin(u) * 60 * rad) * sc;
+          if (Math.abs(cx - treeX) < 22 * sc && cy > treeBaseY - 94 * sc) continue;
+          c.fillStyle = tp.cavity[Math.floor(rand() * tp.cavity.length)];
+          c.beginPath();
+          c.arc(cx, cy, (14 + rand() * 13) * sc, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        c.fillStyle = tp.barkMid;
+        c.beginPath();
+        c.moveTo(treeX - 30 * sc, treeBaseY + 4 * sc);
+        c.quadraticCurveTo(treeX - 16 * sc, treeBaseY - 12 * sc, treeX - 14 * sc, treeBaseY - 78 * sc);
+        c.lineTo(treeX + 14 * sc, treeBaseY - 78 * sc);
+        c.quadraticCurveTo(treeX + 18 * sc, treeBaseY - 12 * sc, treeX + 32 * sc, treeBaseY + 4 * sc);
+        c.closePath();
+        c.fill();
+
+        c.fillStyle = tp.barkHi;
+        c.beginPath();
+        c.moveTo(treeX + 3 * sc, treeBaseY - 76 * sc);
+        c.lineTo(treeX + 13 * sc, treeBaseY - 76 * sc);
+        c.quadraticCurveTo(treeX + 15 * sc, treeBaseY - 18 * sc, treeX + 26 * sc, treeBaseY + 2 * sc);
+        c.lineTo(treeX + 8 * sc, treeBaseY + 2 * sc);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = tp.barkDark;
+        c.lineWidth = 1.6 * sc;
+        c.lineCap = 'round';
+        [-8, -1, 6].forEach((ox) => {
+          c.beginPath();
+          c.moveTo(treeX + ox * sc, treeBaseY - 68 * sc);
+          c.quadraticCurveTo(treeX + (ox + 2) * sc, treeBaseY - 36 * sc, treeX + (ox - 1) * sc, treeBaseY - 8 * sc);
+          c.stroke();
+        });
+        c.strokeStyle = 'rgba(232, 208, 192, 0.42)';
+        c.lineWidth = 1.1 * sc;
+        [20, 34, 48, 60].forEach((ly, i) => {
+          const lx = treeX + (-6 + (i % 2) * 8) * sc;
+          c.beginPath();
+          c.moveTo(lx, treeBaseY - ly * sc);
+          c.lineTo(lx + 9 * sc, treeBaseY - ly * sc);
+          c.stroke();
+        });
+
+        const limbs = [
+          { x1: -10, y1: -72, cx: -46, cy: -102, x2: -86, y2: -124, w: 9.5 },
+          { x1: -6, y1: -74, cx: -28, cy: -118, x2: -54, y2: -162, w: 10 },
+          { x1: 0, y1: -76, cx: -6, cy: -128, x2: -14, y2: -182, w: 9.2 },
+          { x1: 6, y1: -76, cx: 24, cy: -126, x2: 34, y2: -178, w: 9.5 },
+          { x1: 10, y1: -74, cx: 46, cy: -112, x2: 78, y2: -150, w: 8.8 },
+          { x1: 12, y1: -70, cx: 52, cy: -94, x2: 92, y2: -112, w: 6.2 }
+        ];
+        limbs.forEach((l) => {
+          c.strokeStyle = tp.barkDark;
+          c.lineWidth = l.w * sc;
+          c.beginPath();
+          c.moveTo(treeX + l.x1 * sc, treeBaseY + l.y1 * sc);
+          c.quadraticCurveTo(treeX + l.cx * sc, treeBaseY + l.cy * sc, treeX + l.x2 * sc, treeBaseY + l.y2 * sc);
+          c.stroke();
+
+          c.strokeStyle = tp.barkLight;
+          c.lineWidth = (l.w * 0.35) * sc;
+          c.beginPath();
+          c.moveTo(treeX + (l.x1 + 2) * sc, treeBaseY + l.y1 * sc);
+          c.quadraticCurveTo(treeX + (l.cx + 2) * sc, treeBaseY + l.cy * sc, treeX + (l.x2 + 2) * sc, treeBaseY + l.y2 * sc);
+          c.stroke();
+        });
+
+        for (let i = 0; i < 95; i++) {
+          const u = rand() * Math.PI * 2;
+          const rad = Math.pow(rand(), 0.62);
+          const lx = treeX + Math.cos(u) * 104 * sc * rad;
+          const ly = treeBaseY - (142 - Math.sin(u) * 58 * rad) * sc;
+          const ang = (rand() - 0.5) * Math.PI * 2;
+          c.save();
+          c.translate(lx, ly);
+          c.rotate(ang);
+          c.fillStyle = i % 3 === 0 ? tp.leafHi : i % 2 === 0 ? tp.leafMid : tp.leafDark;
+          c.beginPath();
+          c.ellipse(0, 0, (6.5 + rand() * 3.5) * sc, (2.3 + rand() * 1.1) * sc, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        for (let i = 0; i < 310; i++) {
+          const u = rand() * Math.PI * 2;
+          const rad = Math.pow(rand(), 0.58);
+          const bx = treeX + Math.cos(u) * 116 * sc * rad;
+          const by = treeBaseY - (148 - Math.sin(u) * 66 * rad) * sc;
+          if (Math.abs(bx - treeX) < 18 * sc && by > treeBaseY - 88 * sc) continue;
+          const br = (6.5 + rand() * 8.5) * sc;
+          const isTopLit = by < treeBaseY - 150 * sc && bx > treeX - 60 * sc;
+          c.fillStyle = isTopLit
+            ? (rand() < 0.55 ? tp.blossomHi : tp.blossomSoft)
+            : (rand() < 0.45 ? tp.blossomMid : tp.blossomSoft);
+          c.beginPath();
+          c.arc(bx, by, br, 0, Math.PI * 2);
+          c.fill();
+
+          if (rand() < 0.35) {
+            c.fillStyle = tp.blossomShadow;
+            c.beginPath();
+            c.arc(bx - br * 0.2, by + br * 0.28, br * 0.62, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+
+        for (let i = 0; i < 72; i++) {
+          const u = rand() * Math.PI * 2;
+          const rad = Math.pow(rand(), 0.6);
+          const fx = treeX + Math.cos(u) * 108 * sc * rad;
+          const fy = treeBaseY - (154 - Math.sin(u) * 58 * rad) * sc;
+          const fr = (3.4 + rand() * 2.2) * sc;
+          c.save();
+          c.translate(fx, fy);
+          c.rotate(rand() * Math.PI);
+          c.fillStyle = rand() < 0.5 ? tp.blossomPeak : tp.blossomHi;
+          for (let p = 0; p < 5; p++) {
+            c.rotate((Math.PI * 2) / 5);
+            c.beginPath();
+            c.ellipse(0, -fr * 0.65, fr * 0.42, fr * 0.62, 0, 0, Math.PI * 2);
+            c.fill();
+          }
+          c.fillStyle = tp.stamen;
+          c.beginPath();
+          c.arc(0, 0, fr * 0.26, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+
+        for (let i = 0; i < 24; i++) {
+          const a = -Math.PI + (i / 23) * Math.PI;
+          const ox = treeX + Math.cos(a) * (114 + rand() * 14) * sc;
+          const oy = treeBaseY - (150 - Math.sin(a) * (62 + rand() * 12)) * sc;
+          c.fillStyle = tp.blossomPeak;
+          c.beginPath();
+          c.arc(ox, oy, (3.2 + rand() * 2.8) * sc, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      function renderStaticScene() {
+        if (width < 2 || height < 2) return;
+        const mood = MOODS[currentMood];
+        bgCtx.clearRect(0, 0, width, height);
+        drawSkyAndSun(bgCtx, mood);
+        drawMountainsAndForest(bgCtx, mood);
+        drawDayakkasBuilding(bgCtx, mood);
+        drawKnollAndKwanzanTree(bgCtx, mood);
+        positionHotspots();
+      }
+
+      function drawAnimatedOverlay(now) {
+        if (currentRoute !== 'home') return;
+        if (motionEnabled) elapsed = (now - startTime) * 0.001;
+        const mood = MOODS[currentMood];
+        fgCtx.clearRect(0, 0, width, height);
+
+        const cx = (isMobile ? 0.59 : 0.64) * width;
+        const baseY = (isMobile ? 0.785 : 0.795) * height;
+        const s = isMobile
+          ? Math.min(width * 0.80, 330) / 340
+          : Math.max(320, Math.min(0.35 * width, 500)) / 340;
+        const flagCols = ['#1F4E9C', '#F4F1EA', '#C9382E', '#2A7A4B', '#E5B22A'];
+
+        const drawFlags = (x1, y1, x2, y2, count, offset) => {
+          for (let i = 0; i < count; i++) {
+            const t = (i + 0.5) / count;
+            const fx = x1 + (x2 - x1) * t;
+            const fy = y1 + (y2 - y1) * t + Math.sin(t * Math.PI) * 3 * s;
+            const fw = 6.8 * s;
+            const fh = 9.2 * s;
+            const wave = motionEnabled ? Math.sin(elapsed * 3.3 - i * 0.55 + offset) : 0;
+            const flut = motionEnabled ? Math.sin(elapsed * 5.0 - i * 0.75 + offset) * 1.1 * s : 0;
+
+            fgCtx.fillStyle = flagCols[i % flagCols.length];
+            fgCtx.beginPath();
+            fgCtx.moveTo(fx - fw * 0.46, fy);
+            fgCtx.lineTo(fx + fw * 0.46, fy);
+            fgCtx.lineTo(fx + fw * 0.46 + wave * 3 * s, fy + fh + flut);
+            fgCtx.lineTo(fx - fw * 0.46 + wave * 2 * s, fy + fh - flut * 0.5);
+            fgCtx.closePath();
+            fgCtx.fill();
+          }
+        };
+        drawFlags(cx - 128 * s, baseY - 224 * s, cx - 8 * s, baseY - 248 * s, 14, 0);
+        drawFlags(cx - 4 * s, baseY - 248 * s, cx + 122 * s, baseY - 216 * s, 14, 1.4);
+
+        fgCtx.strokeStyle = mood.birdColor;
+        fgCtx.lineWidth = 1.6;
+        fgCtx.lineCap = 'round';
+        birds.forEach((bd) => {
+          const bx = ((bd.x + elapsed * bd.speed) % 1.18 - 0.09) * width;
+          const by = bd.y * height + Math.sin(elapsed * 1.4 + bd.phase) * 7;
+          const flap = motionEnabled ? Math.sin(elapsed * 4.2 + bd.phase) * 3.2 : 1;
+          fgCtx.beginPath();
+          fgCtx.moveTo(bx - bd.span, by + flap);
+          fgCtx.quadraticCurveTo(bx - bd.span * 0.45, by - 4, bx, by);
+          fgCtx.quadraticCurveTo(bx + bd.span * 0.45, by - 4, bx + bd.span, by + flap);
+          fgCtx.stroke();
+        });
+      }
+
+      function tick(now) {
+        if (currentRoute !== 'home' || !motionEnabled) {
+          rafId = null;
+          return;
+        }
+        drawAnimatedOverlay(now);
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      function positionHotspots() {
+        hotspotsLayer.querySelectorAll('.hotspot-pin').forEach((btn) => {
+          const key = btn.getAttribute('data-hotspot');
+          const pt = liveHotspots[key];
+          if (pt) {
+            btn.style.left = `${(pt.x * 100).toFixed(2)}%`;
+            btn.style.top = `${(pt.y * 100).toFixed(2)}%`;
+          }
+        });
+      }
+
+      function resize() {
+        if (currentRoute !== 'home' || homePageEl.hidden) return;
+        const rect = heroEl.getBoundingClientRect();
+        width = Math.max(2, Math.round(rect.width || window.innerWidth));
+        height = Math.max(2, Math.round(rect.height || window.innerHeight));
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        isMobile = width < 640;
+
+        bgCanvas.width = Math.round(width * dpr);
+        bgCanvas.height = Math.round(height * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        fgCanvas.width = Math.round(width * dpr);
+        fgCanvas.height = Math.round(height * dpr);
+        fgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        renderStaticScene();
+        drawAnimatedOverlay(performance.now());
+      }
+
+      /* ----------------------------------------------------------------
+         DIRECT BOOKING STATE & RENDERING
+         ---------------------------------------------------------------- */
+      const bookState = {
+        unitId: 'echo',
+        adults: 2,
+        children: 0,
+        mattresses: 0,
+        lastRequest: null
+      };
+
+      const bookEl = {
+        img: document.getElementById('book-unit-img'),
+        badge: document.getElementById('book-unit-badge'),
+        name: document.getElementById('book-unit-name'),
+        sub: document.getElementById('book-unit-sub'),
+        rate: document.getElementById('book-unit-rate'),
+        desc: document.getElementById('book-unit-desc'),
+        specs: document.getElementById('book-unit-specs'),
+        amenities: document.getElementById('book-unit-amenities'),
+        airbnbLink: document.getElementById('book-airbnb-link'),
+        switchStrip: document.getElementById('book-switch-strip'),
+        formTitle: document.getElementById('book-form-title'),
+        limitHint: document.getElementById('book-limit-hint'),
+        mattressHint: document.getElementById('book-mattress-hint'),
+        checkIn: document.getElementById('book-checkin'),
+        checkOut: document.getElementById('book-checkout'),
+        adultsVal: document.getElementById('book-adults-val'),
+        childrenVal: document.getElementById('book-children-val'),
+        mattressesVal: document.getElementById('book-mattresses-val'),
+        baseLine: document.getElementById('book-base-line'),
+        baseTotal: document.getElementById('book-base-total'),
+        mattressRow: document.getElementById('book-mattress-row'),
+        mattressLine: document.getElementById('book-mattress-line'),
+        mattressTotal: document.getElementById('book-mattress-total'),
+        grandTotal: document.getElementById('book-grand-total'),
+        error: document.getElementById('book-error'),
+        form: document.getElementById('book-form'),
+        formView: document.getElementById('book-form-view'),
+        confirmView: document.getElementById('book-confirm-view'),
+        confirmRef: document.getElementById('confirm-ref'),
+        confirmSummary: document.getElementById('confirm-summary'),
+        waLink: document.getElementById('book-wa-link'),
+        savedCount: document.getElementById('nav-saved-count'),
+        savedList: document.getElementById('saved-requests-list')
+      };
+
+      function initBookingDates() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const tomorrow = new Date(today.getTime() + 86400000);
+        const plusThree = new Date(today.getTime() + 3 * 86400000);
+        bookEl.checkIn.min = formatISODate(today);
+        bookEl.checkIn.value = formatISODate(tomorrow);
+        bookEl.checkOut.min = formatISODate(tomorrow);
+        bookEl.checkOut.value = formatISODate(plusThree);
+      }
+
+      function renderBookingUnit(unitId) {
+        const u = UNITS[unitId] || UNITS.echo;
+        bookState.unitId = u.id;
+
+        if (bookState.adults + bookState.children > u.maxGuests) {
+          bookState.children = Math.max(0, u.maxGuests - bookState.adults);
+          if (bookState.adults > u.maxGuests) bookState.adults = u.maxGuests;
+        }
+        if (bookState.mattresses > u.maxMattresses) bookState.mattresses = u.maxMattresses;
+
+        document.querySelectorAll('[data-unit-tab]').forEach((tab) => {
+          const active = tab.getAttribute('data-unit-tab') === u.id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+
+        bookEl.img.src = u.imageUrl;
+        bookEl.img.alt = u.name + ' — Madikeri, Coorg';
+        bookEl.badge.textContent = u.badge;
+        bookEl.name.textContent = u.name;
+        bookEl.sub.textContent = u.subtitle;
+        bookEl.rate.textContent = '~' + formatINR(u.estimatedRate);
+        bookEl.desc.textContent = u.description;
+        bookEl.airbnbLink.href = u.airbnbUrl;
+        bookEl.formTitle.textContent = 'Request ' + u.shortName;
+        bookEl.limitHint.textContent = 'Up to ' + u.maxGuests + ' guests';
+        bookEl.mattressHint.textContent = '~' + formatINR(BOOKING_CONFIG.extraMattressRate) + ' / night each (est.)';
+
+        bookEl.specs.innerHTML = [
+          ['Stay type', u.type],
+          ['Capacity', u.capacityLabel],
+          ['Check-in (sample)', BOOKING_CONFIG.checkInTime],
+          ['Check-out (sample)', BOOKING_CONFIG.checkOutTime]
+        ].map((pair) => (
+          '<div class="spec-box"><span class="spec-label">' + escapeHtml(pair[0]) +
+          '</span><span class="spec-value">' + escapeHtml(pair[1]) + '</span></div>'
+        )).join('');
+
+        bookEl.amenities.innerHTML = u.amenities
+          .map((item) => '<span class="amenity-chip">' + escapeHtml(item) + '</span>')
+          .join('');
+
+        bookEl.switchStrip.innerHTML = Object.keys(UNITS).map((k) => {
+          const item = UNITS[k];
+          return (
+            '<a href="#/book/' + item.id + '" class="switch-card' + (item.id === u.id ? ' is-active' : '') + '">' +
+            '<div class="switch-thumb"><img src="' + escapeHtml(item.imageUrl) + '" alt="' + escapeHtml(item.name) + '" /></div>' +
+            '<span class="switch-name">' + escapeHtml(item.shortName) + '</span>' +
+            '<span class="switch-meta">' + escapeHtml(item.capacityLabel) + '</span>' +
+            '</a>'
+          );
+        }).join('');
+
+        // Return to form view cleanly if switching stays
+        bookEl.confirmView.hidden = true;
+        bookEl.formView.hidden = false;
+        updateBookingTotals();
+      }
+
+      function updateBookingTotals() {
+        const u = UNITS[bookState.unitId];
+        const totalGuests = bookState.adults + bookState.children;
+
+        bookEl.adultsVal.textContent = bookState.adults;
+        bookEl.childrenVal.textContent = bookState.children;
+        bookEl.mattressesVal.textContent = bookState.mattresses;
+
+        document.querySelector('[data-step="adults"][data-dir="-1"]').disabled = bookState.adults <= 1;
+        document.querySelector('[data-step="adults"][data-dir="1"]').disabled = totalGuests >= u.maxGuests;
+        document.querySelector('[data-step="children"][data-dir="-1"]').disabled = bookState.children <= 0;
+        document.querySelector('[data-step="children"][data-dir="1"]').disabled = totalGuests >= u.maxGuests;
+        document.querySelector('[data-step="mattresses"][data-dir="-1"]').disabled = bookState.mattresses <= 0;
+        document.querySelector('[data-step="mattresses"][data-dir="1"]').disabled = bookState.mattresses >= u.maxMattresses;
+
+        const nights = nightsBetween(bookEl.checkIn.value, bookEl.checkOut.value);
+        const validNights = nights > 0 ? nights : 0;
+        const baseSub = validNights * u.estimatedRate;
+        const matSub = validNights * bookState.mattresses * BOOKING_CONFIG.extraMattressRate;
+        const grand = baseSub + matSub;
+
+        bookEl.baseLine.textContent = '~' + formatINR(u.estimatedRate) + ' × ' + validNights + (validNights === 1 ? ' night' : ' nights');
+        bookEl.baseTotal.textContent = formatINR(baseSub);
+
+        if (bookState.mattresses > 0 && validNights > 0) {
+          bookEl.mattressRow.style.display = 'flex';
+          bookEl.mattressLine.textContent = 'Extra mattress × ' + bookState.mattresses + ' × ' + validNights + 'n';
+          bookEl.mattressTotal.textContent = formatINR(matSub);
+        } else {
+          bookEl.mattressRow.style.display = 'none';
+        }
+        bookEl.grandTotal.textContent = validNights > 0 ? '~' + formatINR(grand) : 'Select dates';
+      }
+
+      function buildBookingSummary(req) {
+        const lines = [
+          'DAYAKKAS DIRECT BOOKING REQUEST',
+          '--------------------------------',
+          'Reference: ' + req.ref,
+          'Stay: ' + req.unitName + ' (' + req.capacityLabel + ')',
+          'Check-in: ' + formatDisplayDate(req.checkIn) + ' (' + BOOKING_CONFIG.checkInTime + ')',
+          'Check-out: ' + formatDisplayDate(req.checkOut) + ' (' + BOOKING_CONFIG.checkOutTime + ')',
+          'Nights: ' + req.nights,
+          'Guests: ' + req.adults + ' adult(s)' + (req.children ? ', ' + req.children + ' child(ren)' : ''),
+          'Extra mattresses: ' + req.mattresses,
+          'Estimated total: ~' + formatINR(req.estimatedTotal) + ' (₹0 direct fee — final rate confirmed by host)',
+          '',
+          'Guest: ' + req.guestName,
+          'Phone / WhatsApp: ' + req.guestPhone
+        ];
+        if (req.guestEmail) lines.push('Email: ' + req.guestEmail);
+        if (req.guestNotes) lines.push('Notes: ' + req.guestNotes);
+        lines.push('', 'Submitted: ' + new Date(req.createdAt).toLocaleString('en-IN'));
+        if (BOOKING_CONFIG.hostEmail) lines.push('Host email: ' + BOOKING_CONFIG.hostEmail);
+        return lines.join('\n');
+      }
+
+      function renderBookingConfirmation(req) {
+        bookState.lastRequest = req;
+        bookEl.confirmRef.textContent = req.ref;
+        const rows = [
+          ['Stay', req.unitName],
+          ['Dates', formatDisplayDate(req.checkIn) + ' → ' + formatDisplayDate(req.checkOut)],
+          ['Length', req.nights + (req.nights === 1 ? ' night' : ' nights')],
+          ['Guests', req.adults + ' adult(s)' + (req.children ? ', ' + req.children + ' child(ren)' : '')],
+          ['Extra mattresses', String(req.mattresses)],
+          ['Estimated total', '~' + formatINR(req.estimatedTotal) + ' (₹0 fee)'],
+          ['Name', req.guestName]
+        ];
+        bookEl.confirmSummary.innerHTML = rows
+          .map((r) => '<div><dt>' + escapeHtml(r[0]) + '</dt><dd>' + escapeHtml(r[1]) + '</dd></div>')
+          .join('');
+
+        const waNum = String(BOOKING_CONFIG.hostWhatsApp || '').replace(/\D/g, '');
+        if (waNum) {
+          bookEl.waLink.href = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(buildBookingSummary(req));
+          bookEl.waLink.style.display = 'inline-flex';
+        } else {
+          bookEl.waLink.style.display = 'none';
+        }
+
+        bookEl.formView.hidden = true;
+        bookEl.confirmView.hidden = false;
+      }
+
+      function renderSavedRequests() {
+        const list = loadBookingRequests();
+        bookEl.savedCount.textContent = String(list.length);
+        bookEl.savedCount.setAttribute('data-count', String(list.length));
+
+        if (!list.length) {
+          bookEl.savedList.innerHTML =
+            '<p style="text-align:center;color:var(--walnut-soft);font-size:0.88rem;padding:30px 10px;">No saved booking requests yet.<br/>Requests created on this device appear here.</p>';
+          return;
+        }
+        bookEl.savedList.innerHTML = list.map((r) => (
+          '<div class="saved-item">' +
+          '<div class="saved-top"><span class="saved-ref">' + escapeHtml(r.ref) + '</span><strong>~' + escapeHtml(formatINR(r.estimatedTotal)) + '</strong></div>' +
+          '<div class="saved-meta">' +
+          escapeHtml(r.unitName) + ' · ' + escapeHtml(r.nights) + ' night(s)<br/>' +
+          escapeHtml(formatDisplayDate(r.checkIn)) + ' → ' + escapeHtml(formatDisplayDate(r.checkOut)) + '<br/>' +
+          escapeHtml(r.guestName) + ' · ' + escapeHtml(r.guestPhone) +
+          '</div>' +
+          '<div class="saved-actions">' +
+          '<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.74rem;" data-copy-req="' + escapeHtml(r.ref) + '">Copy summary</button>' +
+          '<button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.74rem;" data-del-req="' + escapeHtml(r.ref) + '">Remove</button>' +
+          '</div></div>'
+        )).join('');
+      }
+
+      /* ----------------------------------------------------------------
+         HASH ROUTER: Home (#hero, #stays-section, #/) <-> Direct Booking (#/book/...)
+         ---------------------------------------------------------------- */
+      function applyRoute() {
+        const rawHash = (window.location.hash || '').trim();
+        const lowerHash = rawHash.toLowerCase();
+        closeMobileMenu();
+        closeAllDrawers();
+
+        const bookMatch = lowerHash.match(/^#\/book(?:\/(echo|aura|cove))?\/?$/);
+        if (bookMatch) {
+          const targetUnit = bookMatch[1] || 'echo';
+          currentRoute = 'booking';
+          homePageEl.hidden = true;
+          bookingPageEl.hidden = false;
+          document.body.classList.add('route-booking');
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          document.querySelector('[data-nav="stays"]').classList.add('is-route-active');
+          renderBookingUnit(targetUnit);
+          document.title = 'Direct Booking — ' + UNITS[targetUnit].name + ' · Dayakkas';
+          window.scrollTo({ top: 0, behavior: 'auto' });
+          return;
+        }
+
+        const wasBooking = currentRoute !== 'home';
+        currentRoute = 'home';
+        bookingPageEl.hidden = true;
+        homePageEl.hidden = false;
+        document.body.classList.remove('route-booking');
+        document.querySelector('[data-nav="stays"]').classList.remove('is-route-active');
+        document.title = 'Dayakkas — Homestay in Madikeri, Coorg';
+
+        resize();
+        if (motionEnabled && !rafId) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        if (rawHash === '#stays-section' || rawHash === '#hero') {
+          const targetEl = document.querySelector(rawHash);
+          if (targetEl) {
+            window.setTimeout(() => {
+              targetEl.scrollIntoView({ behavior: wasBooking ? 'auto' : 'smooth', block: 'start' });
+            }, wasBooking ? 30 : 0);
+          }
+        } else if (wasBooking) {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      /* ----------------------------------------------------------------
+         MOOD SWITCHER, MOBILE MENU, DRAWERS, IMAGE CLONE & WAITLISTS
+         ---------------------------------------------------------------- */
+      function setMood(moodKey) {
+        if (!MOODS[moodKey]) return;
+        currentMood = moodKey;
+        document.body.classList.remove('mood-dawn', 'mood-golden', 'mood-twilight');
+        document.body.classList.add(`mood-${moodKey}`);
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.getAttribute('data-mood') === moodKey);
+        });
+        if (currentRoute === 'home') {
+          renderStaticScene();
+          drawAnimatedOverlay(performance.now());
+        }
+      }
+
+      const backdrop = document.getElementById('drawer-backdrop');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      let openDrawerEl = null;
+
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      function closeAllDrawers() {
+        document.querySelectorAll('.drawer-panel.is-open').forEach((p) => {
+          p.classList.remove('is-open');
+          p.setAttribute('aria-hidden', 'true');
+        });
+        backdrop.classList.remove('is-open');
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        openDrawerEl = null;
+      }
+
+      function openDrawer(name) {
+        closeMobileMenu();
+        closeAllDrawers();
+        if (name === 'saved') renderSavedRequests();
+        const target = document.getElementById(`drawer-${name}`);
+        if (!target) return;
+        target.classList.add('is-open');
+        target.setAttribute('aria-hidden', 'false');
+        backdrop.classList.add('is-open');
+        backdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        openDrawerEl = target;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3000);
+      }
+
+      function cloneFrameArtworksIntoDrawer() {
+        document.querySelectorAll('[data-clone-art]').forEach((dest) => {
+          const sourceId = dest.getAttribute('data-clone-art');
+          const img = document.querySelector(`#${sourceId} .frame-art-wrap img`);
+          const svg = document.querySelector(`#${sourceId} .frame-art-wrap svg`);
+          if (img) {
+            dest.innerHTML = `<img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || '')}" />`;
+          } else if (svg) {
+            dest.innerHTML = svg.outerHTML;
+          }
+        });
+      }
+
+      function initWaitlists() {
+        document.querySelectorAll('.waitlist-box').forEach((box) => {
+          const key = `dayakkas_waitlist_${box.getAttribute('data-waitlist')}`;
+          const form = box.querySelector('.waitlist-form');
+          const input = box.querySelector('.waitlist-input');
+          const confirm = box.querySelector('.waitlist-confirm');
+          if (safeGetStorage(key)) {
+            form.hidden = true;
+            confirm.hidden = false;
+          }
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = (input.value || '').trim();
+            if (!val) return;
+            safeSetStorage(key, val);
+            form.hidden = true;
+            confirm.hidden = false;
+            showToast('You are on the waitlist. Thank you!');
+          });
+        });
+      }
+
+      function showBookError(msg) {
+        bookEl.error.textContent = msg;
+        bookEl.error.classList.add('is-visible');
+      }
+      function clearBookError() {
+        bookEl.error.textContent = '';
+        bookEl.error.classList.remove('is-visible');
+      }
+
+      function bindBookingEvents() {
+        bookEl.checkIn.addEventListener('change', () => {
+          clearBookError();
+          const ci = parseLocalDate(bookEl.checkIn.value);
+          if (ci) {
+            const minOut = new Date(ci.getTime() + 86400000);
+            bookEl.checkOut.min = formatISODate(minOut);
+            if (nightsBetween(bookEl.checkIn.value, bookEl.checkOut.value) < 1) {
+              bookEl.checkOut.value = formatISODate(minOut);
+            }
+          }
+          updateBookingTotals();
+        });
+        bookEl.checkOut.addEventListener('change', () => {
+          clearBookError();
+          updateBookingTotals();
+        });
+
+        document.querySelectorAll('[data-step]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-step');
+            const dir = Number(btn.getAttribute('data-dir'));
+            const u = UNITS[bookState.unitId];
+            if (key === 'adults') {
+              const next = bookState.adults + dir;
+              if (next >= 1 && next + bookState.children <= u.maxGuests) bookState.adults = next;
+            } else if (key === 'children') {
+              const next = bookState.children + dir;
+              if (next >= 0 && bookState.adults + next <= u.maxGuests) bookState.children = next;
+            } else if (key === 'mattresses') {
+              const next = bookState.mattresses + dir;
+              if (next >= 0 && next <= u.maxMattresses) bookState.mattresses = next;
+            }
+            updateBookingTotals();
+          });
+        });
+
+        bookEl.form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          clearBookError();
+          const u = UNITS[bookState.unitId];
+          const ci = bookEl.checkIn.value;
+          const co = bookEl.checkOut.value;
+          const nights = nightsBetween(ci, co);
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          const ciDate = parseLocalDate(ci);
+
+          if (!ciDate || ciDate < today) {
+            showBookError('Please select a check-in date from today onward.');
+            return;
+          }
+          if (nights < 1) {
+            showBookError('Check-out must be at least one night after check-in.');
+            return;
+          }
+
+          const guestName = document.getElementById('book-guest-name').value.trim();
+          const guestPhone = document.getElementById('book-guest-phone').value.trim();
+          const guestEmail = document.getElementById('book-guest-email').value.trim();
+          const guestNotes = document.getElementById('book-guest-notes').value.trim();
+
+          if (!guestName || guestName.length < 2) {
+            showBookError('Please enter your full name.');
+            return;
+          }
+          if (guestPhone.replace(/\D/g, '').length < 8) {
+            showBookError('Please enter a valid phone or WhatsApp number.');
+            return;
+          }
+          if (guestEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail)) {
+            showBookError('Please enter a valid email address or leave it blank.');
+            return;
+          }
+
+          const estimatedTotal =
+            nights * u.estimatedRate + nights * bookState.mattresses * BOOKING_CONFIG.extraMattressRate;
+
+          const req = {
+            ref: generateRef(),
+            unitId: u.id,
+            unitName: u.name,
+            capacityLabel: u.capacityLabel,
+            checkIn: ci,
+            checkOut: co,
+            nights,
+            adults: bookState.adults,
+            children: bookState.children,
+            mattresses: bookState.mattresses,
+            estimatedTotal,
+            guestName,
+            guestPhone,
+            guestEmail,
+            guestNotes,
+            createdAt: new Date().toISOString()
+          };
+
+          const list = loadBookingRequests();
+          list.unshift(req);
+          saveBookingRequests(list.slice(0, 25));
+          renderSavedRequests();
+          renderBookingConfirmation(req);
+          showToast('Saved booking request ' + req.ref);
+        });
+
+        document.getElementById('copy-ref-btn').addEventListener('click', () => {
+          if (bookState.lastRequest) copyText(bookState.lastRequest.ref, 'Reference ID copied');
+        });
+        document.getElementById('copy-summary-btn').addEventListener('click', () => {
+          if (bookState.lastRequest) copyText(buildBookingSummary(bookState.lastRequest), 'Summary copied');
+        });
+        document.getElementById('download-txt-btn').addEventListener('click', () => {
+          if (!bookState.lastRequest) return;
+          const blob = new Blob([buildBookingSummary(bookState.lastRequest)], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = bookState.lastRequest.ref + '-dayakkas.txt';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('Receipt downloaded');
+        });
+        document.getElementById('new-request-btn').addEventListener('click', () => {
+          bookEl.confirmView.hidden = true;
+          bookEl.formView.hidden = false;
+        });
+
+        bookEl.savedList.addEventListener('click', (e) => {
+          const copyBtn = e.target.closest('[data-copy-req]');
+          if (copyBtn) {
+            const match = loadBookingRequests().find((r) => r.ref === copyBtn.getAttribute('data-copy-req'));
+            if (match) copyText(buildBookingSummary(match), 'Summary copied');
+            return;
+          }
+          const delBtn = e.target.closest('[data-del-req]');
+          if (delBtn) {
+            const next = loadBookingRequests().filter((r) => r.ref !== delBtn.getAttribute('data-del-req'));
+            saveBookingRequests(next);
+            renderSavedRequests();
+            showToast('Request removed');
+          }
+        });
+      }
+
+      function init() {
+        initBirds();
+        initBookingDates();
+        cloneFrameArtworksIntoDrawer();
+        initWaitlists();
+        renderSavedRequests();
+        bindBookingEvents();
+
+        document.querySelectorAll('.mood-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setMood(btn.getAttribute('data-mood')));
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = mobileMenu.classList.toggle('is-open');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.querySelectorAll('[data-close-mobile]').forEach((el) => {
+          el.addEventListener('click', closeMobileMenu);
+        });
+
+        document.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+          btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+        });
+        document.querySelectorAll('[data-close-drawer]').forEach((el) => {
+          el.addEventListener('click', closeAllDrawers);
+        });
+        backdrop.addEventListener('click', closeAllDrawers);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && openDrawerEl) closeAllDrawers();
+        });
+
+        window.addEventListener('hashchange', applyRoute);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(resize);
+          ro.observe(heroEl);
+        } else {
+          window.addEventListener('resize', resize);
+        }
+
+        applyRoute();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
