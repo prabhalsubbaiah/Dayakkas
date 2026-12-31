@@ -1848,7 +1848,7 @@
       transform: translateX(-50%) translateY(0);
     }
     /* ---------------- CARD IMAGE SLIDER ---------------- */
-..card-slider {
+.card-slider {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -4403,36 +4403,7 @@ function initCardSliders() {
           goTo(0);
         });
       }
-
-    function goTo(i) {
-      index = (i + slides.length) % slides.length;
-      track.style.transform = `translateX(-${index * 100}%)`;
-      dots.forEach((dot, dIdx) => {
-        dot.classList.toggle('is-active', dIdx === index);
-        dot.setAttribute('aria-current', dIdx === index ? 'true' : 'false');
-      });
-    }
-
-    prevBtn.addEventListener('click', () => goTo(index - 1));
-    nextBtn.addEventListener('click', () => goTo(index + 1));
-
-    let startX = 0;
-    let startY = 0;
-    slider.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-    }, { passive: true });
-    slider.addEventListener('touchend', (e) => {
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        goTo(dx < 0 ? index + 1 : index - 1);
-      }
-    }, { passive: true });
-
-    goTo(0);
-  });
-}
+      
       function init() {
         initBirds();
         initBookingDates();
