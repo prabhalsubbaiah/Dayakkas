@@ -1847,6 +1847,84 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+    /* ---------------- CARD IMAGE SLIDER ---------------- */
+.card-slider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.card-slider-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.38s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.frame-art-wrap .card-slider-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(74, 58, 48, 0.18);
+  background: rgba(255, 253, 248, 0.88);
+  color: var(--forest);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(42, 34, 28, 0.16);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.slider-btn:hover {
+  background: var(--mat-white);
+  transform: translateY(-50%) scale(1.06);
+}
+.slider-btn.prev { left: 8px; }
+.slider-btn.next { right: 8px; }
+.slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(30, 52, 39, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.slider-dot {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.55);
+  cursor: pointer;
+  transition: background 0.18s ease, width 0.18s ease;
+}
+.slider-dot.is-active {
+  width: 16px;
+  background: #FFFDF8;
+}
   </style>
 </head>
 <body class="mood-golden">
@@ -1960,11 +2038,38 @@
                 <span>6-8 People</span>
               </div>
               <div class="frame-art-wrap">
-                <img
-                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960"
-                  alt="Dayakkas Echo — Fort view homestay in Madikeri, Coorg"
-                />
-              </div>
+  <div class="card-slider" data-slider aria-label="Dayakkas Echo photos">
+    <div class="card-slider-track">
+      <img
+        src="https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960"
+        alt="Dayakkas Echo — Fort view homestay in Madikeri, Coorg"
+      />
+      <img
+        src="images/echo-2.jpg"
+        alt="Dayakkas Echo — Bunk bed setup"
+        loading="lazy"
+      />
+      <img
+        src="images/echo-3.jpg"
+        alt="Dayakkas Echo — Living area and balcony view"
+        loading="lazy"
+      />
+    </div>
+
+    <button type="button" class="slider-btn prev" aria-label="Previous photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="slider-btn next" aria-label="Next photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="slider-dots" aria-label="Choose photo"></div>
+  </div>
+</div>
               <div class="frame-caption">
                 <h3 class="frame-title">Echo</h3>
                 <p class="frame-desc">Dayakkas Echo &mdash; Bunk bed setup for friend group of 6-8</p>
@@ -1984,11 +2089,38 @@
                 <span>4-6 People</span>
               </div>
               <div class="frame-art-wrap">
-                <img
-                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1414476143808814578/original/1111a9fa-6565-4a90-bfb6-34626b7ea24e.jpeg?im_w=960"
-                  alt="Dayakkas Aura — Fort view homestay in Madikeri, Coorg"
-                />
-              </div>
+  <div class="card-slider" data-slider aria-label="Dayakkas Echo photos">
+    <div class="card-slider-track">
+      <img
+        src="https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960"
+        alt="Dayakkas Echo — Fort view homestay in Madikeri, Coorg"
+      />
+      <img
+        src="images/echo-2.jpg"
+        alt="Dayakkas Echo — Bunk bed setup"
+        loading="lazy"
+      />
+      <img
+        src="images/echo-3.jpg"
+        alt="Dayakkas Echo — Living area and balcony view"
+        loading="lazy"
+      />
+    </div>
+
+    <button type="button" class="slider-btn prev" aria-label="Previous photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="slider-btn next" aria-label="Next photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="slider-dots" aria-label="Choose photo"></div>
+  </div>
+</div>
               <div class="frame-caption">
                 <h3 class="frame-title">Aura</h3>
                 <p class="frame-desc">Dayakkas Aura &mdash; family of 4-6 setup</p>
@@ -2008,11 +2140,38 @@
                 <span>6-8 People</span>
               </div>
               <div class="frame-art-wrap">
-                <img
-                  src="https://a0.muscache.com/im/pictures/hosting/Hosting-1798845904198344016/original/16bf20c6-28af-41dc-9777-ac60d08819ac.jpeg?im_w=960"
-                  alt="Dayakka's Cove — Spacious family stay in Madikeri, Coorg"
-                />
-              </div>
+  <div class="card-slider" data-slider aria-label="Dayakkas Echo photos">
+    <div class="card-slider-track">
+      <img
+        src="https://a0.muscache.com/im/pictures/hosting/Hosting-1394938747510861245/original/c2c4c3f0-c19a-4d20-a393-57b90a1658bc.jpeg?im_w=960"
+        alt="Dayakkas Echo — Fort view homestay in Madikeri, Coorg"
+      />
+      <img
+        src="images/echo-2.jpg"
+        alt="Dayakkas Echo — Bunk bed setup"
+        loading="lazy"
+      />
+      <img
+        src="images/echo-3.jpg"
+        alt="Dayakkas Echo — Living area and balcony view"
+        loading="lazy"
+      />
+    </div>
+
+    <button type="button" class="slider-btn prev" aria-label="Previous photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+    <button type="button" class="slider-btn next" aria-label="Next photo">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="slider-dots" aria-label="Choose photo"></div>
+  </div>
+</div>
               <div class="frame-caption">
                 <h3 class="frame-title">Cove</h3>
                 <p class="frame-desc">Dayakkas cove &mdash; Spacious Family Stay for 6-8 </p>
@@ -4071,7 +4230,62 @@
           }
         });
       }
+function initCardSliders() {
+  document.querySelectorAll('[data-slider]').forEach((slider) => {
+    const track = slider.querySelector('.card-slider-track');
+    const slides = track ? Array.from(track.querySelectorAll('img')) : [];
+    const prevBtn = slider.querySelector('.slider-btn.prev');
+    const nextBtn = slider.querySelector('.slider-btn.next');
+    const dotsWrap = slider.querySelector('.slider-dots');
 
+    if (slides.length <= 1) {
+      if (prevBtn) prevBtn.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+      if (dotsWrap) dotsWrap.hidden = true;
+      return;
+    }
+
+    let index = 0;
+
+    const dots = slides.map((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'slider-dot';
+      dot.setAttribute('aria-label', `Show photo ${i + 1} of ${slides.length}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+      return dot;
+    });
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${index * 100}%)`;
+      dots.forEach((dot, dIdx) => {
+        dot.classList.toggle('is-active', dIdx === index);
+        dot.setAttribute('aria-current', dIdx === index ? 'true' : 'false');
+      });
+    }
+
+    prevBtn.addEventListener('click', () => goTo(index - 1));
+    nextBtn.addEventListener('click', () => goTo(index + 1));
+
+    let startX = 0;
+    let startY = 0;
+    slider.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    slider.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        goTo(dx < 0 ? index + 1 : index - 1);
+      }
+    }, { passive: true });
+
+    goTo(0);
+  });
+}
       function init() {
         initBirds();
         initBookingDates();
