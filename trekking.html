@@ -2775,7 +2775,7 @@
         el.rosterContainer.addEventListener('input', syncRosterField);
         el.rosterContainer.addEventListener('change', syncRosterField);
 
-        // Submit & strict 18+ validation + WhatsApp send
+       // Submit & strict 18+ validation + WhatsApp send
         document.getElementById('kp-form').addEventListener('submit', (e) => {
           e.preventDefault();
           el.formError.classList.remove('is-visible');
@@ -2811,182 +2811,6 @@
             if (!p.age || Number.isNaN(ageVal) || ageVal < 18 || ageVal > 80) {
               if (rowEl) { rowEl.classList.add('is-invalid'); rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
               el.formError.textContent = 'Trekker #' + (k + 1) + ' (' + entry.spotType + ') must be 18 to 80 years old — strictly 18+ adults only.';
-              el.formError.classList.add('is-visible');
-              return;
-            }
-          }
-
-          const phone = document.getElementById('lead-phone').value.trim();
-          const email = document.getElementById('lead-email').value.trim();
-          const emergName = document.getElementById('emerg-name').value.trim();
-          const emergPhone = document.getElementById('emerg-phone').value.trim();
-          const notes = document.getElementById('lead-notes').value.trim();
-
-          if (phone.replace(/\D/g, '').length < 10) {
-            el.formError.textContent = 'Please enter a valid 10-digit lead phone / WhatsApp number.';
-            el.formError.classList.add('is-visible');
-            el.formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
-          }
-          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            el.formError.textContent = 'Please enter a valid email address or leave it blank.';
-            el.formError.classList.add('is-visible');
-            return;
-          }
-          if (emergName.length < 2 || emergPhone.replace(/\D/g, '').length < 8) {
-            el.formError.textContent = 'Please provide both an emergency contact name and phone number.';
-            el.formError.classList.add('is-visible');
-            return;
-          }
-          if (!document.getElementById('confirm-18plus').checked) {
-            el.formError.textContent = 'Please confirm that all trekkers are 18+ and will carry original valid non-Aadhaar photo ID.';
-            el.formError.classList.add('is-visible');
-            return;
-          }
-
-          const totalCount = totalTrekkers();
-          const totalCost =
-            state.standardCount * TREK_CONFIG.standardRate +
-            state.mattressCount * TREK_CONFIG.mattressRate;
-
-          const trip = {
-            ref: genRef(),
-            date: el.trekDate.value,
-            trekkers: totalCount,
-            standardCount: state.standardCount,
-            mattressCount: state.mattressCount,
-            roster: finalRoster.map((entry) => ({
-              name: entry.data.name.trim(),
-              age: Number(entry.data.age),
-              spotType: entry.spotType,
-              idType: entry.data.idType
-            })),
-            phone,
-            email,
-            emergName,
-            emergPhone,
-            notes,
-            total: totalCost
-          };
-
-          state.trips.unshift(trip);
-          safeSet(TREK_CONFIG.storageKey, state.trips.slice(0, 25));
-          state.lastPass = trip;
-          renderDrawer();
-
-          document.getElementById('pass-ref').textContent = trip.ref;
-          document.getElementById('pass-dl').innerHTML = [
-            ['Reference ID', trip.ref],
-            ['Trek', 'Kumara Parvatha · Beedahalli Route'],
-            ['Trek Date', fmtDate(trip.date)],
-            ['Group Breakdown', trip.standardCount + ' Std · ' + trip.mattressCount + ' Mat (' + trip.trekkers + '/22)'],
-            ['Emergency Contact', trip.emergName + ' · ' + trip.emergPhone],
-            ['Total Cost', fmtINR(trip.total)]
-          ].map((pair) => '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(pair[1]) + '</dd></div>').join('');
-
-          document.getElementById('pass-roster').innerHTML =
-            '<strong style="display:block;color:var(--sage-deep);margin-bottom:4px;">18+ Trekker Roster (' + trip.trekkers + ' / ' + TREK_CONFIG.maxTotal + ')</strong>' +
-            trip.roster.map((p, i) => (
-              (i + 1) + '. ' + esc(p.name) + ' (Age ' + p.age + ') — <strong>' + esc(p.spotType) + '</strong> · ' + esc(p.idType)
-            )).join('<br/>');
-
-          const waUrl = buildWhatsAppUrl(trip);
-          const waBtn = document.getElementById('wa-send-btn');
-          waBtn.href = waUrl;
-
-          el.bookingLayout.hidden = true;
-          el.passView.hidden = false;
-          el.passView.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          launchConfetti();
-
-          // Attempt to launch WhatsApp immediately in a new tab
-          window.open(waUrl, '_blank', 'noopener,noreferrer');
-          toast('Pass saved as ' + trip.ref + ' — ready for WhatsApp!');
-        });
-        document.querySelectorAll('[data-close-mobile]').forEach((a) => {
-          a.addEventListener('click', () => {
-            mMenu.classList.remove('is-open');
-            mBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-
-        // Route map events
-        document.querySelectorAll('.route-pin').forEach((pin) => {
-          const go = () => renderRouteStop(Number(pin.getAttribute('data-stop')));
-          pin.addEventListener('click', go);
-          pin.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
-          });
-        });
-        el.routePills.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-stop-btn]');
-          if (btn) renderRouteStop(Number(btn.getAttribute('data-stop-btn')));
-        });
-
-        // Trail readiness checkboxes
-        el.packGrid.addEventListener('change', (e) => {
-          if (!e.target.matches('[data-pack]')) return;
-          state.readiness[e.target.getAttribute('data-pack')] = e.target.checked;
-          safeSet(TREK_CONFIG.readinessKey, state.readiness);
-          renderReadiness();
-        });
-        el.fitnessGrid.addEventListener('change', (e) => {
-          if (!e.target.matches('[data-fit]')) return;
-          state.fitness[e.target.getAttribute('data-fit')] = e.target.checked;
-          safeSet(TREK_CONFIG.fitnessKey, state.fitness);
-          renderFitness();
-        });
-        document.getElementById('reset-readiness-btn').addEventListener('click', () => {
-          state.readiness = {};
-          state.fitness = {};
-          safeSet(TREK_CONFIG.readinessKey, {});
-          safeSet(TREK_CONFIG.fitnessKey, {});
-          renderReadiness();
-          renderFitness();
-          toast('Checklist reset!');
-        });
-
-        // Booking form controls
-        el.trekDate.addEventListener('change', updateReceipt);
-        el.trekkerMinus.addEventListener('click', () => {
-          if (state.trekkers > 1) { state.trekkers--; renderRoster(); updateReceipt(); }
-        });
-        el.trekkerPlus.addEventListener('click', () => {
-          if (state.trekkers < TREK_CONFIG.maxAdults) { state.trekkers++; renderRoster(); updateReceipt(); }
-        });
-
-        el.rosterContainer.addEventListener('input', (e) => {
-          const row = e.target.closest('[data-r-idx]');
-          const field = e.target.getAttribute('data-field');
-          if (row && field) state.roster[Number(row.getAttribute('data-r-idx'))][field] = e.target.value;
-        });
-        el.rosterContainer.addEventListener('change', (e) => {
-          const row = e.target.closest('[data-r-idx]');
-          const field = e.target.getAttribute('data-field');
-          if (row && field) state.roster[Number(row.getAttribute('data-r-idx'))][field] = e.target.value;
-        });
-
-        // Submit & strict 18+ validation
-        document.getElementById('kp-form').addEventListener('submit', (e) => {
-          e.preventDefault();
-          el.formError.classList.remove('is-visible');
-
-          if (!el.trekDate.value || el.trekDate.value < el.trekDate.min) {
-            el.formError.textContent = 'Please select a valid trek date from today onward.';
-            el.formError.classList.add('is-visible');
-            return;
-          }
-
-          for (let i = 0; i < state.roster.length; i++) {
-            const p = state.roster[i];
-            if (!p.name || p.name.trim().length < 2) {
-              el.formError.textContent = 'Please enter the full name for Trekker ' + (i + 1) + '.';
-              el.formError.classList.add('is-visible');
-              return;
-            }
-            const ageVal = Number(p.age);
-            if (!p.age || Number.isNaN(ageVal) || ageVal < 18 || ageVal > 80) {
-              el.formError.textContent = 'Trekker ' + (i + 1) + ' must be 18 to 80 years old — Kumara Parvatha bookings here are strictly 18+ adults only.';
               el.formError.classList.add('is-visible');
               return;
             }
@@ -3052,15 +2876,13 @@
             )).join('<br/>');
 
           const waUrl = buildWhatsAppUrl(trip);
-          const waBtn = document.getElementById('wa-send-btn');
-          waBtn.href = waUrl;
+          document.getElementById('wa-send-btn').href = waUrl;
 
           el.bookingLayout.hidden = true;
           el.passView.hidden = false;
           el.passView.scrollIntoView({ behavior: 'smooth', block: 'start' });
           launchConfetti();
 
-          // Attempt to launch WhatsApp immediately in a new tab
           window.open(waUrl, '_blank', 'noopener,noreferrer');
           toast('Pass saved as ' + trip.ref + ' — ready for WhatsApp!');
         });
