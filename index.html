@@ -1848,10 +1848,9 @@
       transform: translateX(-50%) translateY(0);
     }
     /* ---------------- CARD IMAGE SLIDER ---------------- */
-.card-slider {
-  position: relative;
-  width: 100%;
-  height: 100%;
+..card-slider {
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   touch-action: pan-y;
 }
@@ -1905,9 +1904,13 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 8px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(30, 52, 39, 0.42);
+  background: rgba(30, 52, 39, 0.58);
+  color: #FFFDF8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
 }
@@ -4331,31 +4334,75 @@
         });
       }
 function initCardSliders() {
-  document.querySelectorAll('[data-slider]').forEach((slider) => {
-    const track = slider.querySelector('.card-slider-track');
-    const slides = track ? Array.from(track.querySelectorAll('img')) : [];
-    const prevBtn = slider.querySelector('.slider-btn.prev');
-    const nextBtn = slider.querySelector('.slider-btn.next');
-    const dotsWrap = slider.querySelector('.slider-dots');
+        document.querySelectorAll('[data-slider]').forEach((slider) => {
+          const track = slider.querySelector('.card-slider-track');
+          const slides = track ? Array.from(track.querySelectorAll('img')) : [];
+          const prevBtn = slider.querySelector('.slider-btn.prev');
+          const nextBtn = slider.querySelector('.slider-btn.next');
+          const dotsWrap = slider.querySelector('.slider-dots');
 
-    if (slides.length <= 1) {
-      if (prevBtn) prevBtn.hidden = true;
-      if (nextBtn) nextBtn.hidden = true;
-      if (dotsWrap) dotsWrap.hidden = true;
-      return;
-    }
+          if (slides.length <= 1) {
+            if (prevBtn) prevBtn.hidden = true;
+            if (nextBtn) nextBtn.hidden = true;
+            if (dotsWrap) dotsWrap.hidden = true;
+            return;
+          }
 
-    let index = 0;
+          let index = 0;
+          const useCounter = slides.length > 8;
+          let dots = [];
 
-    const dots = slides.map((_, i) => {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'slider-dot';
-      dot.setAttribute('aria-label', `Show photo ${i + 1} of ${slides.length}`);
-      dot.addEventListener('click', () => goTo(i));
-      dotsWrap.appendChild(dot);
-      return dot;
-    });
+          if (dotsWrap) {
+            if (useCounter) {
+              dotsWrap.textContent = `1 / ${slides.length}`;
+            } else {
+              dotsWrap.innerHTML = '';
+              dots = slides.map((_, i) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'slider-dot';
+                dot.setAttribute('aria-label', `Show photo ${i + 1} of ${slides.length}`);
+                dot.addEventListener('click', () => goTo(i));
+                dotsWrap.appendChild(dot);
+                return dot;
+              });
+            }
+          }
+
+          function goTo(i) {
+            index = (i + slides.length) % slides.length;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            if (!dotsWrap) return;
+            if (useCounter) {
+              dotsWrap.textContent = `${index + 1} / ${slides.length}`;
+            } else {
+              dots.forEach((dot, dIdx) => {
+                dot.classList.toggle('is-active', dIdx === index);
+                dot.setAttribute('aria-current', dIdx === index ? 'true' : 'false');
+              });
+            }
+          }
+
+          if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
+          if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
+
+          let startX = 0;
+          let startY = 0;
+          slider.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+          }, { passive: true });
+          slider.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            const dy = e.changedTouches[0].clientY - startY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              goTo(dx < 0 ? index + 1 : index - 1);
+            }
+          }, { passive: true });
+
+          goTo(0);
+        });
+      }
 
     function goTo(i) {
       index = (i + slides.length) % slides.length;
@@ -4390,6 +4437,7 @@ function initCardSliders() {
         initBirds();
         initBookingDates();
         cloneFrameArtworksIntoDrawer();
+        initCardSliders();
         initWaitlists();
         renderSavedRequests();
         bindBookingEvents();
